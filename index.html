@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VastComp</title>
-<meta name="claude:search" content="VastComp, a Vastu Shastra compass app. Hold a phone flat to read the live heading on a 16-zone Vastu dial, hold the reading, and save directions for the main door and each room with traditional Vastu advice. Upload a floor plan to lay the Vastu chakra over it and pin rooms to see which direction each falls in. Styled like a kumkum-red and turmeric Vastu plate; also called a direction finder or Vastu chakra.">
+<meta name="claude:search" content="VastComp, a Vastu Shastra compass app in English, Hindi, Telugu, Kannada, Tamil and Malayalam. Hold a phone flat to read the live heading on a 16-zone Vastu dial, save directions for the main door and each room with traditional Vastu advice, and pin rooms on an uploaded floor plan. Styled like a kumkum-red and turmeric Vastu plate; also called a direction finder or Vastu chakra.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#8f1d1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,10 +22,10 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#170d0c;--ink:#f6ebe6;--muted:#bea9a1;--line:#3b2724;--panel:#21130f;--redink:#ff8f80;--card:#3a2810;--mid:#1f1210;--disc:#1b100e;--good:#5fcf86;--bad:#ff7d70}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,var(--fx),system-ui,sans-serif;overflow-x:clip}
 header{background:var(--red);color:#fff;padding:max(14px,env(safe-area-inset-top)) max(4vw,16px) 0}
 .hd{max-width:1240px;margin:auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-h1{font:400 clamp(30px,4vw,40px)/1.05 'Yatra One',Hind,serif;margin:0;letter-spacing:-.01em}
+h1{font:400 clamp(30px,4vw,40px)/1.05 'Yatra One',Hind,var(--fx),serif;margin:0;letter-spacing:-.01em}
 .hd span{opacity:.85;font-size:15px}
 .brand{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:0 2px;border-radius:8px;align-self:center}
 .brand img{display:block;height:26px;width:auto}
@@ -36,7 +36,7 @@ nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
 nav a:focus-visible,.btn:focus-visible,button:focus-visible,#dial:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 nav b{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--gold);color:#1c1210;font-size:13px;text-align:center}
 main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 48px;padding-bottom:max(48px,env(safe-area-inset-bottom))}
-h2{font:400 clamp(26px,3vw,32px)/1.1 'Yatra One',Hind,serif;margin:0 0 12px}
+h2{font:400 clamp(26px,3vw,32px)/1.1 'Yatra One',Hind,var(--fx),serif;margin:0 0 12px}
 h3{font-size:18px;margin:0 0 4px;line-height:1.3}
 p{margin:0 0 10px}
 .muted{color:var(--muted)}
@@ -47,10 +47,10 @@ p{margin:0 0 10px}
 #dial.manual{cursor:grab}
 .bez{fill:var(--red)}
 .tk{stroke:#fff;stroke-width:1.6;opacity:.85}
-.num{fill:#fff;font:500 16px Hind,sans-serif;text-anchor:middle;dominant-baseline:central}
+.num{fill:#fff;font:500 16px Hind,var(--fx),sans-serif;text-anchor:middle;dominant-baseline:central}
 .zw{stroke:var(--line);stroke-width:1}
 .zw.card{fill:var(--card)}.zw.mid{fill:var(--mid)}.zw.ne{fill:var(--water)}.zw.se{fill:var(--fire)}.zw.sw{fill:var(--earth)}.zw.nw{fill:var(--air)}
-.zl{text-anchor:middle;dominant-baseline:central;fill:var(--ink);font-family:Hind,sans-serif}
+.zl{text-anchor:middle;dominant-baseline:central;fill:var(--ink);font-family:Hind,var(--fx),sans-serif}
 .zl.bg{font-size:25px;font-weight:600}.zl.sm{font-size:16px;font-weight:500;fill:var(--muted)}
 .zl.t-ne,.zl.t-se,.zl.t-sw,.zl.t-nw{fill:#fff}.zl.t-n{fill:var(--redink)}
 .hl{fill:none;stroke:var(--gold);stroke-width:5;stroke-linejoin:round}
@@ -65,7 +65,7 @@ p{margin:0 0 10px}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
 .dot.live{background:var(--good)}.dot.held{background:var(--gold)}
 .degrow{display:flex;align-items:baseline;gap:12px}
-.deg{font:400 clamp(64px,9vw,104px)/1 'Yatra One',Hind,serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.deg{font:400 clamp(64px,9vw,104px)/1 'Yatra One',Hind,var(--fx),serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ref{font-size:15px;color:var(--muted)}
 .zone{font-size:22px;font-weight:600;margin:4px 0 2px}
 .sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0 4px}
@@ -73,12 +73,12 @@ p{margin:0 0 10px}
 .sec dl{margin:8px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px}
 .sec dt{font-weight:600}.sec dd{margin:0}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.btn{font:600 16px Hind,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--redink);background:transparent;color:var(--redink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;position:relative}
+.btn{font:600 16px Hind,var(--fx),sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--redink);background:transparent;color:var(--redink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;position:relative}
 .btn.pri{background:var(--red);border-color:var(--red);color:#fff}
 .btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
 .btn[hidden]{display:none}
 .bear{display:inline-flex;align-items:center;gap:6px;font-weight:500}
-input,select{font:16px Hind,sans-serif;min-height:44px;border:1.5px solid color-mix(in srgb,var(--muted) 55%,transparent);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+input,select{font:16px Hind,var(--fx),sans-serif;min-height:44px;border:1.5px solid color-mix(in srgb,var(--muted) 55%,transparent);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
 #bear{width:5.2em}
 input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
 input[type=range]{width:100%;accent-color:var(--red);border:0;padding:0;min-height:36px}
@@ -91,7 +91,7 @@ details label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px
 .vh h2{margin:0}
 .rlist,.plist{list-style:none;margin:0;padding:0}
 .rlist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto 44px;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
-.rdeg{font:400 30px/1 'Yatra One',Hind,serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.rdeg{font:400 30px/1 'Yatra One',Hind,var(--fx),serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 .chip{font-size:14px;font-weight:600;padding:3px 12px;border-radius:99px;white-space:nowrap;border:1.5px solid currentColor}
 .chip.good{color:var(--good)}.chip.ok{color:#a06d00}.chip.avoid{color:var(--bad)}.chip.none{color:var(--muted)}
 :root[data-theme=dark] .chip.ok{color:var(--gold)}
@@ -107,17 +107,17 @@ details label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px
 .inner>img[hidden]{display:none}
 #ov{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .ovl{stroke:#8f1d1a;stroke-width:1.5;opacity:.75}
-.ovt{font:600 15px Hind,sans-serif;fill:#1c1210;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.ovt{font:600 15px Hind,var(--fx),sans-serif;fill:#1c1210;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 .ovb{fill:none;stroke:#8a74c9;stroke-width:2;stroke-dasharray:6 5}
 .ovn{stroke:#8f1d1a;stroke-width:3;fill:#8f1d1a}
 .handle{fill:#f2a900;stroke:#1c1210;stroke-width:2;cursor:move}
-.pinl{font:600 13px Hind,sans-serif;fill:#1c1210;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;dominant-baseline:central}
+.pinl{font:600 13px Hind,var(--fx),sans-serif;fill:#1c1210;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;dominant-baseline:central}
 .pctl{display:grid;gap:14px}
 .pctl label{font-weight:500}
 .file input{position:absolute;opacity:0;width:1px;height:1px}
 .file:focus-within{outline:3px solid var(--gold);outline-offset:2px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{font:500 15px Hind,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button{font:500 15px Hind,var(--fx),sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .plist li{display:grid;grid-template-columns:14px minmax(0,1fr) auto 44px;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 .plist li.muted{display:block;padding:10px 0}
@@ -143,28 +143,43 @@ dialog form{display:grid;gap:12px}
 dialog label{display:grid;gap:4px;font-weight:500}
 .adbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:center;padding:6px 16px max(6px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .adslot{position:relative;width:min(100%,468px);height:60px;display:flex;align-items:center;justify-content:center;border:1px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:8px;background:var(--panel);color:var(--muted);font-size:14px;overflow:hidden}
-.adtag{position:absolute;top:0;left:0;padding:0 7px;border-radius:7px 0 7px 0;background:var(--gold);color:#1c1210;font:600 13px/20px Hind,sans-serif}
+.adtag{position:absolute;top:0;left:0;padding:0 7px;border-radius:7px 0 7px 0;background:var(--gold);color:#1c1210;font:600 13px/20px Hind,var(--fx),sans-serif}
 .adsz-m{display:none}
 main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 #toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,140%);background:#1c1210;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;max-width:min(560px,calc(100vw - 32px));transition:transform .25s,opacity .25s;z-index:9;opacity:0;pointer-events:none}
 #toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-#toast button{font:600 15px Hind,sans-serif;color:var(--gold);background:transparent;border:0;min-height:40px;padding:0 8px;cursor:pointer}
-@media (max-width:480px){.hd .dv{display:none}.hd h1{font-size:26px;white-space:nowrap}.brand img{height:20px}}
+#toast button{font:600 15px Hind,var(--fx),sans-serif;color:var(--gold);background:transparent;border:0;min-height:40px;padding:0 8px;cursor:pointer}
+@media (max-width:680px){.hd .dv{display:none}}
+@media (max-width:480px){.hd h1{font-size:26px;white-space:nowrap}.brand img{height:20px}.langbtn{padding:0 10px;min-height:38px}}
 @media (max-width:900px){.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.cv,.pv,.gtop{grid-template-columns:minmax(0,1fr)}.dialwrap{width:min(100%,460px)}}
 @media (max-width:600px){.hd{flex-wrap:nowrap;align-items:center}.brand img{height:21px}.adslot{width:min(100%,320px);height:50px}.adsz-m{display:inline}.adsz-d{display:none}main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}#toast{bottom:calc(72px + env(safe-area-inset-bottom))}nav{gap:0}nav a{padding:10px 10px 8px;font-size:15px}main{padding-top:16px}.gcards{grid-template-columns:minmax(0,1fr)}.rlist li{grid-template-columns:minmax(0,1fr) auto 44px}.rlist .chip{grid-column:1;grid-row:2;justify-self:start}.rlist .rdeg{grid-row:1/3;grid-column:2}.rlist .x{grid-row:1/3;grid-column:3}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;text-align:left}.stack td:first-child{font-size:16px}.stack td:first-child::before{content:none}}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+:root{--fx:'Noto Sans Telugu','Noto Sans Kannada','Noto Sans Tamil','Noto Sans Malayalam'}
+.sptxt{font-family:Hind,var(--fx),sans-serif}
+.langbtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid rgb(255 255 255/.55);background:transparent;color:#fff;font:600 15px Hind,var(--fx),sans-serif;cursor:pointer;align-self:center;flex:none}
+.langbtn svg{width:18px;height:18px;flex:none}
+.langbtn:hover{background:rgb(255 255 255/.12)}
+.langbtn:focus-visible,.lopt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.lwrap{display:grid;gap:14px}
+.llist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.lopt{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:0 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:600 18px Hind,var(--fx),sans-serif;cursor:pointer;text-align:left}
+.lopt span{font:400 15px Hind,sans-serif;color:var(--muted)}
+.lopt[aria-pressed=true]{border-color:var(--redink);background:var(--panel)}
+html:is([lang=te],[lang=kn],[lang=ta],[lang=ml]) h2{font-weight:600;font-size:clamp(22px,2.6vw,28px);line-height:1.25}
+html:not([lang=en]) .zone{line-height:1.35}
+@media (max-width:600px){html:is([lang=te],[lang=kn],[lang=ta],[lang=ml]) nav a{font-size:14px;padding-left:6px;padding-right:6px}html:is([lang=te],[lang=kn],[lang=ta],[lang=ml]) nav b{margin-left:4px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header>
-  <div class="hd"><h1>VastComp</h1><span lang="sa" class="dv">वास्तु दिशा</span><a class="brand" href="https://www.homes247.in/" aria-label="Homes247 home page"><img src="data:image/webp;base64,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" alt="Homes247" width="492" height="92"></a></div>
+  <div class="hd"><h1>VastComp</h1><span class="dv" data-i="sub">वास्तु दिशा</span><a class="brand" href="https://www.homes247.in/" aria-label="Homes247 home page"><img src="data:image/webp;base64,UklGRvgSAABXRUJQVlA4WAoAAAAQAAAA6wEAWwAAQUxQSM0RAAAB8Ib9/zol/v89ZuhuBWkV2+Vtd3d3d3d36wpu95rglt3d3YqdK0sapEHHMPG4wLwez+Cln89ci4gJAEW/Ydte5BqxzJuKko/Pqa4By6bP7PtFqJqGxJ9qWDTaXjOhuiZOtrNYaMako+rqfna1VIzJQTXe4GiZaJeBqmxYorFElLuBKv2ulSViLqr2YQfLQ4UH6pXX3vIwsli98FfLww6UVGekmHSy3PO0OLyUoejfXfOGxFOK5o3bFJMtw7vaFoc8YYbnP3etYAXuTyiFLQE8miy9mi+sqIPFwSSo4NRwPyjt/ZTUBkq7tt+aLkjfx+KAQouOdnUE81wAtHV+yxRi6G9JiRnkCMqcALRN9hVbhLK+8gMqNwCH0bEWoMfdNCAHQI0DRkvPoTBgFAKuawv+v8DWM7hGnfr1vgjzc9ZKYeUWWKNu/f9V9XP6tBnWewKrxxNSKxawmvj+02HjXbVJpz4DB/RsVy/EVftZ4VBr5I8nHiZlfMzOep8Se2PHkvblBJXvsHRPTGJmVvbHtNirW6fWd/pklXztCIzuLVa9pxj+7OHPADAoXQKr4VHRUYpbl3uxNd8QHaUY/VMNTpqAHhFHn6blFusNBn1R1qs72+Y0dePUanN0FGN0fx4VvomOokf/Vt2M1/KtUcKjt/RkCZl6OsOEjIWPvmlozc2m6Y9PC5H+4cL0IClq/xwdRY7+tqKZer9FR4mP3jKJi+EreyBra6+4nYeMupcb2jrQYECmOP94pBp7MVntQ/K3XBw7bI7VIXPOzaU1NDx+QfZnfhzmIftkM72MKONtV1LAiljk+/7P+pwabf+IPF/M9xHnfR6ZF5qJQjmLuax3BHKdDanINe9YdzsSjM4VFvqaNoTJ9gRtPQf7nifykfPbX2pz+JWDYTibVwyHqWaGyPHIk2A94CHyT13kzMFjRTryvtZOlHYdsq8ppdkpCddDnkD1W5uK3At21iFplujlGsxkc5z2O1vdXQUo8PVyHwnwqD3ToBJug2VzWZePIo3/+DGFHTEh/8xpNmJ6ZnNYbWZHmXkUBtT2N1Ho62kOBHD4U8Xsp75GwZdbSPCxCYv9EVQJtygTCj4RxFDrNgotWmYjouIjVJusrkC0nZmJgkuifAkQfE+1fDaVoPCUsVbC8HuW5tkqYfcrij9ajhRyHQUXzxJg/weqzjoNwekbHYo/VYkA3XNUKuAQypi/2EbYy0CaZj2qxBSdBLjeluC4HYV/6MJvgk517viBstOvRpTxShjB6jd18j2KchYvsRJlHE+r8kolaiahjEXDCBNLxOEdP171klFtigaCsu3XRpTznL8ShP2nRs5/o6wFE0XhGUfSIlQHzW8o5+NAheDnKONCTh4nUHWOOhKmF6Os252VYIEKaVYYpcH0dqJyW1F87qtE9TdMRSkvn8WmFjHhcoVFKOUTXy6alSYhOyXJYsjvCsptM5Cj4VlMHg/jEkLAM/Xp/BElvuMvCH+nDNWXuYcepWYg46vvOoT5evtW6fRtIstzfzPe91gKr/+8eOU/sSYW/QAunT6gkG1yZE1mOOmoVP46csxaVt61378c8F0rJViiOuVuIPv7a1Gr5y/6atfjAjb8TisooaKSw3GUJyPmDt/5VgBgvZ/hbDgoV/vHQDMMM9O5iOFGL1cA0AQteM2A63kExqAQ6H3tDs+YTAbdXA1NPxyUVyHHl701AFDrBAc846ZU9bXaLELm5Ih6zlBa693pnxym980E4XSlVjny5PZxduXqogUAKPeM9rQSUJ3W0/AvbakIpO/zB8VmzxmuObPZbkRB4OTK07lPLu1nW6A9r6D0xRsOJ2uDWa/vC7GooMBI0o9T0v6hMpXiWEwHagPVusdjFtxhI+iyiznNJpTndTCIrJFBWwj0Cg9oz3wAwOYY7XEwEHvl0RIC2EYWCuPcIpt01BMYfgFFzS/IXPiDFyhajz/UuWWLrSSM8VGAPjp1WYKMhl/dgLH6JZaPTQUVdDRX/Y1MoUKa5JKK2jPApPwSnbL+qhcAaJa9eq38Jm4oUB3P0TJrMNWOwzJR/jxSn1UHhuJuStVeM70Zaw1UTwCYTDOMUPJ/qSo+D1i2OAFzWAwD/iwIo7RmlqFatC4g6bqwOLTs1lWxW9fKUNo2KFS5or+WBF/RPtZhcTmIZcLmV6Rm9QSWWH+lhch6sxmwT6XhcXsF7TZV6a1juOoLHFtlMPxbQdDrqqXKP1SNFvkkXK9lkHwu7UM4y0Ij6WWcSZZRhaQvNUx7rRRcrjDo/woEjtMY3tdVgCmyDJJjE9JzOgPXLxlKegvCeaVGGFSjzkda/irfMrSElhLG0DoDqdcqfpEgSXgCUi94AdMCUKyfRfuwwBF4NnxKw9lKjXPlwPFM9hd5+Dxm2G3LJ/Q/Gv4o6qYHgOMplCpYSFAiDU2P17YsZ11GomhPfWh+15Ga0QqcbsrhfBCp71sDk2FmtVpmq61G8rPuwLn6EdrJL2qZrdH+rSQP502dRp76cy6Pprm04p7A+XuGq86CinoAtM2TKrePiyu7s0bB8RIDIuY93b9ubOswD2vZyj2mHbUhWf+EVONCABdJpulJX2vYTFmZ78xmFpCOVgfuHl/lU0reKb7XSyLa3ESkP/Lh1Tqf9rayINxmpY1GqTAz5g5zzK3RCrCOzWxByr0D305oFWgr0Sg9bTmQB+aTDrtKUz0eqU+CgI1v/tceINBqRDKBb9n7gWET8PZ+TCtsIyq1Zo0UyfietlVons3HfEH8kXl17SUJuo/knGakai+QmhAOslhvQap+PMjxaoQViG10VdWs9jNM4KbdSTONEIWXLqEKnLVTsNsjovT7Y8O9ZXD6A+mnnShOu5BaPAak6ZhDuuAmx7UGINx3S4mKOV6hFbbjBmtoOJ+DqZDGaiwjZ5SgwRtBiPrbo52F2X5loOkGAXWWnhRlJ43zSaQW9gEpDNPK+Qf42fDTeAf4+zZPUTH3+7QP4fymMKzlcLnrY35XxiaXNRiTJwqx5EBNQXZf6pB+xJnSNAWpD0NAmiE60jFHOfB9fHxCTBV+dv8kxce/NaqY1xNaejV+o0y0bzhshGkmXkW9rC6VOe3sPGGILzoIcfmuBOkpjYHocwGp2T1AGs9rSC3oDpKU/lCLn/1FFF32HjNU5zca6V9z2AR+j3iddrK/WOZAO+atOHzdSYDfX0akl8wAovYrJK/TyjNaTzrpJFOmiPNq53aXllWP30yG1VxgDqfifuBwqewBND6hF4ax/+MWfh5ZN9lTeuWQLvqANO5XkVoyCD6PHC7QdF34fcMwi0/Acz5nXVQCXEdeKRKFx1z5aHrHIuthHyBWeozUlGYgT38dKcbrM0m7k4azudkcphkH8YHFXIoHQpk5ywLg1i06Xi9GP4aL89IsZD0bBESHv5D8Cyg73aKt4WB3CMmL4HNAF/ecMY0HRDLs0PLy/4+W15RTSCyPC65y6DIz2NNXapgAtMED18e8M/DDSy4cQnYYkPVUCFAHFNNO1gwOMRvUI412rnZwSEhIoC2l0UdSak1eprdxih+4uYeF+Wl4FcbHmU/USfKbXzm6T8NYHsONtLhAXj11tMQgTrCSg24wSFE0p1p19jAH4OwePnDltmuJOQYuOU3ZWsUg825/IC9Duik9+ZX5HKSbMpJfvXqVvERD+ArJu615GSaU9zdbfi4v9/1pqY/q8dof4G/Wr9EbOYyDgNX6OI86H2iGkZy0W5F+2p5X5QS2S25yvAkByTXOgQ0HLNl6LY0JZ7LYTExF1uIf3YG+lEH4JXulco9IhuHAC5eDYvg7TmHpiDic1xRQbJEvyWAmGy5ut2h41plPeCrDGuAFEUwlw0COV9IpOteY8ZBlI4PPz0XI+m6GLZSliw5KPYpJCSH8DtsoOJ7llYpo4pVWS2k2qgh8y6AbwcV6M9IL2vGr9orlqrskr0PFaMgMABB8iuGwNemL08j8tAswl5n1SN5uxS8hWAGmy7fPRsF6r6q0zafh86o8BuYx3PXkB98y6EeCGvT9ext1jBULtMimnbMnaPrEIqvpUDVQi/JPSaYxwK+kr1JonGy6fqAYkqAqrpcZ8LgvW9MEZFwFAmq9pd3wVAPn60hOq8Xk84yX09IsZM1a5Qaq0bGQlFZDAG7WKEAEpaYUl9yUhhpUBSYZGfBQCEubF8iYUkuE5heSYQxIEyLCei8NI5l8X9KO2CiEbDcg6/MeGlCPCCSfcxARF6wUFqf08X+EGpmIOI7geFWpeCAoWu9GdfG9z4J3uthQ3GekIOuvGhFQJ51yy0ueYBEwhyG1GUvnAtoWMN/yDjIbhwHfMuJ4kRYBIkyTlGC2UcG0iDDbgIh7nZVaZSrtd1QKT1cZGKdnwZxdfYMdtABWrjWnXNEj66taIES7kWAYD9Lkj/L14+tSqv4HGt5vQPM+g/R5ZmwmpCDH32tWZ6xkU4aqppBKegvBy25K7icVMOu3cWNLj/vpPSJiyf7JY8aOHTt2zLKXqPi6HihHotq4HGNC1CVe2LElev+tdBMymxaCGGj4TumOjzyYG/cf1/gTQQDgcIIBk6b5ECruQHpBm1LePxUhT8P7DHrm27Fl4JJC7xJSWjUxxQOUoH6ygoS6SaBcKV51oNFbNpGnPERZbVUwTgKJuOs7AQAMKWFAw711fRtWq1y1ft/vXiLjfW8AqH0aJd1Sqs3j5KTk5ORXr169fv3mzZu3b9+mpKSmpqbls3xMK71aY24lku+4icELbkowLFeaX+0Ia1F9YFKxPPF1QBQ0+2juXjkV0HUp5XqOBRH12ekpadl6ZF4JAC7nUNbNpTTlgoKCg4NDQkJDQytWrFSpcuWwsLAqVcL6Z9AuN6hStWrVyvZg1movbadWkH48QbugWJI9nqAc/kaNbL83yfK+D4iz2WbGOBXUoHMp6JzNxjs+DAB8/5OLv9Mt2hqgu9+jrQFB+CxUCWxWFEtxyA+U7f5BNQLXPyTJGQcSQOvsUg98VcTqe0mMc6BUrDq43KStZqj8lmQaLQw3WCuBzbwccaZt5YE4rFCdwCPKKMP7sRopbHeWmgYqAj6n5Djg+qlonk8q6iCuYCgBNIMTReVFuAKxxktUKXD+Mk9cbE+g84Oa53Pfb3BTFQi7IcOtyvCpGGgkfQgXh/F1CAB1jhqEPOlvBUT3w6haYDXwuSD9wVogC3g0DrcDdYGq58XdqAWfjFlITg6RAC/5U8B16gt+mT+GAtXmO5OKAVT67YOI55OcQR5mVYAKW3ViDLtD4dOxjvbUWwbc7UEBCFnxwsglLaqRFqjaecUo1xAm2xO09Wxg1fzvd5xM/y4PBvbfytYQkxxdCOAw9pmIuOnOIN8WQbdoaxiiaLdcpMBoNxJAwLijqUaG7BvLv7ACsmZyHgrz+5ek68ZktYMWwQHAut7amBwmY9qxCYHAcw3tdyH252kTzXTTSZHXnAIQtOSJgY8pLjIMiJ73pflWjP1p2hyGDbSDNnKYtnrSAOyqTUyj6L9r4AqMVtNyUJy2awQxcpIrE4SvilCOXBLKBQA8ms7840psenZBYWHex7dPTv44rLod8A1YHBmhvLahEOgaGaEcuTzUjOukyAjxkaMdaAB+w3Yn6lh0rw5NDAGypv3aCCkjl1YWA43XRChHzq/AUH15ZITy6rogB+LeQAYA9yeUwpbA6rC8ACVQTSe/ag1atm3TrE4lbzv4vLQO6bb4j7P3Xia9fp308t6ZrYu7V7SFz01eeK0hi/dTUhsWvy16/IR87tq7+waFhgb5utvBZyk3TB5jJ03zK8j7/2Sfu/yw6I9qcngtTkMLEGLcLB9x9j0vm9AyhMbbY33EOHTcX4AiLRBGIYiGewtrWHPzH34iD8Xqe1scsgUhYsqesTWcwP0JqSXYBvX6/YUBRRe2tTg8FYdoSrv04+xkSvG6lUcSdChhenWLw1YZzJooaEJJb7lZHPoXyFImvwGLo/dN9cpqanmACQbV2mZrgXA7pVZv6oIlsn6iOhVNAstkrzQ1KlljY6GA7nHqk7PUDiyW4Qd1KnO/jxYsmE6DTn9Uj8L7C/3BwuncJvLsf+mZZT4j+ebGAX5gsQQAVlA4IAQBAADQGQCdASrsAVwAPpE+mUiloyKhLR/IALASCWlu4XPeABnZ17foB/APwA/QD8/e/wd8OjU8ALLWUFxh0dVsdKq6pSNNVEckrS/OSVdE6snmmn6WVa2egy8YbuC2u78WDidXQYPfMAQfkNmydKtqgAXC2SiGZwjWOWLnVt36Oq2OWJWVqo7zhUHBc3KH4Y+zNIfXS7RNxRdgdHVbGDwjo6qPKcUE7BmouzravA5R9MgCPvbdSquqUjTU5uGIwZP7HCCs+1KRcfgzqUUh1cWqMTIXHxYOPiuqAAD+82ATHDLPU/W0F/8R2d9bPCGV/d/xknWQKbIYAgRxInJ0OfkDh77wwAAAAA==" alt="Homes247" width="492" height="92"></a><button type="button" class="langbtn" id="langbtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><span id="langshort">EN</span></button></div>
   <nav aria-label="Sections">
-    <a href="#compass" id="t-compass">Compass</a>
-    <a href="#plan" id="t-plan">Floor plan</a>
-    <a href="#readings" id="t-readings">Readings<b id="rcount">0</b></a>
-    <a href="#guide" id="t-guide">Guide</a>
+    <a href="#compass" id="t-compass" data-i="tab_compass">Compass</a>
+    <a href="#plan" id="t-plan" data-i="tab_plan">Floor plan</a>
+    <a href="#readings" id="t-readings"><span data-i="tab_readings">Readings</span><b id="rcount">0</b></a>
+    <a href="#guide" id="t-guide" data-i="tab_guide">Guide</a>
   </nav>
 </header>
 <main>
@@ -172,34 +187,34 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <section id="v-compass">
   <div class="cv">
     <div class="dialwrap">
-      <svg id="dial" viewBox="-215 -232 430 447" role="slider" tabindex="0" aria-label="Compass dial. In manual mode, drag or use arrow keys to set the bearing." aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+      <svg id="dial" viewBox="-215 -232 430 447" role="slider" tabindex="0" data-ia="dial_aria" aria-label="Compass dial. In manual mode, drag or use arrow keys to set the bearing." aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
         <g id="rot"></g>
         <path d="M0 -197 L-14 -227 L14 -227Z" class="ptr"/>
         <g id="bub" display="none"><circle r="24" class="bring"/><circle id="bdot" r="8" class="bdot"/></g>
       </svg>
     </div>
     <div>
-      <p class="status" role="status"><span class="dot" id="dot"></span><span id="status">Starting the compass</span></p>
-      <div class="degrow"><span id="deg" class="deg">0°</span><span id="ref" class="ref">manual</span></div>
+      <p class="status" role="status"><span class="dot" id="dot"></span><span id="status">…</span></p>
+      <div class="degrow"><span id="deg" class="deg">0°</span><span id="ref" class="ref"></span></div>
       <p id="zone" class="zone"></p>
       <p id="facing" class="muted"></p>
       <div class="acts">
-        <button id="start" class="btn pri" type="button" hidden>Start compass</button>
+        <button id="start" class="btn pri" type="button" data-i="start" hidden>Start compass</button>
         <button id="hold" class="btn" type="button" hidden>Hold reading</button>
-        <button id="save" class="btn pri" type="button">Save reading</button>
-        <label class="bear" for="bear">Bearing <input id="bear" type="number" min="0" max="359" step="1" inputmode="numeric">°</label>
+        <button id="save" class="btn pri" type="button" data-i="save">Save reading</button>
+        <label class="bear" for="bear"><span data-i="bearing">Bearing</span> <input id="bear" type="number" min="0" max="359" step="1" inputmode="numeric">°</label>
       </div>
       <div class="sec">
         <div class="sech"><span class="gdot" id="secdot"></span><b id="secname"></b> <span class="muted" id="secsa"></span></div>
         <p id="secmeta" class="muted small"></p>
-        <dl><dt>Good for</dt><dd id="secgood"></dd><dt>Avoid</dt><dd id="secavoid"></dd></dl>
+        <dl><dt data-i="good_for">Good for</dt><dd id="secgood"></dd><dt data-i="avoid">Avoid</dt><dd id="secavoid"></dd></dl>
       </div>
-      <p class="hint">Main door: stand just inside it, facing out. A room: stand at the centre of the home and point the top of the phone at the room.</p>
+      <p class="hint" data-i="hint"></p>
       <details>
-        <summary>Settings and calibration</summary>
-        <label for="decl">True-north correction <input id="decl" type="number" min="-30" max="30" step="0.1" inputmode="decimal">° (east is +)</label>
-        <p class="small muted">Leave this at 0 to read magnetic north, which is what most Vastu consultants use. In India the gap to true north is small, about 1 to 2 degrees.</p>
-        <p class="small muted">If the reading jumps or looks wrong, move the phone in a slow figure 8 three times. Keep it away from steel tables, magnets, speakers and wiring, and take two or three readings a step apart.</p>
+        <summary data-i="settings">Settings and calibration</summary>
+        <label for="decl"><span data-i="decl">True-north correction</span> <input id="decl" type="number" min="-30" max="30" step="0.1" inputmode="decimal"><span data-i="decl_unit">° (east is +)</span></label>
+        <p class="small muted" data-i="decl_note"></p>
+        <p class="small muted" data-i="calib_note"></p>
       </details>
     </div>
   </div>
@@ -217,33 +232,33 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
           </g>
           <path d="M384 165 A40 40 0 0 0 344 125" fill="none" stroke="#9a8f8a" stroke-width="1.5" stroke-dasharray="4 3"/>
           <g stroke="#9a8f8a" stroke-width="1.5"><path d="M196 22 V58 M204 22 V58 M212 22 V58 M220 22 V58 M228 22 V58 M236 22 V58 M244 22 V58"/></g>
-          <g font-family="Hind,sans-serif" font-size="14" fill="#8a7f7a" text-anchor="middle">
-            <text x="83" y="70">Bed 2</text><text x="220" y="92">Living</text><text x="337" y="62">Pooja</text>
-            <text x="83" y="166">Dining</text><text x="220" y="166">Open hall</text><text x="330" y="118">Foyer</text>
-            <text x="98" y="262">Master bedroom</text><text x="215" y="270">Toilet</text><text x="317" y="262">Kitchen</text>
+          <g class="sptxt" font-size="14" fill="#8a7f7a" text-anchor="middle">
+            <text x="83" y="70" data-i="sp_bed2">Bed 2</text><text x="220" y="92" data-i="sp_living">Living</text><text x="337" y="62" data-i="sp_pooja">Pooja</text>
+            <text x="83" y="166" data-i="sp_dining">Dining</text><text x="220" y="166" data-i="sp_hall">Open hall</text><text x="330" y="118" data-i="sp_foyer">Foyer</text>
+            <text x="98" y="262" data-i="sp_master">Master bedroom</text><text x="215" y="270" data-i="sp_toilet">Toilet</text><text x="317" y="262" data-i="sp_kitchen">Kitchen</text>
           </g>
         </svg>
         <img id="pimg" alt="Your floor plan" hidden></div>
-        <svg id="ov" aria-label="Vastu chakra over the plan. Tap to place the chosen room."></svg>
+        <svg id="ov" data-ia="p_ov_aria" aria-label="Vastu chakra over the plan. Tap to place the chosen room."></svg>
       </div>
-      <p class="small muted" id="psample">Sample plan with sample pins. Upload your own plan to start.</p>
+      <p class="small muted" id="psample" data-i="p_sample"></p>
     </div>
     <div class="pctl">
       <div class="acts">
-        <label class="btn pri file">Upload floor plan<input id="pfile" type="file" accept="image/*"></label>
-        <button id="premove" class="btn" type="button" hidden>Remove plan</button>
+        <label class="btn pri file"><span data-i="p_upload">Upload floor plan</span><input id="pfile" type="file" accept="image/*"></label>
+        <button id="premove" class="btn" type="button" data-i="p_remove" hidden>Remove plan</button>
       </div>
       <div>
-        <label for="north">Where north points on the plan: <output id="northv">0°</output></label>
+        <label for="north"><span data-i="p_north">Where north points on the plan:</span> <output id="northv">0°</output></label>
         <input id="north" type="range" min="0" max="359" step="1">
-        <div class="seg" id="snap"><button type="button" data-n="0">Up</button><button type="button" data-n="90">Right</button><button type="button" data-n="180">Down</button><button type="button" data-n="270">Left</button></div>
+        <div class="seg" id="snap"><button type="button" data-n="0" data-i="p_up">Up</button><button type="button" data-n="90" data-i="p_right">Right</button><button type="button" data-n="180" data-i="p_down">Down</button><button type="button" data-n="270" data-i="p_left">Left</button></div>
       </div>
-      <div><label for="psize">Centre (Brahmasthan) size</label><input id="psize" type="range" min="8" max="30" step="1"></div>
-      <div class="seg" id="grid"><button type="button" data-g="8" aria-pressed="true">8 directions</button><button type="button" data-g="16" aria-pressed="false">16 zones</button></div>
+      <div><label for="psize" data-i="p_bz">Centre (Brahmasthan) size</label><input id="psize" type="range" min="8" max="30" step="1"></div>
+      <div class="seg" id="grid"><button type="button" data-g="8" aria-pressed="true" data-i="p_g8">8 directions</button><button type="button" data-g="16" aria-pressed="false" data-i="p_g16">16 zones</button></div>
       <div>
-        <label for="pinroom">Pin a room</label>
+        <label for="pinroom" data-i="p_pin">Pin a room</label>
         <select id="pinroom" style="width:100%"></select>
-        <p class="hint" style="margin-top:6px">Tap the plan to drop the pin. Drag the turmeric dot to the centre of the home.</p>
+        <p class="hint" style="margin-top:6px" data-i="p_pinhint"></p>
       </div>
       <ul id="plist" class="plist"></ul>
     </div>
@@ -252,58 +267,70 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 <section id="v-readings" hidden>
   <div class="vh">
-    <h2>Saved readings</h2>
-    <div class="acts"><button id="copy" class="btn" type="button">Copy all</button><button id="clear" class="btn" type="button">Clear all</button></div>
+    <h2 data-i="r_title">Saved readings</h2>
+    <div class="acts"><button id="copy" class="btn" type="button" data-i="r_copy">Copy all</button><button id="clear" class="btn" type="button" data-i="r_clear">Clear all</button></div>
   </div>
-  <p id="rsample" class="small muted">These are sample readings. They go away when you save your first one.</p>
+  <p id="rsample" class="small muted" data-i="r_sample"></p>
   <ul id="rlist" class="rlist"></ul>
-  <p id="rempty" class="empty" hidden>No readings yet. Open the Compass tab, point the phone and tap "Save reading".</p>
+  <p id="rempty" class="empty" data-i="r_empty" hidden></p>
 </section>
 
 <section id="v-guide" hidden>
   <div class="gtop">
     <div>
-      <h2>Reading your home</h2>
-      <ol>
-        <li>Hold the phone flat at waist height, top edge pointing ahead. Keep the bubble in the centre ring.</li>
-        <li>For the main door, stand just inside it and face out. The bearing is the direction the home faces.</li>
-        <li>For a room, stand at the centre of the home (the Brahmasthan) and point the phone at the room.</li>
-        <li>Tap "Hold reading", check it, then "Save reading" and pick the room.</li>
-        <li>Take two or three readings a step apart. If they differ by more than about 5°, recalibrate with a figure 8.</li>
-      </ol>
+      <h2 data-i="g_read">Reading your home</h2>
+      <ol id="gsteps"></ol>
     </div>
     <div>
-      <h2>How the dial works</h2>
-      <p>The ring shows the 16 Vastu zones of 22.5° each. The advice uses the 8 main directions of 45° each, plus the centre. The four corners are tinted by their element: water in the north-east, fire in the south-east, earth in the south-west and air in the north-west. The grid inside is the 81-pada Vastu Purusha Mandala, with the Brahmasthan at its heart.</p>
-      <p class="note">This is common, traditional Vastu guidance. Schools and consultants differ on details. Before buying, building or breaking a wall, ask a Vastu consultant.</p>
+      <h2 data-i="g_dial">How the dial works</h2>
+      <p data-i="g_dial_p"></p>
+      <p class="note" data-i="g_note"></p>
     </div>
   </div>
-  <h2>The eight directions and the centre</h2>
+  <h2 data-i="g_dirs">The eight directions and the centre</h2>
   <div id="gcards" class="gcards"></div>
-  <h2>Where each room goes</h2>
-  <div class="scroll"><table class="stack" id="gtable"><thead><tr><th>Room</th><th>Best</th><th>Also works</th><th>Avoid</th></tr></thead><tbody></tbody></table></div>
+  <h2 data-i="g_rooms">Where each room goes</h2>
+  <div class="scroll"><table class="stack" id="gtable"><thead><tr><th data-i="th_room">Room</th><th data-i="th_best">Best</th><th data-i="th_ok">Also works</th><th data-i="th_avoid">Avoid</th></tr></thead><tbody></tbody></table></div>
 </section>
 
 </main>
 
 <dialog id="dlg">
   <form id="sform">
-    <h2 style="margin:0">Save this reading</h2>
+    <h2 style="margin:0" data-i="d_title">Save this reading</h2>
     <p id="dlgdeg" class="zone" style="margin:0"></p>
-    <label for="sroom">Room or spot<select id="sroom"></select></label>
-    <label for="snote">Note (optional)<input id="snote" maxlength="40" placeholder="For example: first floor"></label>
+    <label for="sroom"><span data-i="d_room">Room or spot</span><select id="sroom"></select></label>
+    <label for="snote"><span data-i="d_note">Note (optional)</span><input id="snote" maxlength="40" data-ip="d_note_ph"></label>
     <p id="shint" class="small muted" style="margin:0"></p>
-    <div class="acts" style="justify-content:flex-end"><button type="button" class="btn" id="scancel">Cancel</button><button type="submit" class="btn pri">Save</button></div>
+    <div class="acts" style="justify-content:flex-end"><button type="button" class="btn" id="scancel" data-i="d_cancel">Cancel</button><button type="submit" class="btn pri" data-i="d_save">Save</button></div>
   </form>
+</dialog>
+<dialog id="ldlg" aria-labelledby="ltitle">
+  <div class="lwrap">
+    <h2 id="ltitle" style="margin:0" data-i="lang_title">Choose language</h2>
+    <ul class="llist" id="llist"></ul>
+    <div class="acts" style="justify-content:flex-end"><button type="button" class="btn" id="lclose" data-i="d_cancel">Cancel</button></div>
+  </div>
 </dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <aside class="adbar" aria-label="Advertisement">
   <!-- Ad slot: replace the contents of .adslot with your ad network's unit (320x50 on phones, 468x60 on wider screens). -->
-  <div class="adslot" id="adslot"><span class="adtag">Ad</span><span class="adsz-d">Ad space · 468 × 60</span><span class="adsz-m">Ad space · 320 × 50</span></div>
+  <div class="adslot" id="adslot"><span class="adtag">Ad</span><span class="adsz-d"><span data-i="ad_space">Ad space</span> · 468 × 60</span><span class="adsz-m"><span data-i="ad_space">Ad space</span> · 320 × 50</span></div>
 </aside>
 
+<script type="application/json" id="i18n">
+{
+"en":{"name":"English","en":"English","short":"EN","loc":"en-IN","ui":{"sub":"वास्तु दिशा","tab_compass":"Compass","tab_plan":"Floor plan","tab_readings":"Readings","tab_guide":"Guide","lang":"Language","lang_title":"Choose language","dial_aria":"Compass dial. In manual mode, drag or use arrow keys to set the bearing.","start":"Start compass","hold":"Hold reading","resume":"Resume live","save":"Save reading","bearing":"Bearing","good_for":"Good for","avoid":"Avoid","hint":"Main door: stand just inside it, facing out. A room: stand at the centre of the home and point the top of the phone at the room.","settings":"Settings and calibration","decl":"True-north correction","decl_unit":"° (east is +)","decl_note":"Leave this at 0 to read magnetic north, which is what most Vastu consultants use. In India the gap to true north is small, about 1 to 2 degrees.","calib_note":"If the reading jumps or looks wrong, move the phone in a slow figure 8 three times. Keep it away from steel tables, magnets, speakers and wiring, and take two or three readings a step apart.","ref_mag":"magnetic","ref_true":"true north","ref_manual":"set by hand","st_waiting":"Waiting for the compass sensor","st_perm":"Tap “Start compass” to allow motion access","st_denied":"Motion access was refused. Reload the page to ask again, or set the bearing by hand.","st_insecure":"Live compass needs an https link. Manual mode: drag the dial or type a bearing.","st_nosensor":"No live compass here: this device has no sensor, or the page is inside a preview. Manual mode: drag the dial or type a bearing.","st_held":"Held at {d}°. Tap “Resume live” to follow the phone again.","st_live_mag":"Live, magnetic north","st_live_true":"Live, true north","st_acc":", about ±{a}°","st_lowacc":". Low accuracy: move the phone in a slow figure 8","st_flat":". Hold the phone flat","facing":"As a main-door bearing, the home is {dir}-facing.","sector":"{dir} sector","lord":"Lord","planet":"Planet","element":"Element","p_sample":"Sample plan with sample pins. Upload your own plan to start.","p_upload":"Upload floor plan","p_remove":"Remove plan","p_north":"Where north points on the plan:","p_up":"Up","p_right":"Right","p_down":"Down","p_left":"Left","p_bz":"Centre (Brahmasthan) size","p_g8":"8 directions","p_g16":"16 zones","p_pin":"Pin a room","p_pinhint":"Tap the plan to drop the pin. Drag the turmeric dot to the centre of the home.","p_nopins":"No pins yet. Choose a room above, then tap the plan.","p_centre":"Centre (Brahmasthan)","p_ov_aria":"Vastu chakra over the plan. Tap to place the chosen room.","p_img_alt":"Your floor plan","sp_bed2":"Bed 2","sp_living":"Living","sp_pooja":"Pooja","sp_dining":"Dining","sp_hall":"Open hall","sp_foyer":"Foyer","sp_master":"Master bedroom","sp_toilet":"Toilet","sp_kitchen":"Kitchen","r_title":"Saved readings","r_copy":"Copy all","r_clear":"Clear all","r_clear2":"Tap again to clear","r_sample":"These are sample readings. They go away when you save your first one.","r_empty":"No readings yet. Open the Compass tab, point the phone and tap “Save reading”.","r_head":"VastComp readings","g_read":"Reading your home","g_dial":"How the dial works","g_dial_p":"The ring shows the 16 Vastu zones of 22.5° each. The advice uses the 8 main directions of 45° each, plus the centre. The four corners are tinted by their element: water in the north-east, fire in the south-east, earth in the south-west and air in the north-west. The grid inside is the 81-pada Vastu Purusha Mandala, with the Brahmasthan at its heart.","g_note":"This is common, traditional Vastu guidance. Schools and consultants differ on details. Before buying, building or breaking a wall, ask a Vastu consultant.","g_dirs":"The eight directions and the centre","g_rooms":"Where each room goes","th_room":"Room","th_best":"Best","th_ok":"Also works","th_avoid":"Avoid","none":"None","span":"{a}° to {b}°","mid_ninth":"The middle ninth of the home","d_title":"Save this reading","d_room":"Room or spot","d_note":"Note (optional)","d_note_ph":"For example: first floor","d_cancel":"Cancel","d_save":"Save","h_door":"Stand just inside the main door, facing out, with the phone flat.","h_room":"Stand at the centre of the home and point the top of the phone at this spot.","t_nothing":"Nothing to copy yet","t_copied":"Copied. Paste it into WhatsApp or a note.","t_copyblock":"Copy was blocked here. Select the list and copy it by hand.","t_deleted":"Deleted {x}","t_undo":"Undo","t_cleared":"All readings cleared","t_view":"View","t_notstored":" (not stored: this browser blocks saving)","t_removed":"Removed {x}","t_pickimg":"Please choose a PNG or JPG picture of the plan","t_planok":"Plan loaded. Set where north points, then pin the rooms.","t_planbig":"Plan loaded. It is too large to keep after you close the page.","t_badimg":"That picture could not be opened. Try a PNG or JPG.","t_planrm":"Plan removed","a_del":"Delete {x} reading","a_rmpin":"Remove {x} pin","ad_space":"Ad space","deg_aria":"{d} degrees, {z}"},"steps":["Hold the phone flat at waist height, top edge pointing ahead. Keep the bubble in the centre ring.","For the main door, stand just inside it and face out. The bearing is the direction the home faces.","For a room, stand at the centre of the home (the Brahmasthan) and point the phone at the room.","Tap “Hold reading”, check it, then “Save reading” and pick the room.","Take two or three readings a step apart. If they differ by more than about 5°, recalibrate with a figure 8."],"zf":["North","North-north-east","North-east","East-north-east","East","East-south-east","South-east","South-south-east","South","South-south-west","South-west","West-south-west","West","West-north-west","North-west","North-north-west"],"vl":{"good":"Good","ok":"Works","avoid":"Avoid","none":"Not a classic spot"},"rooms":{"door":["Main door","Door"],"kitchen":["Kitchen","Kitchen"],"master":["Master bedroom","Master bed"],"pooja":["Pooja room","Pooja"],"toilet":["Toilet","Toilet"],"living":["Living room","Living"],"kids":["Children's bedroom","Kids room"],"guest":["Guest bedroom","Guest room"],"study":["Study","Study"],"dining":["Dining","Dining"],"stairs":["Staircase","Stairs"],"sump":["Underground water tank","Sump"],"ohtank":["Overhead water tank","OH tank"],"store":["Heavy storage","Storage"],"parking":["Car parking","Parking"],"other":["Other spot","Spot"]},"sec":{"N":{"n":"North","t":"Uttara · उत्तर","lord":"Kubera, keeper of wealth","pl":"Mercury","good":"Main entrance, living room, cash locker, open space and windows","avoid":"Kitchen, staircase, heavy storage, toilet"},"NE":{"n":"North-east","t":"Ishanya · ईशान","lord":"Ishana (Shiva)","pl":"Jupiter","el":"Water","good":"Pooja or meditation room, underground water tank, entrance, open and light space","avoid":"Toilet, kitchen, staircase, heavy furniture, overhead tank"},"E":{"n":"East","t":"Purva · पूर्व","lord":"Indra","pl":"Sun","good":"Main entrance, living room, study, windows for the morning sun","avoid":"Tall walls or heavy rooms that block the morning light, staircase"},"SE":{"n":"South-east","t":"Agneya · आग्नेय","lord":"Agni","pl":"Venus","el":"Fire","good":"Kitchen, electrical panel, inverter or generator","avoid":"Master bedroom, pooja room, underground water tank, main entrance"},"S":{"n":"South","t":"Dakshina · दक्षिण","lord":"Yama","pl":"Mars","good":"Bedrooms, staircase, storage, thick high walls","avoid":"Underground water tank, pooja room, low or open ground"},"SW":{"n":"South-west","t":"Nairutya · नैऋत्य","lord":"Nirriti","pl":"Rahu","el":"Earth","good":"Master bedroom, heavy furniture, safe, overhead water tank","avoid":"Main entrance, toilet, kitchen, underground water, open space"},"W":{"n":"West","t":"Paschima · पश्चिम","lord":"Varuna","pl":"Saturn","good":"Dining room, children's room, overhead water tank","avoid":"Low ground or large openings (keep the west heavier than the east)"},"NW":{"n":"North-west","t":"Vayavya · वायव्य","lord":"Vayu","pl":"Moon","el":"Air","good":"Guest room, toilet, car parking, store for goods, second choice for the kitchen","avoid":"Master bedroom, heavy storage"},"C":{"n":"Centre","t":"Brahmasthan · ब्रह्मस्थान","lord":"Brahma","el":"Space","good":"Open hall or courtyard, light and air","avoid":"Pillars, toilet, staircase, kitchen, heavy furniture"}}},
+"hi":{"name":"हिन्दी","en":"Hindi","short":"हि","loc":"hi-IN","ui":{"sub":"वास्तु दिशा","tab_compass":"कम्पास","tab_plan":"नक्शा","tab_readings":"रीडिंग","tab_guide":"गाइड","lang":"भाषा","lang_title":"भाषा चुनें","dial_aria":"कम्पास डायल। मैनुअल मोड में दिशा सेट करने के लिए खींचें या तीर कुंजियाँ दबाएँ।","start":"कम्पास शुरू करें","hold":"रीडिंग रोकें","resume":"लाइव पर लौटें","save":"रीडिंग सेव करें","bearing":"दिशा कोण","good_for":"इसके लिए उत्तम","avoid":"टालें","hint":"मुख्य द्वार: दरवाज़े के ठीक अंदर, बाहर की ओर मुँह करके खड़े हों। किसी कमरे के लिए: घर के बीच में खड़े होकर फ़ोन का ऊपरी सिरा उस कमरे की ओर करें।","settings":"सेटिंग और कैलिब्रेशन","decl":"ट्रू-नॉर्थ सुधार","decl_unit":"° (पूर्व = +)","decl_note":"चुंबकीय उत्तर पढ़ने के लिए इसे 0 पर रखें। ज़्यादातर वास्तु सलाहकार यही इस्तेमाल करते हैं। भारत में ट्रू नॉर्थ से अंतर बहुत कम है, लगभग 1 से 2 डिग्री।","calib_note":"अगर रीडिंग उछलती है या गलत लगती है, तो फ़ोन को धीरे-धीरे 8 के आकार में तीन बार घुमाएँ। स्टील की मेज़, चुंबक, स्पीकर और बिजली के तारों से दूर रखें, और एक-एक कदम हटकर दो-तीन रीडिंग लें।","ref_mag":"चुंबकीय","ref_true":"ट्रू नॉर्थ","ref_manual":"हाथ से सेट","st_waiting":"कम्पास सेंसर का इंतज़ार","st_perm":"मोशन की अनुमति देने के लिए “कम्पास शुरू करें” दबाएँ","st_denied":"मोशन की अनुमति नहीं मिली। दोबारा पूछने के लिए पेज रीलोड करें, या दिशा हाथ से सेट करें।","st_insecure":"लाइव कम्पास के लिए https लिंक ज़रूरी है। मैनुअल मोड: डायल घुमाएँ या दिशा कोण लिखें।","st_nosensor":"यहाँ लाइव कम्पास नहीं है: इस डिवाइस में सेंसर नहीं है, या पेज प्रीव्यू में खुला है। मैनुअल मोड: डायल घुमाएँ या दिशा कोण लिखें।","st_held":"{d}° पर रोका गया। फ़ोन के साथ चलने के लिए “लाइव पर लौटें” दबाएँ।","st_live_mag":"लाइव, चुंबकीय उत्तर","st_live_true":"लाइव, ट्रू नॉर्थ","st_acc":", लगभग ±{a}°","st_lowacc":"। सटीकता कम है: फ़ोन को धीरे से 8 के आकार में घुमाएँ","st_flat":"। फ़ोन को सपाट रखें","facing":"अगर यह मुख्य द्वार की दिशा है, तो घर {dir}-मुखी है।","sector":"{dir} दिशा","lord":"देवता","planet":"ग्रह","element":"तत्व","p_sample":"नमूना नक्शा और नमूना पिन। शुरू करने के लिए अपना नक्शा अपलोड करें।","p_upload":"नक्शा अपलोड करें","p_remove":"नक्शा हटाएँ","p_north":"नक्शे पर उत्तर किस ओर है:","p_up":"ऊपर","p_right":"दाएँ","p_down":"नीचे","p_left":"बाएँ","p_bz":"केंद्र (ब्रह्मस्थान) का आकार","p_g8":"8 दिशाएँ","p_g16":"16 ज़ोन","p_pin":"कमरे का पिन लगाएँ","p_pinhint":"पिन लगाने के लिए नक्शे पर टैप करें। हल्दी-रंग का बिंदु खींचकर घर के बीच में रखें।","p_nopins":"अभी कोई पिन नहीं। ऊपर से कमरा चुनें, फिर नक्शे पर टैप करें।","p_centre":"केंद्र (ब्रह्मस्थान)","p_ov_aria":"नक्शे पर वास्तु चक्र। चुना हुआ कमरा रखने के लिए टैप करें।","p_img_alt":"आपका नक्शा","sp_bed2":"बेडरूम 2","sp_living":"बैठक","sp_pooja":"पूजा","sp_dining":"भोजन","sp_hall":"खुला हॉल","sp_foyer":"प्रवेश","sp_master":"मास्टर बेडरूम","sp_toilet":"शौचालय","sp_kitchen":"रसोई","r_title":"सेव की गई रीडिंग","r_copy":"सब कॉपी करें","r_clear":"सब मिटाएँ","r_clear2":"मिटाने के लिए फिर टैप करें","r_sample":"ये नमूना रीडिंग हैं। आपकी पहली रीडिंग सेव होते ही ये हट जाएँगी।","r_empty":"अभी कोई रीडिंग नहीं। कम्पास टैब खोलें, फ़ोन घुमाएँ और “रीडिंग सेव करें” दबाएँ।","r_head":"VastComp रीडिंग","g_read":"अपने घर की रीडिंग लें","g_dial":"डायल कैसे काम करता है","g_dial_p":"घेरे में 22.5° के 16 वास्तु ज़ोन हैं। सलाह 45° की 8 मुख्य दिशाओं और केंद्र पर आधारित है। चारों कोने अपने तत्व के रंग में हैं: ईशान में जल, आग्नेय में अग्नि, नैऋत्य में पृथ्वी और वायव्य में वायु। अंदर का जाल 81 पदों वाला वास्तु पुरुष मंडल है, जिसके बीच में ब्रह्मस्थान है।","g_note":"यह आम, पारंपरिक वास्तु मार्गदर्शन है। अलग-अलग परंपराओं और सलाहकारों की राय में थोड़ा अंतर होता है। घर खरीदने, बनवाने या दीवार तोड़ने से पहले किसी वास्तु सलाहकार से पूछें।","g_dirs":"आठ दिशाएँ और केंद्र","g_rooms":"कौन-सा कमरा कहाँ","th_room":"कमरा","th_best":"सबसे अच्छा","th_ok":"यह भी ठीक","th_avoid":"टालें","none":"कोई नहीं","span":"{a}° से {b}°","mid_ninth":"घर का बीच का नौवाँ हिस्सा","d_title":"यह रीडिंग सेव करें","d_room":"कमरा या जगह","d_note":"नोट (वैकल्पिक)","d_note_ph":"जैसे: पहली मंज़िल","d_cancel":"रद्द करें","d_save":"सेव करें","h_door":"मुख्य द्वार के ठीक अंदर, बाहर की ओर मुँह करके, फ़ोन सपाट रखकर खड़े हों।","h_room":"घर के बीच में खड़े होकर फ़ोन का ऊपरी सिरा इस जगह की ओर करें।","t_nothing":"अभी कॉपी करने को कुछ नहीं","t_copied":"कॉपी हो गया। इसे WhatsApp या नोट में पेस्ट करें।","t_copyblock":"यहाँ कॉपी रुक गया। सूची चुनकर हाथ से कॉपी करें।","t_deleted":"{x} हटाया गया","t_undo":"वापस लें","t_cleared":"सारी रीडिंग मिटा दी गईं","t_view":"देखें","t_notstored":" (सेव नहीं हुआ: यह ब्राउज़र सेव करने नहीं देता)","t_removed":"{x} हटाया गया","t_pickimg":"कृपया नक्शे की PNG या JPG तस्वीर चुनें","t_planok":"नक्शा लोड हो गया। उत्तर की दिशा सेट करें, फिर कमरों के पिन लगाएँ।","t_planbig":"नक्शा लोड हो गया। यह इतना बड़ा है कि पेज बंद करने के बाद याद नहीं रहेगा।","t_badimg":"यह तस्वीर नहीं खुल सकी। PNG या JPG आज़माएँ।","t_planrm":"नक्शा हटाया गया","a_del":"{x} रीडिंग हटाएँ","a_rmpin":"{x} पिन हटाएँ","ad_space":"विज्ञापन स्थान","deg_aria":"{d} डिग्री, {z}"},"steps":["फ़ोन को कमर की ऊँचाई पर सपाट पकड़ें, ऊपरी सिरा सामने की ओर। बुलबुला बीच के घेरे में रखें।","मुख्य द्वार के लिए दरवाज़े के ठीक अंदर खड़े होकर बाहर की ओर देखें। जो दिशा कोण आए, घर उसी दिशा की ओर है।","किसी कमरे के लिए घर के बीच (ब्रह्मस्थान) में खड़े होकर फ़ोन उस कमरे की ओर करें।","“रीडिंग रोकें” दबाएँ, जाँचें, फिर “रीडिंग सेव करें” दबाकर कमरा चुनें।","एक-एक कदम हटकर दो-तीन रीडिंग लें। अगर उनमें लगभग 5° से ज़्यादा अंतर हो, तो 8 के आकार में घुमाकर फिर से कैलिब्रेट करें।"],"zf":["उत्तर","उत्तर-उत्तर-पूर्व","उत्तर-पूर्व","पूर्व-उत्तर-पूर्व","पूर्व","पूर्व-दक्षिण-पूर्व","दक्षिण-पूर्व","दक्षिण-दक्षिण-पूर्व","दक्षिण","दक्षिण-दक्षिण-पश्चिम","दक्षिण-पश्चिम","पश्चिम-दक्षिण-पश्चिम","पश्चिम","पश्चिम-उत्तर-पश्चिम","उत्तर-पश्चिम","उत्तर-उत्तर-पश्चिम"],"vl":{"good":"उत्तम","ok":"ठीक है","avoid":"टालें","none":"पारंपरिक स्थान नहीं"},"rooms":{"door":["मुख्य द्वार","द्वार"],"kitchen":["रसोई","रसोई"],"master":["मास्टर बेडरूम","मास्टर बेड"],"pooja":["पूजा घर","पूजा"],"toilet":["शौचालय","शौचालय"],"living":["बैठक (लिविंग रूम)","बैठक"],"kids":["बच्चों का कमरा","बच्चे"],"guest":["मेहमान कक्ष","मेहमान"],"study":["अध्ययन कक्ष","अध्ययन"],"dining":["भोजन कक्ष","भोजन"],"stairs":["सीढ़ियाँ","सीढ़ी"],"sump":["भूमिगत पानी की टंकी","सम्प"],"ohtank":["छत की पानी की टंकी","टंकी"],"store":["भारी सामान का भंडार","भंडार"],"parking":["कार पार्किंग","पार्किंग"],"other":["अन्य स्थान","स्थान"]},"sec":{"N":{"n":"उत्तर","t":"","lord":"कुबेर (धन के देवता)","pl":"बुध","good":"मुख्य द्वार, बैठक, तिजोरी (कैश लॉकर), खुली जगह और खिड़कियाँ","avoid":"रसोई, सीढ़ियाँ, भारी सामान, शौचालय"},"NE":{"n":"उत्तर-पूर्व","t":"ईशान कोण","lord":"ईशान (शिव)","pl":"गुरु (बृहस्पति)","el":"जल","good":"पूजा या ध्यान कक्ष, भूमिगत पानी की टंकी, प्रवेश द्वार, खुली और हल्की जगह","avoid":"शौचालय, रसोई, सीढ़ियाँ, भारी फर्नीचर, छत की टंकी"},"E":{"n":"पूर्व","t":"","lord":"इंद्र","pl":"सूर्य","good":"मुख्य द्वार, बैठक, अध्ययन कक्ष, सुबह की धूप के लिए खिड़कियाँ","avoid":"सुबह की रोशनी रोकने वाली ऊँची दीवारें या भारी कमरे, सीढ़ियाँ"},"SE":{"n":"दक्षिण-पूर्व","t":"आग्नेय कोण","lord":"अग्नि","pl":"शुक्र","el":"अग्नि","good":"रसोई, बिजली का पैनल, इन्वर्टर या जनरेटर","avoid":"मास्टर बेडरूम, पूजा घर, भूमिगत पानी की टंकी, मुख्य द्वार"},"S":{"n":"दक्षिण","t":"","lord":"यम","pl":"मंगल","good":"शयनकक्ष, सीढ़ियाँ, भंडार, मोटी ऊँची दीवारें","avoid":"भूमिगत पानी की टंकी, पूजा घर, नीची या खुली ज़मीन"},"SW":{"n":"दक्षिण-पश्चिम","t":"नैऋत्य कोण","lord":"निऋति","pl":"राहु","el":"पृथ्वी","good":"मास्टर बेडरूम, भारी फर्नीचर, तिजोरी, छत की पानी की टंकी","avoid":"मुख्य द्वार, शौचालय, रसोई, भूमिगत पानी, खुली जगह"},"W":{"n":"पश्चिम","t":"","lord":"वरुण","pl":"शनि","good":"भोजन कक्ष, बच्चों का कमरा, छत की पानी की टंकी","avoid":"नीची ज़मीन या बड़े खुले हिस्से (पश्चिम को पूर्व से भारी रखें)"},"NW":{"n":"उत्तर-पश्चिम","t":"वायव्य कोण","lord":"वायु","pl":"चंद्र","el":"वायु","good":"मेहमान कक्ष, शौचालय, कार पार्किंग, सामान का भंडार, रसोई के लिए दूसरा विकल्प","avoid":"मास्टर बेडरूम, भारी सामान"},"C":{"n":"केंद्र","t":"ब्रह्मस्थान","lord":"ब्रह्मा","el":"आकाश","good":"खुला हॉल या आँगन, रोशनी और हवा","avoid":"खंभे, शौचालय, सीढ़ियाँ, रसोई, भारी फर्नीचर"}}},
+"te":{"name":"తెలుగు","en":"Telugu","short":"తె","loc":"te-IN","ui":{"sub":"వాస్తు దిశ","tab_compass":"కంపాస్","tab_plan":"ప్లాన్","tab_readings":"రీడింగ్స్","tab_guide":"గైడ్","lang":"భాష","lang_title":"భాషను ఎంచుకోండి","dial_aria":"కంపాస్ డయల్. మాన్యువల్ మోడ్‌లో దిశను సెట్ చేయడానికి లాగండి లేదా బాణం కీలు నొక్కండి.","start":"కంపాస్ ప్రారంభించండి","hold":"రీడింగ్ ఆపండి","resume":"లైవ్‌కు తిరిగి","save":"రీడింగ్ సేవ్ చేయండి","bearing":"దిశ కోణం","good_for":"వీటికి మంచిది","avoid":"వద్దు","hint":"ప్రధాన ద్వారం: ద్వారం లోపలే నిలబడి బయటకు చూడండి. గది కోసం: ఇంటి మధ్యలో నిలబడి ఫోన్ పై అంచును ఆ గది వైపు చూపండి.","settings":"సెట్టింగ్స్, క్యాలిబ్రేషన్","decl":"ట్రూ నార్త్ సవరణ","decl_unit":"° (తూర్పు = +)","decl_note":"అయస్కాంత ఉత్తరం చూపడానికి దీన్ని 0 వద్దే ఉంచండి. చాలా మంది వాస్తు నిపుణులు దీనినే వాడతారు. భారతదేశంలో ట్రూ నార్త్‌తో తేడా చాలా తక్కువ, సుమారు 1 నుండి 2 డిగ్రీలు.","calib_note":"రీడింగ్ ఎగిరిపడుతున్నా లేదా తప్పుగా అనిపించినా, ఫోన్‌ను నెమ్మదిగా 8 ఆకారంలో మూడుసార్లు తిప్పండి. స్టీల్ టేబుల్స్, అయస్కాంతాలు, స్పీకర్లు, విద్యుత్ వైర్లకు దూరంగా ఉంచి, ఒక్కో అడుగు దూరంలో రెండు మూడు రీడింగ్స్ తీసుకోండి.","ref_mag":"అయస్కాంత","ref_true":"ట్రూ నార్త్","ref_manual":"చేతితో సెట్","st_waiting":"కంపాస్ సెన్సర్ కోసం ఎదురుచూస్తోంది","st_perm":"మోషన్ అనుమతి కోసం “కంపాస్ ప్రారంభించండి” నొక్కండి","st_denied":"మోషన్ అనుమతి నిరాకరించబడింది. మళ్లీ అడగడానికి పేజీని రీలోడ్ చేయండి, లేదా దిశను చేతితో సెట్ చేయండి.","st_insecure":"లైవ్ కంపాస్‌కు https లింక్ అవసరం. మాన్యువల్ మోడ్: డయల్‌ను తిప్పండి లేదా దిశ కోణం టైప్ చేయండి.","st_nosensor":"ఇక్కడ లైవ్ కంపాస్ లేదు: ఈ పరికరంలో సెన్సర్ లేదు, లేదా పేజీ ప్రివ్యూలో తెరిచి ఉంది. మాన్యువల్ మోడ్: డయల్‌ను తిప్పండి లేదా దిశ కోణం టైప్ చేయండి.","st_held":"{d}° వద్ద ఆపబడింది. ఫోన్‌తో పాటు కదలడానికి “లైవ్‌కు తిరిగి” నొక్కండి.","st_live_mag":"లైవ్, అయస్కాంత ఉత్తరం","st_live_true":"లైవ్, ట్రూ నార్త్","st_acc":", సుమారు ±{a}°","st_lowacc":". ఖచ్చితత్వం తక్కువ: ఫోన్‌ను నెమ్మదిగా 8 ఆకారంలో తిప్పండి","st_flat":". ఫోన్‌ను సమతలంగా పట్టుకోండి","facing":"ఇది ప్రధాన ద్వారం దిశ అయితే, ఇది {dir} ముఖ ఇల్లు.","sector":"{dir} దిశ","lord":"అధిపతి","planet":"గ్రహం","element":"తత్వం","p_sample":"నమూనా ప్లాన్, నమూనా పిన్స్. మొదలుపెట్టడానికి మీ ప్లాన్ అప్‌లోడ్ చేయండి.","p_upload":"ప్లాన్ అప్‌లోడ్ చేయండి","p_remove":"ప్లాన్ తీసివేయండి","p_north":"ప్లాన్‌పై ఉత్తరం ఎటువైపు:","p_up":"పైకి","p_right":"కుడి","p_down":"కిందకు","p_left":"ఎడమ","p_bz":"కేంద్రం (బ్రహ్మస్థానం) పరిమాణం","p_g8":"8 దిశలు","p_g16":"16 జోన్లు","p_pin":"గదికి పిన్ పెట్టండి","p_pinhint":"పిన్ పెట్టడానికి ప్లాన్‌పై ట్యాప్ చేయండి. పసుపు చుక్కను ఇంటి మధ్యకు లాగండి.","p_nopins":"ఇంకా పిన్స్ లేవు. పైన గదిని ఎంచుకుని, ప్లాన్‌పై ట్యాప్ చేయండి.","p_centre":"కేంద్రం (బ్రహ్మస్థానం)","p_ov_aria":"ప్లాన్‌పై వాస్తు చక్రం. ఎంచుకున్న గదిని పెట్టడానికి ట్యాప్ చేయండి.","p_img_alt":"మీ ప్లాన్","sp_bed2":"బెడ్ 2","sp_living":"హాల్","sp_pooja":"పూజ","sp_dining":"భోజనం","sp_hall":"ఖాళీ హాల్","sp_foyer":"ప్రవేశం","sp_master":"మాస్టర్ బెడ్‌రూమ్","sp_toilet":"టాయిలెట్","sp_kitchen":"వంటగది","r_title":"సేవ్ చేసిన రీడింగ్స్","r_copy":"అన్నీ కాపీ","r_clear":"అన్నీ తొలగించు","r_clear2":"తొలగించడానికి మళ్లీ ట్యాప్ చేయండి","r_sample":"ఇవి నమూనా రీడింగ్స్. మీ మొదటి రీడింగ్ సేవ్ చేయగానే ఇవి పోతాయి.","r_empty":"ఇంకా రీడింగ్స్ లేవు. కంపాస్ ట్యాబ్ తెరిచి, ఫోన్ చూపించి “రీడింగ్ సేవ్ చేయండి” నొక్కండి.","r_head":"VastComp రీడింగ్స్","g_read":"మీ ఇంటి రీడింగ్ తీసుకోవడం","g_dial":"డయల్ ఎలా పనిచేస్తుంది","g_dial_p":"వలయంలో 22.5° చొప్పున 16 వాస్తు జోన్లు ఉంటాయి. సూచనలు 45° చొప్పున 8 ప్రధాన దిశలు, కేంద్రం ఆధారంగా ఉంటాయి. నాలుగు మూలలు వాటి తత్వం రంగులో ఉంటాయి: ఈశాన్యంలో జలం, ఆగ్నేయంలో అగ్ని, నైరుతిలో భూమి, వాయువ్యంలో వాయువు. లోపలి గళ్లు 81 పదాల వాస్తు పురుష మండలం, దాని మధ్యలో బ్రహ్మస్థానం.","g_note":"ఇది సాధారణ, సాంప్రదాయ వాస్తు సూచన. సంప్రదాయాలు, నిపుణుల మధ్య చిన్న తేడాలు ఉంటాయి. ఇల్లు కొనడానికి, కట్టడానికి లేదా గోడ పడగొట్టడానికి ముందు వాస్తు నిపుణుడిని సంప్రదించండి.","g_dirs":"ఎనిమిది దిశలు, కేంద్రం","g_rooms":"ఏ గది ఎక్కడ","th_room":"గది","th_best":"ఉత్తమం","th_ok":"ఇది కూడా సరే","th_avoid":"వద్దు","none":"ఏదీ లేదు","span":"{a}° నుండి {b}°","mid_ninth":"ఇంటి మధ్యలోని తొమ్మిదో భాగం","d_title":"ఈ రీడింగ్ సేవ్ చేయండి","d_room":"గది లేదా ప్రదేశం","d_note":"నోట్ (ఐచ్ఛికం)","d_note_ph":"ఉదా: మొదటి అంతస్తు","d_cancel":"రద్దు","d_save":"సేవ్","h_door":"ప్రధాన ద్వారం లోపలే, బయటకు చూస్తూ, ఫోన్ సమతలంగా పట్టుకుని నిలబడండి.","h_room":"ఇంటి మధ్యలో నిలబడి ఫోన్ పై అంచును ఈ ప్రదేశం వైపు చూపండి.","t_nothing":"కాపీ చేయడానికి ఇంకా ఏమీ లేదు","t_copied":"కాపీ అయింది. WhatsApp లేదా నోట్‌లో పేస్ట్ చేయండి.","t_copyblock":"ఇక్కడ కాపీ నిరోధించబడింది. జాబితాను ఎంచుకుని చేతితో కాపీ చేయండి.","t_deleted":"{x} తొలగించబడింది","t_undo":"వెనక్కి","t_cleared":"అన్ని రీడింగ్స్ తొలగించబడ్డాయి","t_view":"చూడండి","t_notstored":" (సేవ్ కాలేదు: ఈ బ్రౌజర్ సేవ్ చేయనివ్వదు)","t_removed":"{x} తీసివేయబడింది","t_pickimg":"దయచేసి ప్లాన్ యొక్క PNG లేదా JPG చిత్రాన్ని ఎంచుకోండి","t_planok":"ప్లాన్ లోడ్ అయింది. ఉత్తరం దిశ సెట్ చేసి, గదులకు పిన్స్ పెట్టండి.","t_planbig":"ప్లాన్ లోడ్ అయింది. ఇది చాలా పెద్దది కాబట్టి పేజీ మూసిన తర్వాత గుర్తుండదు.","t_badimg":"ఈ చిత్రం తెరవలేకపోయాం. PNG లేదా JPG ప్రయత్నించండి.","t_planrm":"ప్లాన్ తీసివేయబడింది","a_del":"{x} రీడింగ్ తొలగించండి","a_rmpin":"{x} పిన్ తీసివేయండి","ad_space":"ప్రకటన స్థలం","deg_aria":"{d} డిగ్రీలు, {z}"},"steps":["ఫోన్‌ను నడుము ఎత్తులో సమతలంగా, పై అంచు ముందుకు ఉండేలా పట్టుకోండి. బుడగను మధ్య వృత్తంలో ఉంచండి.","ప్రధాన ద్వారం కోసం, ద్వారం లోపలే నిలబడి బయటకు చూడండి. వచ్చే దిశ కోణమే ఇల్లు చూసే దిశ.","గది కోసం, ఇంటి మధ్యలో (బ్రహ్మస్థానం) నిలబడి ఫోన్‌ను ఆ గది వైపు చూపండి.","“రీడింగ్ ఆపండి” నొక్కి సరిచూసుకోండి, తర్వాత “రీడింగ్ సేవ్ చేయండి” నొక్కి గదిని ఎంచుకోండి.","ఒక్కో అడుగు దూరంలో రెండు మూడు రీడింగ్స్ తీసుకోండి. వాటి మధ్య సుమారు 5° కంటే ఎక్కువ తేడా ఉంటే, 8 ఆకారంలో తిప్పి మళ్లీ క్యాలిబ్రేట్ చేయండి."],"zf":["ఉత్తరం","ఉత్తర ఈశాన్యం","ఈశాన్యం","తూర్పు ఈశాన్యం","తూర్పు","తూర్పు ఆగ్నేయం","ఆగ్నేయం","దక్షిణ ఆగ్నేయం","దక్షిణం","దక్షిణ నైరుతి","నైరుతి","పడమర నైరుతి","పడమర","పడమర వాయువ్యం","వాయువ్యం","ఉత్తర వాయువ్యం"],"vl":{"good":"ఉత్తమం","ok":"సరిపోతుంది","avoid":"వద్దు","none":"సాంప్రదాయ స్థానం కాదు"},"rooms":{"door":["ప్రధాన ద్వారం","ద్వారం"],"kitchen":["వంటగది","వంటగది"],"master":["మాస్టర్ బెడ్‌రూమ్","మాస్టర్ బెడ్"],"pooja":["పూజ గది","పూజ"],"toilet":["టాయిలెట్","టాయిలెట్"],"living":["హాల్ (లివింగ్ రూమ్)","హాల్"],"kids":["పిల్లల గది","పిల్లలు"],"guest":["అతిథి గది","అతిథి"],"study":["చదువు గది","చదువు"],"dining":["భోజన గది","భోజనం"],"stairs":["మెట్లు","మెట్లు"],"sump":["భూగర్భ నీటి ట్యాంక్ (సంప్)","సంప్"],"ohtank":["ఓవర్‌హెడ్ నీటి ట్యాంక్","ట్యాంక్"],"store":["బరువైన సామాను గది","స్టోర్"],"parking":["కార్ పార్కింగ్","పార్కింగ్"],"other":["ఇతర ప్రదేశం","ప్రదేశం"]},"sec":{"N":{"n":"ఉత్తర","t":"","lord":"కుబేరుడు (ధనాధిపతి)","pl":"బుధుడు","good":"ప్రధాన ద్వారం, హాల్, నగదు లాకర్, ఖాళీ స్థలం, కిటికీలు","avoid":"వంటగది, మెట్లు, బరువైన సామాను, టాయిలెట్"},"NE":{"n":"ఈశాన్య","t":"","lord":"ఈశానుడు (శివుడు)","pl":"గురువు","el":"జలం","good":"పూజ లేదా ధ్యాన గది, భూగర్భ నీటి ట్యాంక్ (సంప్), ద్వారం, ఖాళీగా, తేలికగా ఉంచిన స్థలం","avoid":"టాయిలెట్, వంటగది, మెట్లు, బరువైన ఫర్నిచర్, ఓవర్‌హెడ్ ట్యాంక్"},"E":{"n":"తూర్పు","t":"","lord":"ఇంద్రుడు","pl":"సూర్యుడు","good":"ప్రధాన ద్వారం, హాల్, చదువు గది, ఉదయం ఎండ కోసం కిటికీలు","avoid":"ఉదయం వెలుతురును అడ్డుకునే ఎత్తైన గోడలు లేదా బరువైన గదులు, మెట్లు"},"SE":{"n":"ఆగ్నేయ","t":"","lord":"అగ్ని","pl":"శుక్రుడు","el":"అగ్ని","good":"వంటగది, ఎలక్ట్రికల్ ప్యానెల్, ఇన్వర్టర్ లేదా జనరేటర్","avoid":"మాస్టర్ బెడ్‌రూమ్, పూజ గది, భూగర్భ నీటి ట్యాంక్, ప్రధాన ద్వారం"},"S":{"n":"దక్షిణ","t":"","lord":"యముడు","pl":"కుజుడు","good":"పడక గదులు, మెట్లు, స్టోరేజ్, మందమైన ఎత్తైన గోడలు","avoid":"భూగర్భ నీటి ట్యాంక్, పూజ గది, పల్లంగా లేదా ఖాళీగా ఉన్న నేల"},"SW":{"n":"నైరుతి","t":"","lord":"నిరృతి","pl":"రాహువు","el":"భూమి","good":"మాస్టర్ బెడ్‌రూమ్, బరువైన ఫర్నిచర్, సేఫ్ (బీరువా), ఓవర్‌హెడ్ నీటి ట్యాంక్","avoid":"ప్రధాన ద్వారం, టాయిలెట్, వంటగది, భూగర్భ నీరు, ఖాళీ స్థలం"},"W":{"n":"పడమర","t":"","lord":"వరుణుడు","pl":"శని","good":"భోజన గది, పిల్లల గది, ఓవర్‌హెడ్ నీటి ట్యాంక్","avoid":"పల్లమైన నేల లేదా పెద్ద ఖాళీలు (పడమరను తూర్పు కంటే బరువుగా ఉంచండి)"},"NW":{"n":"వాయువ్య","t":"","lord":"వాయువు","pl":"చంద్రుడు","el":"వాయువు","good":"అతిథి గది, టాయిలెట్, కార్ పార్కింగ్, సరుకుల స్టోర్, వంటగదికి రెండో ఎంపిక","avoid":"మాస్టర్ బెడ్‌రూమ్, బరువైన సామాను"},"C":{"n":"కేంద్రం","t":"బ్రహ్మస్థానం","lord":"బ్రహ్మ","el":"ఆకాశం","good":"ఖాళీ హాల్ లేదా ప్రాంగణం, వెలుతురు, గాలి","avoid":"స్తంభాలు, టాయిలెట్, మెట్లు, వంటగది, బరువైన ఫర్నిచర్"}}},
+"kn":{"name":"ಕನ್ನಡ","en":"Kannada","short":"ಕ","loc":"kn-IN","ui":{"sub":"ವಾಸ್ತು ದಿಕ್ಕು","tab_compass":"ದಿಕ್ಸೂಚಿ","tab_plan":"ನಕ್ಷೆ","tab_readings":"ರೀಡಿಂಗ್","tab_guide":"ಮಾರ್ಗದರ್ಶಿ","lang":"ಭಾಷೆ","lang_title":"ಭಾಷೆ ಆಯ್ಕೆಮಾಡಿ","dial_aria":"ದಿಕ್ಸೂಚಿ ಡಯಲ್. ಮ್ಯಾನುಯಲ್ ಮೋಡ್‌ನಲ್ಲಿ ದಿಕ್ಕು ಹೊಂದಿಸಲು ಎಳೆಯಿರಿ ಅಥವಾ ಬಾಣದ ಕೀಲಿಗಳನ್ನು ಒತ್ತಿ.","start":"ದಿಕ್ಸೂಚಿ ಆರಂಭಿಸಿ","hold":"ರೀಡಿಂಗ್ ನಿಲ್ಲಿಸಿ","resume":"ಲೈವ್‌ಗೆ ಮರಳಿ","save":"ರೀಡಿಂಗ್ ಉಳಿಸಿ","bearing":"ದಿಕ್ಕಿನ ಕೋನ","good_for":"ಇವುಗಳಿಗೆ ಸೂಕ್ತ","avoid":"ಬೇಡ","hint":"ಮುಖ್ಯ ದ್ವಾರ: ಬಾಗಿಲಿನ ಒಳಗೇ ನಿಂತು ಹೊರಗೆ ನೋಡಿ. ಕೋಣೆಗೆ: ಮನೆಯ ಮಧ್ಯದಲ್ಲಿ ನಿಂತು ಫೋನ್‌ನ ಮೇಲಿನ ಅಂಚನ್ನು ಆ ಕೋಣೆಯ ಕಡೆಗೆ ತೋರಿಸಿ.","settings":"ಸೆಟ್ಟಿಂಗ್ಸ್ ಮತ್ತು ಕ್ಯಾಲಿಬ್ರೇಶನ್","decl":"ಟ್ರೂ ನಾರ್ತ್ ತಿದ್ದುಪಡಿ","decl_unit":"° (ಪೂರ್ವ = +)","decl_note":"ಕಾಂತೀಯ ಉತ್ತರವನ್ನು ಓದಲು ಇದನ್ನು 0 ನಲ್ಲೇ ಬಿಡಿ. ಹೆಚ್ಚಿನ ವಾಸ್ತು ತಜ್ಞರು ಇದನ್ನೇ ಬಳಸುತ್ತಾರೆ. ಭಾರತದಲ್ಲಿ ಟ್ರೂ ನಾರ್ತ್‌ನೊಂದಿಗಿನ ವ್ಯತ್ಯಾಸ ತುಂಬಾ ಕಡಿಮೆ, ಸುಮಾರು 1 ರಿಂದ 2 ಡಿಗ್ರಿ.","calib_note":"ರೀಡಿಂಗ್ ಜಿಗಿಯುತ್ತಿದ್ದರೆ ಅಥವಾ ತಪ್ಪಾಗಿ ಕಂಡರೆ, ಫೋನ್ ಅನ್ನು ನಿಧಾನವಾಗಿ 8 ಆಕಾರದಲ್ಲಿ ಮೂರು ಬಾರಿ ತಿರುಗಿಸಿ. ಸ್ಟೀಲ್ ಮೇಜು, ಆಯಸ್ಕಾಂತ, ಸ್ಪೀಕರ್ ಮತ್ತು ವಿದ್ಯುತ್ ತಂತಿಗಳಿಂದ ದೂರವಿಡಿ, ಮತ್ತು ಒಂದೊಂದು ಹೆಜ್ಜೆ ಅಂತರದಲ್ಲಿ ಎರಡು ಮೂರು ರೀಡಿಂಗ್ ತೆಗೆದುಕೊಳ್ಳಿ.","ref_mag":"ಕಾಂತೀಯ","ref_true":"ಟ್ರೂ ನಾರ್ತ್","ref_manual":"ಕೈಯಿಂದ ಹೊಂದಿಸಲಾಗಿದೆ","st_waiting":"ದಿಕ್ಸೂಚಿ ಸೆನ್ಸರ್‌ಗಾಗಿ ಕಾಯುತ್ತಿದೆ","st_perm":"ಮೋಷನ್ ಅನುಮತಿಗಾಗಿ “ದಿಕ್ಸೂಚಿ ಆರಂಭಿಸಿ” ಒತ್ತಿ","st_denied":"ಮೋಷನ್ ಅನುಮತಿ ನಿರಾಕರಿಸಲಾಗಿದೆ. ಮತ್ತೆ ಕೇಳಲು ಪುಟವನ್ನು ರೀಲೋಡ್ ಮಾಡಿ, ಅಥವಾ ದಿಕ್ಕನ್ನು ಕೈಯಿಂದ ಹೊಂದಿಸಿ.","st_insecure":"ಲೈವ್ ದಿಕ್ಸೂಚಿಗೆ https ಲಿಂಕ್ ಬೇಕು. ಮ್ಯಾನುಯಲ್ ಮೋಡ್: ಡಯಲ್ ತಿರುಗಿಸಿ ಅಥವಾ ದಿಕ್ಕಿನ ಕೋನ ಟೈಪ್ ಮಾಡಿ.","st_nosensor":"ಇಲ್ಲಿ ಲೈವ್ ದಿಕ್ಸೂಚಿ ಇಲ್ಲ: ಈ ಸಾಧನದಲ್ಲಿ ಸೆನ್ಸರ್ ಇಲ್ಲ, ಅಥವಾ ಪುಟ ಪ್ರಿವ್ಯೂನಲ್ಲಿ ತೆರೆದಿದೆ. ಮ್ಯಾನುಯಲ್ ಮೋಡ್: ಡಯಲ್ ತಿರುಗಿಸಿ ಅಥವಾ ದಿಕ್ಕಿನ ಕೋನ ಟೈಪ್ ಮಾಡಿ.","st_held":"{d}° ನಲ್ಲಿ ನಿಲ್ಲಿಸಲಾಗಿದೆ. ಫೋನ್ ಜೊತೆ ಚಲಿಸಲು “ಲೈವ್‌ಗೆ ಮರಳಿ” ಒತ್ತಿ.","st_live_mag":"ಲೈವ್, ಕಾಂತೀಯ ಉತ್ತರ","st_live_true":"ಲೈವ್, ಟ್ರೂ ನಾರ್ತ್","st_acc":", ಸುಮಾರು ±{a}°","st_lowacc":". ನಿಖರತೆ ಕಡಿಮೆ: ಫೋನ್ ಅನ್ನು ನಿಧಾನವಾಗಿ 8 ಆಕಾರದಲ್ಲಿ ತಿರುಗಿಸಿ","st_flat":". ಫೋನ್ ಅನ್ನು ಸಮತಟ್ಟಾಗಿ ಹಿಡಿಯಿರಿ","facing":"ಇದು ಮುಖ್ಯ ದ್ವಾರದ ದಿಕ್ಕಾಗಿದ್ದರೆ, ಇದು {dir} ಮುಖದ ಮನೆ.","sector":"{dir} ದಿಕ್ಕು","lord":"ಅಧಿಪತಿ","planet":"ಗ್ರಹ","element":"ತತ್ವ","p_sample":"ಮಾದರಿ ನಕ್ಷೆ ಮತ್ತು ಮಾದರಿ ಪಿನ್‌ಗಳು. ಆರಂಭಿಸಲು ನಿಮ್ಮ ನಕ್ಷೆಯನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.","p_upload":"ನಕ್ಷೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ","p_remove":"ನಕ್ಷೆ ತೆಗೆದುಹಾಕಿ","p_north":"ನಕ್ಷೆಯಲ್ಲಿ ಉತ್ತರ ಯಾವ ಕಡೆ:","p_up":"ಮೇಲೆ","p_right":"ಬಲ","p_down":"ಕೆಳಗೆ","p_left":"ಎಡ","p_bz":"ಕೇಂದ್ರ (ಬ್ರಹ್ಮಸ್ಥಾನ) ಗಾತ್ರ","p_g8":"8 ದಿಕ್ಕುಗಳು","p_g16":"16 ವಲಯಗಳು","p_pin":"ಕೋಣೆಗೆ ಪಿನ್ ಹಾಕಿ","p_pinhint":"ಪಿನ್ ಹಾಕಲು ನಕ್ಷೆಯ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ. ಅರಿಶಿನ ಬಣ್ಣದ ಚುಕ್ಕೆಯನ್ನು ಮನೆಯ ಮಧ್ಯಕ್ಕೆ ಎಳೆಯಿರಿ.","p_nopins":"ಇನ್ನೂ ಪಿನ್‌ಗಳಿಲ್ಲ. ಮೇಲೆ ಕೋಣೆಯನ್ನು ಆರಿಸಿ, ನಂತರ ನಕ್ಷೆಯ ಮೇಲೆ ಟ್ಯಾಪ್ ಮಾಡಿ.","p_centre":"ಕೇಂದ್ರ (ಬ್ರಹ್ಮಸ್ಥಾನ)","p_ov_aria":"ನಕ್ಷೆಯ ಮೇಲೆ ವಾಸ್ತು ಚಕ್ರ. ಆರಿಸಿದ ಕೋಣೆಯನ್ನು ಇಡಲು ಟ್ಯಾಪ್ ಮಾಡಿ.","p_img_alt":"ನಿಮ್ಮ ನಕ್ಷೆ","sp_bed2":"ಬೆಡ್ 2","sp_living":"ಹಾಲ್","sp_pooja":"ದೇವರ ಕೋಣೆ","sp_dining":"ಊಟ","sp_hall":"ತೆರೆದ ಹಾಲ್","sp_foyer":"ಪ್ರವೇಶ","sp_master":"ಮಾಸ್ಟರ್ ಬೆಡ್‌ರೂಮ್","sp_toilet":"ಶೌಚಾಲಯ","sp_kitchen":"ಅಡುಗೆಮನೆ","r_title":"ಉಳಿಸಿದ ರೀಡಿಂಗ್‌ಗಳು","r_copy":"ಎಲ್ಲ ನಕಲಿಸಿ","r_clear":"ಎಲ್ಲ ಅಳಿಸಿ","r_clear2":"ಅಳಿಸಲು ಮತ್ತೆ ಟ್ಯಾಪ್ ಮಾಡಿ","r_sample":"ಇವು ಮಾದರಿ ರೀಡಿಂಗ್‌ಗಳು. ನಿಮ್ಮ ಮೊದಲ ರೀಡಿಂಗ್ ಉಳಿಸಿದಾಗ ಇವು ಹೋಗುತ್ತವೆ.","r_empty":"ಇನ್ನೂ ರೀಡಿಂಗ್‌ಗಳಿಲ್ಲ. ದಿಕ್ಸೂಚಿ ಟ್ಯಾಬ್ ತೆರೆದು, ಫೋನ್ ತೋರಿಸಿ “ರೀಡಿಂಗ್ ಉಳಿಸಿ” ಒತ್ತಿ.","r_head":"VastComp ರೀಡಿಂಗ್‌ಗಳು","g_read":"ನಿಮ್ಮ ಮನೆಯ ರೀಡಿಂಗ್ ತೆಗೆದುಕೊಳ್ಳುವುದು","g_dial":"ಡಯಲ್ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ","g_dial_p":"ವೃತ್ತದಲ್ಲಿ ತಲಾ 22.5° ಯ 16 ವಾಸ್ತು ವಲಯಗಳಿವೆ. ಸಲಹೆಗಳು ತಲಾ 45° ಯ 8 ಮುಖ್ಯ ದಿಕ್ಕುಗಳು ಮತ್ತು ಕೇಂದ್ರವನ್ನು ಆಧರಿಸಿವೆ. ನಾಲ್ಕು ಮೂಲೆಗಳು ಅವುಗಳ ತತ್ವದ ಬಣ್ಣದಲ್ಲಿವೆ: ಈಶಾನ್ಯದಲ್ಲಿ ಜಲ, ಆಗ್ನೇಯದಲ್ಲಿ ಅಗ್ನಿ, ನೈಋತ್ಯದಲ್ಲಿ ಭೂಮಿ ಮತ್ತು ವಾಯುವ್ಯದಲ್ಲಿ ವಾಯು. ಒಳಗಿನ ಚೌಕಗಳು 81 ಪದಗಳ ವಾಸ್ತು ಪುರುಷ ಮಂಡಲ, ಅದರ ಮಧ್ಯದಲ್ಲಿ ಬ್ರಹ್ಮಸ್ಥಾನ.","g_note":"ಇದು ಸಾಮಾನ್ಯ, ಸಾಂಪ್ರದಾಯಿಕ ವಾಸ್ತು ಮಾರ್ಗದರ್ಶನ. ಸಂಪ್ರದಾಯಗಳು ಮತ್ತು ತಜ್ಞರ ನಡುವೆ ಸಣ್ಣ ವ್ಯತ್ಯಾಸಗಳಿರುತ್ತವೆ. ಮನೆ ಖರೀದಿಸುವ, ಕಟ್ಟುವ ಅಥವಾ ಗೋಡೆ ಒಡೆಯುವ ಮೊದಲು ವಾಸ್ತು ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.","g_dirs":"ಎಂಟು ದಿಕ್ಕುಗಳು ಮತ್ತು ಕೇಂದ್ರ","g_rooms":"ಯಾವ ಕೋಣೆ ಎಲ್ಲಿ","th_room":"ಕೋಣೆ","th_best":"ಉತ್ತಮ","th_ok":"ಇದೂ ಸರಿ","th_avoid":"ಬೇಡ","none":"ಯಾವುದೂ ಇಲ್ಲ","span":"{a}° ರಿಂದ {b}°","mid_ninth":"ಮನೆಯ ಮಧ್ಯದ ಒಂಬತ್ತನೇ ಭಾಗ","d_title":"ಈ ರೀಡಿಂಗ್ ಉಳಿಸಿ","d_room":"ಕೋಣೆ ಅಥವಾ ಸ್ಥಳ","d_note":"ಟಿಪ್ಪಣಿ (ಐಚ್ಛಿಕ)","d_note_ph":"ಉದಾ: ಮೊದಲ ಮಹಡಿ","d_cancel":"ರದ್ದುಮಾಡಿ","d_save":"ಉಳಿಸಿ","h_door":"ಮುಖ್ಯ ದ್ವಾರದ ಒಳಗೇ, ಹೊರಗೆ ನೋಡುತ್ತಾ, ಫೋನ್ ಸಮತಟ್ಟಾಗಿ ಹಿಡಿದು ನಿಲ್ಲಿ.","h_room":"ಮನೆಯ ಮಧ್ಯದಲ್ಲಿ ನಿಂತು ಫೋನ್‌ನ ಮೇಲಿನ ಅಂಚನ್ನು ಈ ಸ್ಥಳದ ಕಡೆಗೆ ತೋರಿಸಿ.","t_nothing":"ನಕಲಿಸಲು ಇನ್ನೂ ಏನೂ ಇಲ್ಲ","t_copied":"ನಕಲಿಸಲಾಗಿದೆ. WhatsApp ಅಥವಾ ನೋಟ್‌ನಲ್ಲಿ ಪೇಸ್ಟ್ ಮಾಡಿ.","t_copyblock":"ಇಲ್ಲಿ ನಕಲಿಸುವುದನ್ನು ತಡೆಯಲಾಗಿದೆ. ಪಟ್ಟಿಯನ್ನು ಆರಿಸಿ ಕೈಯಿಂದ ನಕಲಿಸಿ.","t_deleted":"{x} ಅಳಿಸಲಾಗಿದೆ","t_undo":"ಹಿಂಪಡೆಯಿರಿ","t_cleared":"ಎಲ್ಲ ರೀಡಿಂಗ್‌ಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ","t_view":"ನೋಡಿ","t_notstored":" (ಉಳಿಸಲಾಗಿಲ್ಲ: ಈ ಬ್ರೌಸರ್ ಉಳಿಸಲು ಬಿಡುವುದಿಲ್ಲ)","t_removed":"{x} ತೆಗೆದುಹಾಕಲಾಗಿದೆ","t_pickimg":"ದಯವಿಟ್ಟು ನಕ್ಷೆಯ PNG ಅಥವಾ JPG ಚಿತ್ರವನ್ನು ಆರಿಸಿ","t_planok":"ನಕ್ಷೆ ಲೋಡ್ ಆಗಿದೆ. ಉತ್ತರ ದಿಕ್ಕನ್ನು ಹೊಂದಿಸಿ, ನಂತರ ಕೋಣೆಗಳಿಗೆ ಪಿನ್ ಹಾಕಿ.","t_planbig":"ನಕ್ಷೆ ಲೋಡ್ ಆಗಿದೆ. ಇದು ತುಂಬಾ ದೊಡ್ಡದಾಗಿರುವುದರಿಂದ ಪುಟ ಮುಚ್ಚಿದ ನಂತರ ಉಳಿಯುವುದಿಲ್ಲ.","t_badimg":"ಈ ಚಿತ್ರವನ್ನು ತೆರೆಯಲಾಗಲಿಲ್ಲ. PNG ಅಥವಾ JPG ಪ್ರಯತ್ನಿಸಿ.","t_planrm":"ನಕ್ಷೆ ತೆಗೆದುಹಾಕಲಾಗಿದೆ","a_del":"{x} ರೀಡಿಂಗ್ ಅಳಿಸಿ","a_rmpin":"{x} ಪಿನ್ ತೆಗೆದುಹಾಕಿ","ad_space":"ಜಾಹೀರಾತು ಸ್ಥಳ","deg_aria":"{d} ಡಿಗ್ರಿ, {z}"},"steps":["ಫೋನ್ ಅನ್ನು ಸೊಂಟದ ಎತ್ತರದಲ್ಲಿ ಸಮತಟ್ಟಾಗಿ, ಮೇಲಿನ ಅಂಚು ಮುಂದಕ್ಕೆ ಇರುವಂತೆ ಹಿಡಿಯಿರಿ. ಗುಳ್ಳೆಯನ್ನು ಮಧ್ಯದ ವೃತ್ತದಲ್ಲಿ ಇರಿಸಿ.","ಮುಖ್ಯ ದ್ವಾರಕ್ಕಾಗಿ, ಬಾಗಿಲಿನ ಒಳಗೇ ನಿಂತು ಹೊರಗೆ ನೋಡಿ. ಬರುವ ದಿಕ್ಕಿನ ಕೋನವೇ ಮನೆ ನೋಡುವ ದಿಕ್ಕು.","ಕೋಣೆಗಾಗಿ, ಮನೆಯ ಮಧ್ಯದಲ್ಲಿ (ಬ್ರಹ್ಮಸ್ಥಾನ) ನಿಂತು ಫೋನ್ ಅನ್ನು ಆ ಕೋಣೆಯ ಕಡೆಗೆ ತೋರಿಸಿ.","“ರೀಡಿಂಗ್ ನಿಲ್ಲಿಸಿ” ಒತ್ತಿ ಪರಿಶೀಲಿಸಿ, ನಂತರ “ರೀಡಿಂಗ್ ಉಳಿಸಿ” ಒತ್ತಿ ಕೋಣೆಯನ್ನು ಆರಿಸಿ.","ಒಂದೊಂದು ಹೆಜ್ಜೆ ಅಂತರದಲ್ಲಿ ಎರಡು ಮೂರು ರೀಡಿಂಗ್ ತೆಗೆದುಕೊಳ್ಳಿ. ಅವುಗಳ ನಡುವೆ ಸುಮಾರು 5° ಗಿಂತ ಹೆಚ್ಚು ವ್ಯತ್ಯಾಸವಿದ್ದರೆ, 8 ಆಕಾರದಲ್ಲಿ ತಿರುಗಿಸಿ ಮತ್ತೆ ಕ್ಯಾಲಿಬ್ರೇಟ್ ಮಾಡಿ."],"zf":["ಉತ್ತರ","ಉತ್ತರ ಈಶಾನ್ಯ","ಈಶಾನ್ಯ","ಪೂರ್ವ ಈಶಾನ್ಯ","ಪೂರ್ವ","ಪೂರ್ವ ಆಗ್ನೇಯ","ಆಗ್ನೇಯ","ದಕ್ಷಿಣ ಆಗ್ನೇಯ","ದಕ್ಷಿಣ","ದಕ್ಷಿಣ ನೈಋತ್ಯ","ನೈಋತ್ಯ","ಪಶ್ಚಿಮ ನೈಋತ್ಯ","ಪಶ್ಚಿಮ","ಪಶ್ಚಿಮ ವಾಯುವ್ಯ","ವಾಯುವ್ಯ","ಉತ್ತರ ವಾಯುವ್ಯ"],"vl":{"good":"ಉತ್ತಮ","ok":"ಸರಿ","avoid":"ಬೇಡ","none":"ಸಾಂಪ್ರದಾಯಿಕ ಸ್ಥಳವಲ್ಲ"},"rooms":{"door":["ಮುಖ್ಯ ದ್ವಾರ","ದ್ವಾರ"],"kitchen":["ಅಡುಗೆಮನೆ","ಅಡುಗೆಮನೆ"],"master":["ಮಾಸ್ಟರ್ ಬೆಡ್‌ರೂಮ್","ಮಾಸ್ಟರ್ ಬೆಡ್"],"pooja":["ದೇವರ ಕೋಣೆ","ದೇವರ ಕೋಣೆ"],"toilet":["ಶೌಚಾಲಯ","ಶೌಚಾಲಯ"],"living":["ಹಾಲ್ (ಲಿವಿಂಗ್ ರೂಮ್)","ಹಾಲ್"],"kids":["ಮಕ್ಕಳ ಕೋಣೆ","ಮಕ್ಕಳು"],"guest":["ಅತಿಥಿ ಕೋಣೆ","ಅತಿಥಿ"],"study":["ಓದುವ ಕೋಣೆ","ಓದು"],"dining":["ಊಟದ ಕೋಣೆ","ಊಟ"],"stairs":["ಮೆಟ್ಟಿಲು","ಮೆಟ್ಟಿಲು"],"sump":["ನೆಲದಡಿ ನೀರಿನ ಟ್ಯಾಂಕ್ (ಸಂಪ್)","ಸಂಪ್"],"ohtank":["ಮೇಲಿನ ನೀರಿನ ಟ್ಯಾಂಕ್","ಟ್ಯಾಂಕ್"],"store":["ಭಾರವಾದ ವಸ್ತುಗಳ ಉಗ್ರಾಣ","ಉಗ್ರಾಣ"],"parking":["ಕಾರ್ ಪಾರ್ಕಿಂಗ್","ಪಾರ್ಕಿಂಗ್"],"other":["ಇತರ ಸ್ಥಳ","ಸ್ಥಳ"]},"sec":{"N":{"n":"ಉತ್ತರ","t":"","lord":"ಕುಬೇರ (ಧನಾಧಿಪತಿ)","pl":"ಬುಧ","good":"ಮುಖ್ಯ ದ್ವಾರ, ಹಾಲ್, ನಗದು ಲಾಕರ್, ತೆರೆದ ಜಾಗ ಮತ್ತು ಕಿಟಕಿಗಳು","avoid":"ಅಡುಗೆಮನೆ, ಮೆಟ್ಟಿಲು, ಭಾರವಾದ ವಸ್ತುಗಳು, ಶೌಚಾಲಯ"},"NE":{"n":"ಈಶಾನ್ಯ","t":"","lord":"ಈಶಾನ (ಶಿವ)","pl":"ಗುರು","el":"ಜಲ","good":"ದೇವರ ಕೋಣೆ ಅಥವಾ ಧ್ಯಾನ ಕೋಣೆ, ನೆಲದಡಿ ನೀರಿನ ಟ್ಯಾಂಕ್ (ಸಂಪ್), ದ್ವಾರ, ತೆರೆದ ಹಗುರವಾದ ಜಾಗ","avoid":"ಶೌಚಾಲಯ, ಅಡುಗೆಮನೆ, ಮೆಟ್ಟಿಲು, ಭಾರವಾದ ಪೀಠೋಪಕರಣ, ಮೇಲಿನ ಟ್ಯಾಂಕ್"},"E":{"n":"ಪೂರ್ವ","t":"","lord":"ಇಂದ್ರ","pl":"ಸೂರ್ಯ","good":"ಮುಖ್ಯ ದ್ವಾರ, ಹಾಲ್, ಓದುವ ಕೋಣೆ, ಬೆಳಗಿನ ಬಿಸಿಲಿಗೆ ಕಿಟಕಿಗಳು","avoid":"ಬೆಳಗಿನ ಬೆಳಕನ್ನು ತಡೆಯುವ ಎತ್ತರದ ಗೋಡೆಗಳು ಅಥವಾ ಭಾರವಾದ ಕೋಣೆಗಳು, ಮೆಟ್ಟಿಲು"},"SE":{"n":"ಆಗ್ನೇಯ","t":"","lord":"ಅಗ್ನಿ","pl":"ಶುಕ್ರ","el":"ಅಗ್ನಿ","good":"ಅಡುಗೆಮನೆ, ವಿದ್ಯುತ್ ಪ್ಯಾನೆಲ್, ಇನ್ವರ್ಟರ್ ಅಥವಾ ಜನರೇಟರ್","avoid":"ಮಾಸ್ಟರ್ ಬೆಡ್‌ರೂಮ್, ದೇವರ ಕೋಣೆ, ನೆಲದಡಿ ನೀರಿನ ಟ್ಯಾಂಕ್, ಮುಖ್ಯ ದ್ವಾರ"},"S":{"n":"ದಕ್ಷಿಣ","t":"","lord":"ಯಮ","pl":"ಕುಜ (ಮಂಗಳ)","good":"ಮಲಗುವ ಕೋಣೆಗಳು, ಮೆಟ್ಟಿಲು, ಉಗ್ರಾಣ, ದಪ್ಪ ಎತ್ತರದ ಗೋಡೆಗಳು","avoid":"ನೆಲದಡಿ ನೀರಿನ ಟ್ಯಾಂಕ್, ದೇವರ ಕೋಣೆ, ತಗ್ಗು ಅಥವಾ ತೆರೆದ ನೆಲ"},"SW":{"n":"ನೈಋತ್ಯ","t":"","lord":"ನಿರೃತಿ","pl":"ರಾಹು","el":"ಭೂಮಿ","good":"ಮಾಸ್ಟರ್ ಬೆಡ್‌ರೂಮ್, ಭಾರವಾದ ಪೀಠೋಪಕರಣ, ತಿಜೋರಿ, ಮೇಲಿನ ನೀರಿನ ಟ್ಯಾಂಕ್","avoid":"ಮುಖ್ಯ ದ್ವಾರ, ಶೌಚಾಲಯ, ಅಡುಗೆಮನೆ, ನೆಲದಡಿ ನೀರು, ತೆರೆದ ಜಾಗ"},"W":{"n":"ಪಶ್ಚಿಮ","t":"","lord":"ವರುಣ","pl":"ಶನಿ","good":"ಊಟದ ಕೋಣೆ, ಮಕ್ಕಳ ಕೋಣೆ, ಮೇಲಿನ ನೀರಿನ ಟ್ಯಾಂಕ್","avoid":"ತಗ್ಗು ನೆಲ ಅಥವಾ ದೊಡ್ಡ ತೆರೆಯುವಿಕೆಗಳು (ಪಶ್ಚಿಮವನ್ನು ಪೂರ್ವಕ್ಕಿಂತ ಭಾರವಾಗಿಡಿ)"},"NW":{"n":"ವಾಯುವ್ಯ","t":"","lord":"ವಾಯು","pl":"ಚಂದ್ರ","el":"ವಾಯು","good":"ಅತಿಥಿ ಕೋಣೆ, ಶೌಚಾಲಯ, ಕಾರ್ ಪಾರ್ಕಿಂಗ್, ಸರಕುಗಳ ಉಗ್ರಾಣ, ಅಡುಗೆಮನೆಗೆ ಎರಡನೇ ಆಯ್ಕೆ","avoid":"ಮಾಸ್ಟರ್ ಬೆಡ್‌ರೂಮ್, ಭಾರವಾದ ವಸ್ತುಗಳು"},"C":{"n":"ಕೇಂದ್ರ","t":"ಬ್ರಹ್ಮಸ್ಥಾನ","lord":"ಬ್ರಹ್ಮ","el":"ಆಕಾಶ","good":"ತೆರೆದ ಹಾಲ್ ಅಥವಾ ಅಂಗಳ, ಬೆಳಕು ಮತ್ತು ಗಾಳಿ","avoid":"ಕಂಬಗಳು, ಶೌಚಾಲಯ, ಮೆಟ್ಟಿಲು, ಅಡುಗೆಮನೆ, ಭಾರವಾದ ಪೀಠೋಪಕರಣ"}}},
+"ta":{"name":"தமிழ்","en":"Tamil","short":"த","loc":"ta-IN","ui":{"sub":"வாஸ்து திசை","tab_compass":"திசை","tab_plan":"வரைபடம்","tab_readings":"பதிவுகள்","tab_guide":"வழிகாட்டி","lang":"மொழி","lang_title":"மொழியைத் தேர்ந்தெடுக்கவும்","dial_aria":"திசைகாட்டி டயல். கைமுறை பயன்முறையில் திசையை அமைக்க இழுக்கவும் அல்லது அம்புக்குறி விசைகளை அழுத்தவும்.","start":"திசைகாட்டியைத் தொடங்கு","hold":"அளவீட்டை நிறுத்து","resume":"நேரலைக்குத் திரும்பு","save":"அளவீட்டைச் சேமி","bearing":"திசைக் கோணம்","good_for":"இவற்றுக்கு ஏற்றது","avoid":"தவிர்க்கவும்","hint":"தலைவாசல்: வாசலுக்குள்ளேயே நின்று வெளியே பாருங்கள். அறைக்கு: வீட்டின் நடுவில் நின்று போனின் மேல் முனையை அந்த அறையை நோக்கிக் காட்டுங்கள்.","settings":"அமைப்புகள் மற்றும் அளவுத்திருத்தம்","decl":"உண்மை வடக்கு திருத்தம்","decl_unit":"° (கிழக்கு = +)","decl_note":"காந்த வடக்கைக் காட்ட இதை 0-வில் விடுங்கள். பெரும்பாலான வாஸ்து நிபுணர்கள் இதையே பயன்படுத்துகிறார்கள். இந்தியாவில் உண்மை வடக்குடனான வேறுபாடு மிகக் குறைவு, சுமார் 1 முதல் 2 டிகிரி.","calib_note":"அளவீடு தாவினாலோ தவறாகத் தோன்றினாலோ, போனை மெதுவாக 8 வடிவில் மூன்று முறை சுழற்றுங்கள். ஸ்டீல் மேசைகள், காந்தங்கள், ஸ்பீக்கர்கள், மின் வயர்களிலிருந்து தள்ளி வைத்து, ஒவ்வொரு அடி இடைவெளியில் இரண்டு மூன்று அளவீடுகள் எடுங்கள்.","ref_mag":"காந்த","ref_true":"உண்மை வடக்கு","ref_manual":"கையால் அமைத்தது","st_waiting":"திசைகாட்டி சென்சருக்காகக் காத்திருக்கிறது","st_perm":"இயக்க அனுமதிக்கு “திசைகாட்டியைத் தொடங்கு” அழுத்தவும்","st_denied":"இயக்க அனுமதி மறுக்கப்பட்டது. மீண்டும் கேட்க பக்கத்தை ரீலோட் செய்யவும், அல்லது திசையைக் கையால் அமைக்கவும்.","st_insecure":"நேரலை திசைகாட்டிக்கு https இணைப்பு தேவை. கைமுறை பயன்முறை: டயலைச் சுழற்றவும் அல்லது திசைக் கோணத்தைத் தட்டச்சு செய்யவும்.","st_nosensor":"இங்கே நேரலை திசைகாட்டி இல்லை: இந்தச் சாதனத்தில் சென்சர் இல்லை, அல்லது பக்கம் முன்னோட்டத்தில் திறந்துள்ளது. கைமுறை பயன்முறை: டயலைச் சுழற்றவும் அல்லது திசைக் கோணத்தைத் தட்டச்சு செய்யவும்.","st_held":"{d}°-இல் நிறுத்தப்பட்டது. போனுடன் நகர “நேரலைக்குத் திரும்பு” அழுத்தவும்.","st_live_mag":"நேரலை, காந்த வடக்கு","st_live_true":"நேரலை, உண்மை வடக்கு","st_acc":", சுமார் ±{a}°","st_lowacc":". துல்லியம் குறைவு: போனை மெதுவாக 8 வடிவில் சுழற்றவும்","st_flat":". போனைச் சமமாகப் பிடிக்கவும்","facing":"இது தலைவாசலின் திசை என்றால், இது {dir} நோக்கிய வீடு.","sector":"{dir} திசை","lord":"அதிபதி","planet":"கிரகம்","element":"பூதம்","p_sample":"மாதிரி வரைபடம், மாதிரி பின்கள். தொடங்க உங்கள் வரைபடத்தைப் பதிவேற்றவும்.","p_upload":"வரைபடத்தைப் பதிவேற்று","p_remove":"வரைபடத்தை நீக்கு","p_north":"வரைபடத்தில் வடக்கு எந்தப் பக்கம்:","p_up":"மேலே","p_right":"வலது","p_down":"கீழே","p_left":"இடது","p_bz":"மையம் (பிரம்மஸ்தானம்) அளவு","p_g8":"8 திசைகள்","p_g16":"16 மண்டலங்கள்","p_pin":"அறைக்கு பின் இடு","p_pinhint":"பின் இட வரைபடத்தில் தட்டவும். மஞ்சள் புள்ளியை வீட்டின் நடுவுக்கு இழுக்கவும்.","p_nopins":"இன்னும் பின்கள் இல்லை. மேலே அறையைத் தேர்ந்தெடுத்து, வரைபடத்தில் தட்டவும்.","p_centre":"மையம் (பிரம்மஸ்தானம்)","p_ov_aria":"வரைபடத்தின் மேல் வாஸ்து சக்கரம். தேர்ந்தெடுத்த அறையை வைக்க தட்டவும்.","p_img_alt":"உங்கள் வரைபடம்","sp_bed2":"படுக்கை 2","sp_living":"ஹால்","sp_pooja":"பூஜை","sp_dining":"உணவு","sp_hall":"திறந்த ஹால்","sp_foyer":"நுழைவு","sp_master":"மாஸ்டர் படுக்கையறை","sp_toilet":"கழிவறை","sp_kitchen":"சமையலறை","r_title":"சேமித்த அளவீடுகள்","r_copy":"அனைத்தையும் நகலெடு","r_clear":"அனைத்தையும் அழி","r_clear2":"அழிக்க மீண்டும் தட்டவும்","r_sample":"இவை மாதிரி அளவீடுகள். உங்கள் முதல் அளவீட்டைச் சேமித்ததும் இவை மறைந்துவிடும்.","r_empty":"இன்னும் அளவீடுகள் இல்லை. திசைகாட்டி தாவலைத் திறந்து, போனைக் காட்டி “அளவீட்டைச் சேமி” அழுத்தவும்.","r_head":"VastComp அளவீடுகள்","g_read":"உங்கள் வீட்டை அளவிடுதல்","g_dial":"டயல் எப்படி வேலை செய்கிறது","g_dial_p":"வட்டத்தில் தலா 22.5° கொண்ட 16 வாஸ்து மண்டலங்கள் உள்ளன. ஆலோசனைகள் தலா 45° கொண்ட 8 முக்கிய திசைகள் மற்றும் மையத்தை அடிப்படையாகக் கொண்டவை. நான்கு மூலைகளும் அவற்றின் பூதத்தின் நிறத்தில் உள்ளன: வடகிழக்கில் நீர், தென்கிழக்கில் நெருப்பு, தென்மேற்கில் நிலம், வடமேற்கில் காற்று. உள்ளே உள்ள கட்டங்கள் 81 பதங்கள் கொண்ட வாஸ்து புருஷ மண்டலம், அதன் நடுவில் பிரம்மஸ்தானம்.","g_note":"இது பொதுவான, மரபான வாஸ்து வழிகாட்டல். மரபுகள் மற்றும் நிபுணர்களிடையே சிறு வேறுபாடுகள் உண்டு. வீடு வாங்கும், கட்டும் அல்லது சுவரை இடிக்கும் முன் வாஸ்து நிபுணரை அணுகுங்கள்.","g_dirs":"எட்டு திசைகளும் மையமும்","g_rooms":"எந்த அறை எங்கே","th_room":"அறை","th_best":"சிறந்தது","th_ok":"இதுவும் சரி","th_avoid":"தவிர்க்கவும்","none":"எதுவும் இல்லை","span":"{a}° முதல் {b}° வரை","mid_ninth":"வீட்டின் நடுவில் உள்ள ஒன்பதில் ஒரு பகுதி","d_title":"இந்த அளவீட்டைச் சேமி","d_room":"அறை அல்லது இடம்","d_note":"குறிப்பு (விருப்பம்)","d_note_ph":"எ.கா: முதல் தளம்","d_cancel":"ரத்து","d_save":"சேமி","h_door":"தலைவாசலுக்குள்ளேயே, வெளியே பார்த்தபடி, போனைச் சமமாகப் பிடித்து நில்லுங்கள்.","h_room":"வீட்டின் நடுவில் நின்று போனின் மேல் முனையை இந்த இடத்தை நோக்கிக் காட்டுங்கள்.","t_nothing":"நகலெடுக்க இன்னும் எதுவும் இல்லை","t_copied":"நகலெடுக்கப்பட்டது. WhatsApp அல்லது குறிப்பில் ஒட்டவும்.","t_copyblock":"இங்கே நகலெடுப்பது தடுக்கப்பட்டது. பட்டியலைத் தேர்ந்தெடுத்து கையால் நகலெடுக்கவும்.","t_deleted":"{x} நீக்கப்பட்டது","t_undo":"செயல்தவிர்","t_cleared":"அனைத்து அளவீடுகளும் அழிக்கப்பட்டன","t_view":"பார்","t_notstored":" (சேமிக்கப்படவில்லை: இந்த உலாவி சேமிக்க அனுமதிக்கவில்லை)","t_removed":"{x} நீக்கப்பட்டது","t_pickimg":"வரைபடத்தின் PNG அல்லது JPG படத்தைத் தேர்ந்தெடுக்கவும்","t_planok":"வரைபடம் ஏற்றப்பட்டது. வடக்கு திசையை அமைத்து, அறைகளுக்கு பின் இடுங்கள்.","t_planbig":"வரைபடம் ஏற்றப்பட்டது. இது மிகப் பெரியதால் பக்கத்தை மூடிய பின் நினைவில் இருக்காது.","t_badimg":"இந்தப் படத்தைத் திறக்க முடியவில்லை. PNG அல்லது JPG முயற்சிக்கவும்.","t_planrm":"வரைபடம் நீக்கப்பட்டது","a_del":"{x} அளவீட்டை நீக்கு","a_rmpin":"{x} பின்னை நீக்கு","ad_space":"விளம்பர இடம்","deg_aria":"{d} டிகிரி, {z}"},"steps":["போனை இடுப்பு உயரத்தில் சமமாக, மேல் முனை முன்னோக்கி இருக்கும்படி பிடிக்கவும். குமிழியை நடு வட்டத்தில் வைக்கவும்.","தலைவாசலுக்கு, வாசலுக்குள்ளேயே நின்று வெளியே பாருங்கள். வரும் திசைக் கோணமே வீடு நோக்கும் திசை.","அறைக்கு, வீட்டின் நடுவில் (பிரம்மஸ்தானம்) நின்று போனை அந்த அறையை நோக்கிக் காட்டுங்கள்.","“அளவீட்டை நிறுத்து” அழுத்திச் சரிபாருங்கள், பிறகு “அளவீட்டைச் சேமி” அழுத்தி அறையைத் தேர்ந்தெடுங்கள்.","ஒவ்வொரு அடி இடைவெளியில் இரண்டு மூன்று அளவீடுகள் எடுங்கள். அவற்றுக்கிடையே சுமார் 5°-க்கு மேல் வேறுபாடு இருந்தால், 8 வடிவில் சுழற்றி மீண்டும் அளவுத்திருத்தம் செய்யுங்கள்."],"zf":["வடக்கு","வடக்கு-வடகிழக்கு","வடகிழக்கு","கிழக்கு-வடகிழக்கு","கிழக்கு","கிழக்கு-தென்கிழக்கு","தென்கிழக்கு","தெற்கு-தென்கிழக்கு","தெற்கு","தெற்கு-தென்மேற்கு","தென்மேற்கு","மேற்கு-தென்மேற்கு","மேற்கு","மேற்கு-வடமேற்கு","வடமேற்கு","வடக்கு-வடமேற்கு"],"vl":{"good":"சிறந்தது","ok":"பரவாயில்லை","avoid":"தவிர்க்கவும்","none":"மரபான இடம் அல்ல"},"rooms":{"door":["தலைவாசல்","வாசல்"],"kitchen":["சமையலறை","சமையல்"],"master":["மாஸ்டர் படுக்கையறை","மாஸ்டர் பெட்"],"pooja":["பூஜை அறை","பூஜை"],"toilet":["கழிவறை","கழிவறை"],"living":["ஹால் (வரவேற்பறை)","ஹால்"],"kids":["குழந்தைகள் அறை","குழந்தைகள்"],"guest":["விருந்தினர் அறை","விருந்தினர்"],"study":["படிப்பறை","படிப்பு"],"dining":["உணவு அறை","உணவு"],"stairs":["படிக்கட்டு","படிக்கட்டு"],"sump":["நிலத்தடி நீர்த்தொட்டி (சம்ப்)","சம்ப்"],"ohtank":["மேல்நிலை நீர்த்தொட்டி","தொட்டி"],"store":["கனமான பொருட்கள் வைப்பறை","வைப்பறை"],"parking":["கார் நிறுத்துமிடம்","பார்க்கிங்"],"other":["வேறு இடம்","இடம்"]},"sec":{"N":{"n":"வடக்கு","t":"","lord":"குபேரன் (செல்வத்தின் அதிபதி)","pl":"புதன்","good":"தலைவாசல், ஹால், பணப்பெட்டி, திறந்தவெளி மற்றும் ஜன்னல்கள்","avoid":"சமையலறை, படிக்கட்டு, கனமான பொருட்கள், கழிவறை"},"NE":{"n":"வடகிழக்கு","t":"ஈசான்ய மூலை","lord":"ஈசானன் (சிவன்)","pl":"குரு","el":"நீர்","good":"பூஜை அல்லது தியான அறை, நிலத்தடி நீர்த்தொட்டி, வாசல், திறந்த, கனமில்லாத இடம்","avoid":"கழிவறை, சமையலறை, படிக்கட்டு, கனமான மரச்சாமான்கள், மேல்நிலைத் தொட்டி"},"E":{"n":"கிழக்கு","t":"","lord":"இந்திரன்","pl":"சூரியன்","good":"தலைவாசல், ஹால், படிப்பறை, காலை வெயிலுக்கு ஜன்னல்கள்","avoid":"காலை வெளிச்சத்தைத் தடுக்கும் உயரமான சுவர்கள் அல்லது கனமான அறைகள், படிக்கட்டு"},"SE":{"n":"தென்கிழக்கு","t":"அக்னி மூலை","lord":"அக்னி","pl":"சுக்கிரன்","el":"நெருப்பு","good":"சமையலறை, மின் பேனல், இன்வெர்ட்டர் அல்லது ஜெனரேட்டர்","avoid":"மாஸ்டர் படுக்கையறை, பூஜை அறை, நிலத்தடி நீர்த்தொட்டி, தலைவாசல்"},"S":{"n":"தெற்கு","t":"","lord":"யமன்","pl":"செவ்வாய்","good":"படுக்கையறைகள், படிக்கட்டு, வைப்பறை, தடிமனான உயர்ந்த சுவர்கள்","avoid":"நிலத்தடி நீர்த்தொட்டி, பூஜை அறை, தாழ்வான அல்லது திறந்த நிலம்"},"SW":{"n":"தென்மேற்கு","t":"கன்னி மூலை","lord":"நிருதி","pl":"ராகு","el":"நிலம்","good":"மாஸ்டர் படுக்கையறை, கனமான மரச்சாமான்கள், பீரோ (பெட்டகம்), மேல்நிலை நீர்த்தொட்டி","avoid":"தலைவாசல், கழிவறை, சமையலறை, நிலத்தடி நீர், திறந்தவெளி"},"W":{"n":"மேற்கு","t":"","lord":"வருணன்","pl":"சனி","good":"உணவு அறை, குழந்தைகள் அறை, மேல்நிலை நீர்த்தொட்டி","avoid":"தாழ்வான நிலம் அல்லது பெரிய திறப்புகள் (மேற்கை கிழக்கை விட கனமாக வைக்கவும்)"},"NW":{"n":"வடமேற்கு","t":"வாயு மூலை","lord":"வாயு","pl":"சந்திரன்","el":"காற்று","good":"விருந்தினர் அறை, கழிவறை, கார் நிறுத்துமிடம், சரக்கு வைப்பறை, சமையலறைக்கு இரண்டாவது தேர்வு","avoid":"மாஸ்டர் படுக்கையறை, கனமான பொருட்கள்"},"C":{"n":"மையம்","t":"பிரம்மஸ்தானம்","lord":"பிரம்மா","el":"ஆகாயம்","good":"திறந்த ஹால் அல்லது முற்றம், வெளிச்சம் மற்றும் காற்று","avoid":"தூண்கள், கழிவறை, படிக்கட்டு, சமையலறை, கனமான மரச்சாமான்கள்"}}},
+"ml":{"name":"മലയാളം","en":"Malayalam","short":"മ","loc":"ml-IN","ui":{"sub":"വാസ്തു ദിശ","tab_compass":"കോമ്പസ്","tab_plan":"പ്ലാൻ","tab_readings":"റീഡിങ്ങുകൾ","tab_guide":"ഗൈഡ്","lang":"ഭാഷ","lang_title":"ഭാഷ തിരഞ്ഞെടുക്കുക","dial_aria":"കോമ്പസ് ഡയൽ. മാനുവൽ മോഡിൽ ദിശ സജ്ജമാക്കാൻ വലിക്കുക അല്ലെങ്കിൽ ആരോ കീകൾ അമർത്തുക.","start":"കോമ്പസ് തുടങ്ങുക","hold":"റീഡിങ് നിർത്തുക","resume":"ലൈവിലേക്ക് മടങ്ങുക","save":"റീഡിങ് സേവ് ചെയ്യുക","bearing":"ദിശാകോൺ","good_for":"ഇവയ്ക്ക് ഉത്തമം","avoid":"ഒഴിവാക്കുക","hint":"പ്രധാന വാതിൽ: വാതിലിനുള്ളിൽ തന്നെ നിന്ന് പുറത്തേക്ക് നോക്കുക. മുറിക്ക്: വീടിന്റെ നടുവിൽ നിന്ന് ഫോണിന്റെ മുകൾഭാഗം ആ മുറിയിലേക്ക് ചൂണ്ടുക.","settings":"സെറ്റിങ്സും കാലിബ്രേഷനും","decl":"ട്രൂ നോർത്ത് തിരുത്തൽ","decl_unit":"° (കിഴക്ക് = +)","decl_note":"കാന്തിക വടക്ക് കാണിക്കാൻ ഇത് 0-ൽ തന്നെ വയ്ക്കുക. മിക്ക വാസ്തു വിദഗ്ധരും ഇതാണ് ഉപയോഗിക്കുന്നത്. ഇന്ത്യയിൽ ട്രൂ നോർത്തുമായുള്ള വ്യത്യാസം വളരെ ചെറുതാണ്, ഏകദേശം 1 മുതൽ 2 ഡിഗ്രി വരെ.","calib_note":"റീഡിങ് ചാടുകയോ തെറ്റായി തോന്നുകയോ ചെയ്താൽ, ഫോൺ പതുക്കെ 8 ആകൃതിയിൽ മൂന്ന് തവണ ചുറ്റിക്കുക. സ്റ്റീൽ മേശകൾ, കാന്തങ്ങൾ, സ്പീക്കറുകൾ, വൈദ്യുത വയറുകൾ എന്നിവയിൽ നിന്ന് അകറ്റി, ഓരോ ചുവട് അകലത്തിൽ രണ്ടോ മൂന്നോ റീഡിങ്ങുകൾ എടുക്കുക.","ref_mag":"കാന്തിക","ref_true":"ട്രൂ നോർത്ത്","ref_manual":"കൈകൊണ്ട് സജ്ജമാക്കിയത്","st_waiting":"കോമ്പസ് സെൻസറിനായി കാത്തിരിക്കുന്നു","st_perm":"മോഷൻ അനുമതിക്കായി “കോമ്പസ് തുടങ്ങുക” അമർത്തുക","st_denied":"മോഷൻ അനുമതി നിരസിച്ചു. വീണ്ടും ചോദിക്കാൻ പേജ് റീലോഡ് ചെയ്യുക, അല്ലെങ്കിൽ ദിശ കൈകൊണ്ട് സജ്ജമാക്കുക.","st_insecure":"ലൈവ് കോമ്പസിന് https ലിങ്ക് വേണം. മാനുവൽ മോഡ്: ഡയൽ തിരിക്കുക അല്ലെങ്കിൽ ദിശാകോൺ ടൈപ്പ് ചെയ്യുക.","st_nosensor":"ഇവിടെ ലൈവ് കോമ്പസ് ഇല്ല: ഈ ഉപകരണത്തിൽ സെൻസർ ഇല്ല, അല്ലെങ്കിൽ പേജ് പ്രിവ്യൂവിലാണ് തുറന്നിരിക്കുന്നത്. മാനുവൽ മോഡ്: ഡയൽ തിരിക്കുക അല്ലെങ്കിൽ ദിശാകോൺ ടൈപ്പ് ചെയ്യുക.","st_held":"{d}°-ൽ നിർത്തി. ഫോണിനൊപ്പം നീങ്ങാൻ “ലൈവിലേക്ക് മടങ്ങുക” അമർത്തുക.","st_live_mag":"ലൈവ്, കാന്തിക വടക്ക്","st_live_true":"ലൈവ്, ട്രൂ നോർത്ത്","st_acc":", ഏകദേശം ±{a}°","st_lowacc":". കൃത്യത കുറവാണ്: ഫോൺ പതുക്കെ 8 ആകൃതിയിൽ ചുറ്റിക്കുക","st_flat":". ഫോൺ നിരപ്പായി പിടിക്കുക","facing":"ഇത് പ്രധാന വാതിലിന്റെ ദിശയാണെങ്കിൽ, ഇത് {dir} ദർശനമുള്ള വീടാണ്.","sector":"{dir} ഭാഗം","lord":"അധിപൻ","planet":"ഗ്രഹം","element":"തത്വം","p_sample":"മാതൃകാ പ്ലാനും മാതൃകാ പിന്നുകളും. തുടങ്ങാൻ നിങ്ങളുടെ പ്ലാൻ അപ്‌ലോഡ് ചെയ്യുക.","p_upload":"പ്ലാൻ അപ്‌ലോഡ് ചെയ്യുക","p_remove":"പ്ലാൻ നീക്കുക","p_north":"പ്ലാനിൽ വടക്ക് ഏത് ഭാഗത്ത്:","p_up":"മുകളിൽ","p_right":"വലത്","p_down":"താഴെ","p_left":"ഇടത്","p_bz":"മധ്യം (ബ്രഹ്മസ്ഥാനം) വലുപ്പം","p_g8":"8 ദിശകൾ","p_g16":"16 മേഖലകൾ","p_pin":"മുറിക്ക് പിൻ ഇടുക","p_pinhint":"പിൻ ഇടാൻ പ്ലാനിൽ ടാപ്പ് ചെയ്യുക. മഞ്ഞ കുത്ത് വീടിന്റെ നടുവിലേക്ക് വലിക്കുക.","p_nopins":"ഇതുവരെ പിന്നുകളില്ല. മുകളിൽ മുറി തിരഞ്ഞെടുത്ത്, പ്ലാനിൽ ടാപ്പ് ചെയ്യുക.","p_centre":"മധ്യം (ബ്രഹ്മസ്ഥാനം)","p_ov_aria":"പ്ലാനിന് മുകളിൽ വാസ്തു ചക്രം. തിരഞ്ഞെടുത്ത മുറി വയ്ക്കാൻ ടാപ്പ് ചെയ്യുക.","p_img_alt":"നിങ്ങളുടെ പ്ലാൻ","sp_bed2":"ബെഡ് 2","sp_living":"സ്വീകരണം","sp_pooja":"പൂജ","sp_dining":"ഊണ്","sp_hall":"തുറന്ന ഹാൾ","sp_foyer":"പ്രവേശനം","sp_master":"മാസ്റ്റർ ബെഡ്റൂം","sp_toilet":"ശുചിമുറി","sp_kitchen":"അടുക്കള","r_title":"സേവ് ചെയ്ത റീഡിങ്ങുകൾ","r_copy":"എല്ലാം കോപ്പി","r_clear":"എല്ലാം മായ്ക്കുക","r_clear2":"മായ്ക്കാൻ വീണ്ടും ടാപ്പ് ചെയ്യുക","r_sample":"ഇവ മാതൃകാ റീഡിങ്ങുകളാണ്. നിങ്ങളുടെ ആദ്യ റീഡിങ് സേവ് ചെയ്യുമ്പോൾ ഇവ പോകും.","r_empty":"ഇതുവരെ റീഡിങ്ങുകളില്ല. കോമ്പസ് ടാബ് തുറന്ന്, ഫോൺ ചൂണ്ടി “റീഡിങ് സേവ് ചെയ്യുക” അമർത്തുക.","r_head":"VastComp റീഡിങ്ങുകൾ","g_read":"നിങ്ങളുടെ വീടിന്റെ റീഡിങ് എടുക്കാം","g_dial":"ഡയൽ പ്രവർത്തിക്കുന്നത് എങ്ങനെ","g_dial_p":"വൃത്തത്തിൽ 22.5° വീതമുള്ള 16 വാസ്തു മേഖലകളുണ്ട്. നിർദേശങ്ങൾ 45° വീതമുള്ള 8 പ്രധാന ദിശകളെയും മധ്യത്തെയും അടിസ്ഥാനമാക്കിയാണ്. നാല് കോണുകളും അവയുടെ തത്വത്തിന്റെ നിറത്തിലാണ്: വടക്കുകിഴക്ക് ജലം, തെക്കുകിഴക്ക് അഗ്നി, തെക്കുപടിഞ്ഞാറ് ഭൂമി, വടക്കുപടിഞ്ഞാറ് വായു. ഉള്ളിലെ കള്ളികൾ 81 പദങ്ങളുള്ള വാസ്തുപുരുഷ മണ്ഡലമാണ്, അതിന്റെ നടുവിൽ ബ്രഹ്മസ്ഥാനം.","g_note":"ഇത് സാധാരണ, പരമ്പരാഗത വാസ്തു മാർഗനിർദേശമാണ്. പാരമ്പര്യങ്ങൾക്കും വിദഗ്ധർക്കും ഇടയിൽ ചെറിയ വ്യത്യാസങ്ങളുണ്ട്. വീട് വാങ്ങുന്നതിനോ പണിയുന്നതിനോ ഭിത്തി പൊളിക്കുന്നതിനോ മുമ്പ് ഒരു വാസ്തു വിദഗ്ധനെ സമീപിക്കുക.","g_dirs":"എട്ട് ദിശകളും മധ്യവും","g_rooms":"ഏത് മുറി എവിടെ","th_room":"മുറി","th_best":"ഉത്തമം","th_ok":"ഇതും ശരി","th_avoid":"ഒഴിവാക്കുക","none":"ഒന്നുമില്ല","span":"{a}° മുതൽ {b}° വരെ","mid_ninth":"വീടിന്റെ നടുവിലെ ഒൻപതിലൊന്ന് ഭാഗം","d_title":"ഈ റീഡിങ് സേവ് ചെയ്യുക","d_room":"മുറി അല്ലെങ്കിൽ സ്ഥലം","d_note":"കുറിപ്പ് (ഐച്ഛികം)","d_note_ph":"ഉദാ: ഒന്നാം നില","d_cancel":"റദ്ദാക്കുക","d_save":"സേവ്","h_door":"പ്രധാന വാതിലിനുള്ളിൽ, പുറത്തേക്ക് നോക്കി, ഫോൺ നിരപ്പായി പിടിച്ച് നിൽക്കുക.","h_room":"വീടിന്റെ നടുവിൽ നിന്ന് ഫോണിന്റെ മുകൾഭാഗം ഈ സ്ഥലത്തേക്ക് ചൂണ്ടുക.","t_nothing":"കോപ്പി ചെയ്യാൻ ഇതുവരെ ഒന്നുമില്ല","t_copied":"കോപ്പി ചെയ്തു. WhatsApp-ലോ കുറിപ്പിലോ പേസ്റ്റ് ചെയ്യുക.","t_copyblock":"ഇവിടെ കോപ്പി തടഞ്ഞു. ലിസ്റ്റ് തിരഞ്ഞെടുത്ത് കൈകൊണ്ട് കോപ്പി ചെയ്യുക.","t_deleted":"{x} നീക്കി","t_undo":"പഴയപടിയാക്കുക","t_cleared":"എല്ലാ റീഡിങ്ങുകളും മായ്ച്ചു","t_view":"കാണുക","t_notstored":" (സേവ് ആയില്ല: ഈ ബ്രൗസർ സേവ് ചെയ്യാൻ അനുവദിക്കുന്നില്ല)","t_removed":"{x} നീക്കി","t_pickimg":"പ്ലാനിന്റെ PNG അല്ലെങ്കിൽ JPG ചിത്രം തിരഞ്ഞെടുക്കുക","t_planok":"പ്ലാൻ ലോഡ് ചെയ്തു. വടക്ക് ദിശ സജ്ജമാക്കി, മുറികൾക്ക് പിൻ ഇടുക.","t_planbig":"പ്ലാൻ ലോഡ് ചെയ്തു. ഇത് വളരെ വലുതായതിനാൽ പേജ് അടച്ചാൽ ഓർമയിൽ നിൽക്കില്ല.","t_badimg":"ഈ ചിത്രം തുറക്കാനായില്ല. PNG അല്ലെങ്കിൽ JPG ശ്രമിക്കുക.","t_planrm":"പ്ലാൻ നീക്കി","a_del":"{x} റീഡിങ് നീക്കുക","a_rmpin":"{x} പിൻ നീക്കുക","ad_space":"പരസ്യ സ്ഥലം","deg_aria":"{d} ഡിഗ്രി, {z}"},"steps":["ഫോൺ അരയുടെ ഉയരത്തിൽ നിരപ്പായി, മുകൾഭാഗം മുന്നോട്ടായി പിടിക്കുക. കുമിള നടുവിലെ വൃത്തത്തിൽ നിർത്തുക.","പ്രധാന വാതിലിന്, വാതിലിനുള്ളിൽ തന്നെ നിന്ന് പുറത്തേക്ക് നോക്കുക. കിട്ടുന്ന ദിശാകോൺ ആണ് വീടിന്റെ ദർശനം.","മുറിക്ക്, വീടിന്റെ നടുവിൽ (ബ്രഹ്മസ്ഥാനം) നിന്ന് ഫോൺ ആ മുറിയിലേക്ക് ചൂണ്ടുക.","“റീഡിങ് നിർത്തുക” അമർത്തി പരിശോധിക്കുക, തുടർന്ന് “റീഡിങ് സേവ് ചെയ്യുക” അമർത്തി മുറി തിരഞ്ഞെടുക്കുക.","ഓരോ ചുവട് അകലത്തിൽ രണ്ടോ മൂന്നോ റീഡിങ്ങുകൾ എടുക്കുക. അവ തമ്മിൽ ഏകദേശം 5°-ൽ കൂടുതൽ വ്യത്യാസമുണ്ടെങ്കിൽ, 8 ആകൃതിയിൽ ചുറ്റിച്ച് വീണ്ടും കാലിബ്രേറ്റ് ചെയ്യുക."],"zf":["വടക്ക്","വടക്ക്-വടക്കുകിഴക്ക്","വടക്കുകിഴക്ക്","കിഴക്ക്-വടക്കുകിഴക്ക്","കിഴക്ക്","കിഴക്ക്-തെക്കുകിഴക്ക്","തെക്കുകിഴക്ക്","തെക്ക്-തെക്കുകിഴക്ക്","തെക്ക്","തെക്ക്-തെക്കുപടിഞ്ഞാറ്","തെക്കുപടിഞ്ഞാറ്","പടിഞ്ഞാറ്-തെക്കുപടിഞ്ഞാറ്","പടിഞ്ഞാറ്","പടിഞ്ഞാറ്-വടക്കുപടിഞ്ഞാറ്","വടക്കുപടിഞ്ഞാറ്","വടക്ക്-വടക്കുപടിഞ്ഞാറ്"],"vl":{"good":"ഉത്തമം","ok":"കുഴപ്പമില്ല","avoid":"ഒഴിവാക്കുക","none":"പരമ്പരാഗത സ്ഥാനമല്ല"},"rooms":{"door":["പ്രധാന വാതിൽ","വാതിൽ"],"kitchen":["അടുക്കള","അടുക്കള"],"master":["മാസ്റ്റർ ബെഡ്റൂം","മാസ്റ്റർ ബെഡ്"],"pooja":["പൂജാമുറി","പൂജ"],"toilet":["ശുചിമുറി","ശുചിമുറി"],"living":["സ്വീകരണമുറി","സ്വീകരണം"],"kids":["കുട്ടികളുടെ മുറി","കുട്ടികൾ"],"guest":["അതിഥി മുറി","അതിഥി"],"study":["പഠനമുറി","പഠനം"],"dining":["ഊണുമുറി","ഊണ്"],"stairs":["കോണിപ്പടി","കോണി"],"sump":["ഭൂഗർഭ ജലടാങ്ക് (സംപ്)","സംപ്"],"ohtank":["മുകളിലെ വാട്ടർ ടാങ്ക്","ടാങ്ക്"],"store":["ഭാരമുള്ള സാധനങ്ങളുടെ സ്റ്റോർ","സ്റ്റോർ"],"parking":["കാർ പോർച്ച്","പാർക്കിങ്"],"other":["മറ്റ് സ്ഥലം","സ്ഥലം"]},"sec":{"N":{"n":"വടക്ക്","t":"","lord":"കുബേരൻ (ധനാധിപൻ)","pl":"ബുധൻ","good":"പ്രധാന വാതിൽ, സ്വീകരണമുറി, പണപ്പെട്ടി, തുറസ്സായ സ്ഥലം, ജനലുകൾ","avoid":"അടുക്കള, കോണിപ്പടി, ഭാരമുള്ള സാധനങ്ങൾ, ശുചിമുറി"},"NE":{"n":"വടക്കുകിഴക്ക്","t":"ഈശാനകോൺ","lord":"ഈശാനൻ (ശിവൻ)","pl":"വ്യാഴം (ഗുരു)","el":"ജലം","good":"പൂജാമുറി അല്ലെങ്കിൽ ധ്യാനമുറി, ഭൂഗർഭ ജലടാങ്ക്, വാതിൽ, തുറന്ന ഭാരമില്ലാത്ത സ്ഥലം","avoid":"ശുചിമുറി, അടുക്കള, കോണിപ്പടി, ഭാരമുള്ള ഫർണിച്ചർ, മുകളിലെ ടാങ്ക്"},"E":{"n":"കിഴക്ക്","t":"","lord":"ഇന്ദ്രൻ","pl":"സൂര്യൻ","good":"പ്രധാന വാതിൽ, സ്വീകരണമുറി, പഠനമുറി, രാവിലത്തെ വെയിലിന് ജനലുകൾ","avoid":"രാവിലത്തെ വെളിച്ചം തടയുന്ന ഉയരമുള്ള ഭിത്തികൾ, ഭാരമുള്ള മുറികൾ, കോണിപ്പടി"},"SE":{"n":"തെക്കുകിഴക്ക്","t":"അഗ്നികോൺ","lord":"അഗ്നി","pl":"ശുക്രൻ","el":"അഗ്നി","good":"അടുക്കള, ഇലക്ട്രിക്കൽ പാനൽ, ഇൻവെർട്ടർ അല്ലെങ്കിൽ ജനറേറ്റർ","avoid":"മാസ്റ്റർ ബെഡ്റൂം, പൂജാമുറി, ഭൂഗർഭ ജലടാങ്ക്, പ്രധാന വാതിൽ"},"S":{"n":"തെക്ക്","t":"","lord":"യമൻ","pl":"ചൊവ്വ","good":"കിടപ്പുമുറികൾ, കോണിപ്പടി, സ്റ്റോർ, കനമുള്ള ഉയർന്ന ഭിത്തികൾ","avoid":"ഭൂഗർഭ ജലടാങ്ക്, പൂജാമുറി, താഴ്ന്നതോ തുറന്നതോ ആയ നിലം"},"SW":{"n":"തെക്കുപടിഞ്ഞാറ്","t":"കന്നിമൂല","lord":"നിരൃതി","pl":"രാഹു","el":"ഭൂമി","good":"മാസ്റ്റർ ബെഡ്റൂം, ഭാരമുള്ള ഫർണിച്ചർ, അലമാര/ലോക്കർ, മുകളിലെ വാട്ടർ ടാങ്ക്","avoid":"പ്രധാന വാതിൽ, ശുചിമുറി, അടുക്കള, ഭൂഗർഭ ജലം, തുറസ്സായ സ്ഥലം"},"W":{"n":"പടിഞ്ഞാറ്","t":"","lord":"വരുണൻ","pl":"ശനി","good":"ഊണുമുറി, കുട്ടികളുടെ മുറി, മുകളിലെ വാട്ടർ ടാങ്ക്","avoid":"താഴ്ന്ന നിലം അല്ലെങ്കിൽ വലിയ തുറസ്സുകൾ (പടിഞ്ഞാറ് ഭാഗം കിഴക്കിനെക്കാൾ ഭാരമുള്ളതാക്കുക)"},"NW":{"n":"വടക്കുപടിഞ്ഞാറ്","t":"വായുകോൺ","lord":"വായു","pl":"ചന്ദ്രൻ","el":"വായു","good":"അതിഥി മുറി, ശുചിമുറി, കാർ പോർച്ച്, സാധനങ്ങളുടെ സ്റ്റോർ, അടുക്കളയ്ക്ക് രണ്ടാം ഓപ്ഷൻ","avoid":"മാസ്റ്റർ ബെഡ്റൂം, ഭാരമുള്ള സാധനങ്ങൾ"},"C":{"n":"മധ്യം","t":"ബ്രഹ്മസ്ഥാനം","lord":"ബ്രഹ്മാവ്","el":"ആകാശം","good":"തുറന്ന ഹാൾ അല്ലെങ്കിൽ നടുമുറ്റം, വെളിച്ചവും കാറ്റും","avoid":"തൂണുകൾ, ശുചിമുറി, കോണിപ്പടി, അടുക്കള, ഭാരമുള്ള ഫർണിച്ചർ"}}}
+}
+</script>
 <script>
 {
+const I18N=JSON.parse(document.getElementById('i18n').textContent);
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=h=>((h%360)+360)%360;
@@ -311,54 +338,53 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- language ---------- */
+const LANGS=['en','hi','te','kn','ta','ml'];
+let lang=(()=>{const s=ls.get('vc.lang',null);if(LANGS.includes(s))return s;for(const l of (navigator.languages||[navigator.language||''])){const c=String(l).slice(0,2).toLowerCase();if(LANGS.includes(c))return c}return 'en'})();
+const L=()=>I18N[lang]||I18N.en;
+const fill=(s,v)=>{s=String(s);if(v)for(const x in v)s=s.split('{'+x+'}').join(v[x]);return s};
+const tr=(k,v)=>fill(L().ui[k]??I18N.en.ui[k]??k,v);
+const secT=k=>Object.assign({},I18N.en.sec[k],L().sec[k]);
+const zf=z=>(L().zf||I18N.en.zf)[z];
+const vl=v=>L().vl[v]??I18N.en.vl[v];
+const room=id=>L().rooms[id]||I18N.en.rooms[id]||I18N.en.rooms.other;
+const rn=id=>room(id)[0], rs=id=>room(id)[1];
+const secLine=k=>k==='C'?secT('C').n:tr('sector',{dir:secT(k).n});
+const FONTS={te:'Noto+Sans+Telugu',kn:'Noto+Sans+Kannada',ta:'Noto+Sans+Tamil',ml:'Noto+Sans+Malayalam'},fontDone={};
+function loadFont(l){const f=FONTS[l];if(!f||fontDone[l])return;fontDone[l]=1;const k=document.createElement('link');k.rel='stylesheet';k.href=`https://fonts.googleapis.com/css2?family=${f}:wght@400;500;600&display=swap`;document.head.append(k)}
+
 const Z16=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
-const ZF=['North','North-north-east','North-east','East-north-east','East','East-south-east','South-east','South-south-east','South','South-south-west','South-west','West-south-west','West','West-north-west','North-west','North-north-west'];
 const SK=['N','NE','E','SE','S','SW','W','NW'];
-const SEC={
-  N:{en:'North',sa:'Uttara',dv:'उत्तर',lord:'Kubera, keeper of wealth',pl:'Mercury',good:'Main entrance, living room, cash locker, open space and windows',avoid:'Kitchen, staircase, heavy storage, toilet'},
-  NE:{en:'North-east',sa:'Ishanya',dv:'ईशान',lord:'Ishana (Shiva)',el:'Water',pl:'Jupiter',good:'Pooja or meditation room, underground water tank, entrance, open and light space',avoid:'Toilet, kitchen, staircase, heavy furniture, overhead tank'},
-  E:{en:'East',sa:'Purva',dv:'पूर्व',lord:'Indra',pl:'Sun',good:'Main entrance, living room, study, windows for the morning sun',avoid:'Tall walls or heavy rooms that block the morning light, staircase'},
-  SE:{en:'South-east',sa:'Agneya',dv:'आग्नेय',lord:'Agni',el:'Fire',pl:'Venus',good:'Kitchen, electrical panel, inverter or generator',avoid:'Master bedroom, pooja room, underground water tank, main entrance'},
-  S:{en:'South',sa:'Dakshina',dv:'दक्षिण',lord:'Yama',pl:'Mars',good:'Bedrooms, staircase, storage, thick high walls',avoid:'Underground water tank, pooja room, low or open ground'},
-  SW:{en:'South-west',sa:'Nairutya',dv:'नैऋत्य',lord:'Nirriti',el:'Earth',pl:'Rahu',good:'Master bedroom, heavy furniture, safe, overhead water tank',avoid:'Main entrance, toilet, kitchen, underground water, open space'},
-  W:{en:'West',sa:'Paschima',dv:'पश्चिम',lord:'Varuna',pl:'Saturn',good:"Dining room, children's room, overhead water tank",avoid:'Low ground or large openings (keep the west heavier than the east)'},
-  NW:{en:'North-west',sa:'Vayavya',dv:'वायव्य',lord:'Vayu',el:'Air',pl:'Moon',good:'Guest room, toilet, car parking, store for goods, second choice for the kitchen',avoid:'Master bedroom, heavy storage'},
-  C:{en:'Centre',sa:'Brahmasthan',dv:'ब्रह्मस्थान',lord:'Brahma',el:'Space',good:'Open hall or courtyard, light and air',avoid:'Pillars, toilet, staircase, kitchen, heavy furniture'}
-};
 const ROOMS=[
-  {id:'door',name:'Main door',sh:'Door',good:['N','NE','E'],ok:['W','NW','S'],avoid:['SW','SE']},
-  {id:'kitchen',name:'Kitchen',sh:'Kitchen',good:['SE'],ok:['NW'],avoid:['NE','SW','N','C']},
-  {id:'master',name:'Master bedroom',sh:'Master bed',good:['SW'],ok:['S','W'],avoid:['NE','SE','NW','C']},
-  {id:'pooja',name:'Pooja room',sh:'Pooja',good:['NE'],ok:['E','N','W'],avoid:['S','SW','SE']},
-  {id:'toilet',name:'Toilet',sh:'Toilet',good:['NW','W'],ok:['S'],avoid:['NE','SW','N','C']},
-  {id:'living',name:'Living room',sh:'Living',good:['N','NE','E'],ok:['NW','W'],avoid:[]},
-  {id:'kids',name:"Children's bedroom",sh:'Kids room',good:['W','NW'],ok:['E','N'],avoid:['SW','SE']},
-  {id:'guest',name:'Guest bedroom',sh:'Guest room',good:['NW'],ok:['N','W'],avoid:['SW']},
-  {id:'study',name:'Study',sh:'Study',good:['E','N','NE'],ok:['W'],avoid:[]},
-  {id:'dining',name:'Dining',sh:'Dining',good:['W'],ok:['E','N'],avoid:[]},
-  {id:'stairs',name:'Staircase',sh:'Stairs',good:['S','W','SW'],ok:['NW','SE'],avoid:['NE','N','E','C']},
-  {id:'sump',name:'Underground water tank',sh:'Sump',good:['NE','N','E'],ok:[],avoid:['SW','SE','S','C']},
-  {id:'ohtank',name:'Overhead water tank',sh:'OH tank',good:['SW','W'],ok:['S'],avoid:['NE','SE','C']},
-  {id:'store',name:'Heavy storage',sh:'Storage',good:['SW','S','W'],ok:[],avoid:['NE','N','NW','C']},
-  {id:'parking',name:'Car parking',sh:'Parking',good:['NW','SE'],ok:['N','E'],avoid:['SW']},
-  {id:'other',name:'Other spot',sh:'Spot',good:[],ok:[],avoid:[]}
+  {id:'door',good:['N','NE','E'],ok:['W','NW','S'],avoid:['SW','SE']},
+  {id:'kitchen',good:['SE'],ok:['NW'],avoid:['NE','SW','N','C']},
+  {id:'master',good:['SW'],ok:['S','W'],avoid:['NE','SE','NW','C']},
+  {id:'pooja',good:['NE'],ok:['E','N','W'],avoid:['S','SW','SE']},
+  {id:'toilet',good:['NW','W'],ok:['S'],avoid:['NE','SW','N','C']},
+  {id:'living',good:['N','NE','E'],ok:['NW','W'],avoid:[]},
+  {id:'kids',good:['W','NW'],ok:['E','N'],avoid:['SW','SE']},
+  {id:'guest',good:['NW'],ok:['N','W'],avoid:['SW']},
+  {id:'study',good:['E','N','NE'],ok:['W'],avoid:[]},
+  {id:'dining',good:['W'],ok:['E','N'],avoid:[]},
+  {id:'stairs',good:['S','W','SW'],ok:['NW','SE'],avoid:['NE','N','E','C']},
+  {id:'sump',good:['NE','N','E'],ok:[],avoid:['SW','SE','S','C']},
+  {id:'ohtank',good:['SW','W'],ok:['S'],avoid:['NE','SE','C']},
+  {id:'store',good:['SW','S','W'],ok:[],avoid:['NE','N','NW','C']},
+  {id:'parking',good:['NW','SE'],ok:['N','E'],avoid:['SW']},
+  {id:'other',good:[],ok:[],avoid:[]}
 ];
 const RM=Object.fromEntries(ROOMS.map(r=>[r.id,r]));
-const VL={good:'Good',ok:'Works',avoid:'Avoid',none:'Not a classic spot'};
 const verdict=(id,s)=>{const r=RM[id];if(!r||r.id==='other')return null;return r.good.includes(s)?'good':r.ok.includes(s)?'ok':r.avoid.includes(s)?'avoid':'none'};
 const secOf=d=>SK[Math.round(norm(d)/45)%8];
 const zOf=d=>Math.round(norm(d)/22.5)%16;
-const secName=s=>SEC[s].en;
-const fmtT=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
-const opts=ROOMS.map(r=>`<option value="${r.id}">${r.name}</option>`).join('');
-$('#sroom').innerHTML=opts;$('#pinroom').innerHTML=opts;$('#pinroom').value='kitchen';
+const fmtT=t=>{try{return new Date(t).toLocaleString(L().loc,{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return new Date(t).toLocaleString()}};
 
 /* ---------- dial ---------- */
 const P2=(r,a)=>{const t=a*Math.PI/180;return [(r*Math.sin(t)).toFixed(2),(-r*Math.cos(t)).toFixed(2)]};
 const wedge=(r1,r2,a1,a2)=>`M${P2(r2,a1)}A${r2} ${r2} 0 0 1 ${P2(r2,a2)}L${P2(r1,a2)}A${r1} ${r1} 0 0 0 ${P2(r1,a1)}Z`;
 const zc=k=>k%2?'mid':{0:'card',4:'card',8:'card',12:'card',2:'ne',6:'se',10:'sw',14:'nw'}[k];
 let g='<circle r="204" class="bez"/>';
-for(let a=0;a<360;a+=5){const L=a%30?(a%15?6:10):15,p=P2(203,a),q=P2(203-L,a);g+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="tk"/>`}
+for(let a=0;a<360;a+=5){const L2=a%30?(a%15?6:10):15,p=P2(203,a),q=P2(203-L2,a);g+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="tk"/>`}
 for(let a=0;a<360;a+=30)g+=`<text class="num" transform="rotate(${a}) translate(0 -177)">${a}</text>`;
 Z16.forEach((z,k)=>{const a=k*22.5;g+=`<path d="${wedge(100,168,a-11.25,a+11.25)}" class="zw ${zc(k)}"/><text class="zl ${k%2?'sm':'bg'} t-${zc(k)}${k?'':' t-n'}" transform="rotate(${a}) translate(0 -134)">${z}</text>`});
 g+='<circle r="100" class="disc"/>';
@@ -373,39 +399,32 @@ let val=norm(+ls.get('vc.manual',82)||0),shown=val,src='none',held=false,reason=
 let decl=clamp(+ls.get('vc.decl',0)||0,-30,30),sx=0,sy=0,have=false,lastD=null,lastStatus='';
 $('#decl').value=decl;
 rot.setAttribute('transform',`rotate(${-shown})`);
-const MSG={
-  waiting:'Waiting for the compass sensor',
-  perm:'Tap "Start compass" to allow motion access',
-  denied:'Motion access was refused. Reload the page to ask again, or set the bearing by hand.',
-  insecure:'Live compass needs an https link. Manual mode: drag the dial or type a bearing.',
-  nosensor:'No live compass here: this device has no sensor, or the page is inside a preview. Manual mode: drag the dial or type a bearing.'
-};
 function setStatus(){
   let t,c='';
   if(src==='live'){
-    if(held){t=`Held at ${Math.round(val)%360}°. Tap "Resume live" to follow the phone again.`;c='held'}
-    else{t='Live, '+(decl?'true north':'magnetic north');if(acc!=null&&acc>=0)t+=`, about ±${Math.round(acc)}°`;if(acc>25)t+='. Low accuracy: move the phone in a slow figure 8';if(tilted)t+='. Hold the phone flat';c='live'}
-  }else t=MSG[reason];
-  const key=t+c;if(key===lastStatus)return;lastStatus=key;
+    if(held){t=tr('st_held',{d:Math.round(val)%360});c='held'}
+    else{t=tr(decl?'st_live_true':'st_live_mag');if(acc!=null&&acc>=0)t+=tr('st_acc',{a:Math.round(acc)});if(acc>25)t+=tr('st_lowacc');if(tilted)t+=tr('st_flat');c='live'}
+  }else t=tr('st_'+reason);
+  const key=lang+t+c;if(key===lastStatus)return;lastStatus=key;
   $('#status').textContent=t;$('#dot').className='dot '+c;
-  const hb=$('#hold');hb.hidden=src!=='live';hb.textContent=held?'Resume live':'Hold reading';
-  $('#ref').textContent=src==='live'?(decl?'true north':'magnetic'):'set by hand';
+  const hb=$('#hold');hb.hidden=src!=='live';hb.textContent=held?tr('resume'):tr('hold');
+  $('#ref').textContent=src==='live'?tr(decl?'ref_true':'ref_mag'):tr('ref_manual');
   $('#bub').setAttribute('display',src==='live'?'inline':'none');
   dial.classList.toggle('manual',src!=='live'||held);
 }
 function showRead(){
   const d=Math.round(val)%360;if(d===lastD)return;lastD=d;
-  const z=zOf(d),s=secOf(d),S=SEC[s];
+  const z=zOf(d),s=secOf(d),S=secT(s);
   $('#deg').textContent=d+'°';
-  $('#zone').textContent=`${Z16[z]} · ${ZF[z]}`;
-  $('#facing').textContent=`As a main-door bearing, the home is ${S.en.toLowerCase()}-facing.`;
-  $('#secname').textContent=S.en+' sector';
-  $('#secsa').innerHTML=`${S.sa} · <span lang="sa">${S.dv}</span>`;
+  $('#zone').textContent=`${Z16[z]} · ${zf(z)}`;
+  $('#facing').textContent=tr('facing',{dir:lang==='en'?S.n.toLowerCase():S.n});
+  $('#secname').textContent=secLine(s);
+  $('#secsa').textContent=S.t||'';
   $('#secdot').className='gdot el-'+s;
-  $('#secmeta').textContent=`Lord ${S.lord} · Planet ${S.pl}${S.el?' · Element '+S.el:''}`;
+  $('#secmeta').textContent=`${tr('lord')}: ${S.lord} · ${tr('planet')}: ${S.pl}${S.el?' · '+tr('element')+': '+S.el:''}`;
   $('#secgood').textContent=S.good;$('#secavoid').textContent=S.avoid;
   hl.setAttribute('d',wedge(100,168,z*22.5-11.25,z*22.5+11.25));
-  dial.setAttribute('aria-valuenow',d);dial.setAttribute('aria-valuetext',`${d} degrees, ${ZF[z]}`);
+  dial.setAttribute('aria-valuenow',d);dial.setAttribute('aria-valuetext',tr('deg_aria',{d,z:zf(z)}));
   const b=$('#bear');if(document.activeElement!==b)b.value=d;
 }
 function frame(){
@@ -455,25 +474,25 @@ function toast(msg,label,fn){const el=$('#toast');el.innerHTML=`<span>${esc(msg)
 
 /* ---------- readings ---------- */
 let R=ls.get('vc.readings',null);
-if(!Array.isArray(R)){const t0=Date.now()-3*36e5;R=[{id:1,room:'door',deg:82,note:'',t:t0,sample:1},{id:2,room:'kitchen',deg:131,note:'',t:t0+4e5,sample:1},{id:3,room:'master',deg:226,note:'',t:t0+8e5,sample:1},{id:4,room:'toilet',deg:41,note:'Ground floor',t:t0+12e5,sample:1}]}
+if(!Array.isArray(R)){const t0=Date.now()-3*36e5;R=[{id:1,room:'door',deg:82,note:'',t:t0,sample:1},{id:2,room:'kitchen',deg:131,note:'',t:t0+4e5,sample:1},{id:3,room:'master',deg:226,note:'',t:t0+8e5,sample:1},{id:4,room:'toilet',deg:41,note:'',t:t0+12e5,sample:1}]}
 const saveR=()=>ls.set('vc.readings',R);
-const rowTxt=r=>{const d=Math.round(+r.deg)%360,s=secOf(d),v=verdict(r.room,s),rm=RM[r.room]||RM.other;return `${rm.name}${r.note?' ('+r.note+')':''}: ${d}° ${Z16[zOf(d)]}, ${SEC[s].en} sector${v?'. '+VL[v]:''}`};
+const rowTxt=r=>{const d=Math.round(+r.deg)%360,s=secOf(d),v=verdict(r.room,s);return `${rn(r.room)}${r.note?' ('+r.note+')':''}: ${d}° ${Z16[zOf(d)]}, ${secLine(s)}${v?'. '+vl(v):''}`};
 function renderR(){
-  $('#rlist').innerHTML=R.map(r=>{const d=Math.round(+r.deg)%360||0,s=secOf(d),v=verdict(r.room,s),rm=RM[r.room]||RM.other;
-    return `<li><div><b>${esc(rm.name)}</b>${r.note?` <span class="muted">${esc(r.note)}</span>`:''}<div class="small muted">${Z16[zOf(d)]} · ${SEC[s].en} sector (${SEC[s].sa}) · ${esc(fmtT(+r.t||0))}</div></div>${v?`<span class="chip ${v}">${VL[v]}</span>`:'<span></span>'}<span class="rdeg">${d}°</span><button type="button" class="x" data-del="${esc(r.id)}" aria-label="Delete ${esc(rm.name)} reading">×</button></li>`}).join('');
+  $('#rlist').innerHTML=R.map(r=>{const d=Math.round(+r.deg)%360||0,s=secOf(d),v=verdict(r.room,s),S=secT(s);
+    return `<li><div><b>${esc(rn(r.room))}</b>${r.note?` <span class="muted">${esc(r.note)}</span>`:''}<div class="small muted">${Z16[zOf(d)]} · ${esc(secLine(s))}${S.t?' ('+esc(S.t)+')':''} · ${esc(fmtT(+r.t||0))}</div></div>${v?`<span class="chip ${v}">${esc(vl(v))}</span>`:'<span></span>'}<span class="rdeg">${d}°</span><button type="button" class="x" data-del="${esc(r.id)}" aria-label="${esc(tr('a_del',{x:rn(r.room)}))}">×</button></li>`}).join('');
   $('#rempty').hidden=R.length>0;$('#rsample').hidden=!R.some(r=>r.sample);
   $('#rcount').textContent=R.length;$('#rcount').hidden=!R.length;
 }
-$('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const i=R.findIndex(r=>String(r.id)===b.dataset.del);if(i<0)return;const [gone]=R.splice(i,1);saveR();renderR();toast(`Deleted ${(RM[gone.room]||RM.other).name}`,'Undo',()=>{R.splice(i,0,gone);saveR();renderR()})});
-$('#copy').onclick=async()=>{if(!R.length)return toast('Nothing to copy yet');const txt='VastComp readings\n'+R.map(rowTxt).join('\n');try{await navigator.clipboard.writeText(txt);toast('Copied. Paste it into WhatsApp or a note.')}catch(e){toast('Copy was blocked here. Select the list and copy it by hand.')}};
+$('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const i=R.findIndex(r=>String(r.id)===b.dataset.del);if(i<0)return;const [gone]=R.splice(i,1);saveR();renderR();toast(tr('t_deleted',{x:rn(gone.room)}),tr('t_undo'),()=>{R.splice(i,0,gone);saveR();renderR()})});
+$('#copy').onclick=async()=>{if(!R.length)return toast(tr('t_nothing'));const txt=tr('r_head')+'\n'+R.map(rowTxt).join('\n');try{await navigator.clipboard.writeText(txt);toast(tr('t_copied'))}catch(e){toast(tr('t_copyblock'))}};
 let clr=0;
-$('#clear').onclick=e=>{if(!R.length)return;const b=e.currentTarget;if(!clr){clr=1;b.textContent='Tap again to clear';setTimeout(()=>{clr=0;b.textContent='Clear all'},3000);return}clr=0;b.textContent='Clear all';const old=R;R=[];saveR();renderR();toast('All readings cleared','Undo',()=>{R=old;saveR();renderR()})};
+$('#clear').onclick=e=>{if(!R.length)return;const b=e.currentTarget;if(!clr){clr=1;b.textContent=tr('r_clear2');setTimeout(()=>{clr=0;b.textContent=tr('r_clear')},3000);return}clr=0;b.textContent=tr('r_clear');const old=R;R=[];saveR();renderR();toast(tr('t_cleared'),tr('t_undo'),()=>{R=old;saveR();renderR()})};
 const dlg=$('#dlg');
-const hintFor=id=>id==='door'?'Stand just inside the main door, facing out, with the phone flat.':'Stand at the centre of the home and point the top of the phone at this spot.';
-$('#save').onclick=()=>{const d=Math.round(val)%360;dlg.dataset.deg=d;$('#dlgdeg').textContent=`${d}° · ${ZF[zOf(d)]}`;$('#shint').textContent=hintFor($('#sroom').value);$('#snote').value='';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
+const hintFor=id=>tr(id==='door'?'h_door':'h_room');
+$('#save').onclick=()=>{const d=Math.round(val)%360;dlg.dataset.deg=d;$('#dlgdeg').textContent=`${d}° · ${zf(zOf(d))}`;$('#shint').textContent=hintFor($('#sroom').value);$('#snote').value='';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
 $('#sroom').onchange=e=>{$('#shint').textContent=hintFor(e.target.value)};
 $('#scancel').onclick=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
-$('#sform').addEventListener('submit',e=>{e.preventDefault();R=R.filter(r=>!r.sample);const rec={id:Date.now(),room:$('#sroom').value,deg:+dlg.dataset.deg,note:$('#snote').value.trim().slice(0,40),t:Date.now()};R.unshift(rec);const ok=saveR();renderR();dlg.close?dlg.close():dlg.removeAttribute('open');toast(rowTxt(rec)+(ok?'':' (not stored: this browser blocks saving)'),'View',()=>{location.hash='readings'})});
+$('#sform').addEventListener('submit',e=>{e.preventDefault();R=R.filter(r=>!r.sample);const rec={id:Date.now(),room:$('#sroom').value,deg:+dlg.dataset.deg,note:$('#snote').value.trim().slice(0,40),t:Date.now()};R.unshift(rec);const ok=saveR();renderR();dlg.close?dlg.close():dlg.removeAttribute('open');toast(rowTxt(rec)+(ok?'':tr('t_notstored')),tr('t_view'),()=>{location.hash='readings'})});
 
 /* ---------- floor plan ---------- */
 const SAMPLE_PINS=()=>[{id:1,room:'door',x:.96,y:.5},{id:2,room:'pooja',x:.8425,y:.127},{id:3,room:'kitchen',x:.79,y:.773},{id:4,room:'master',x:.25,y:.773},{id:5,room:'toilet',x:.54,y:.787},{id:6,room:'kids',x:.21,y:.15},{id:7,room:'stairs',x:.55,y:.12},{id:8,room:'dining',x:.21,y:.467}];
@@ -498,28 +517,28 @@ function drawOv(){
   const vb=ov.getBoundingClientRect(),ib=inner.getBoundingClientRect(),W=vb.width,H=vb.height;if(!W||!H||!ib.width)return;
   const ox=ib.left-vb.left,oy=ib.top-vb.top,iw=ib.width,ih=ib.height,f=n=>n.toFixed(1);
   ov.setAttribute('viewBox',`0 0 ${f(W)} ${f(H)}`);
-  const cx=ox+P.cx*iw,cy=oy+P.cy*ih,L=Math.hypot(W,H)*2,BR=P.bz*Math.min(iw,ih),AR=Math.max(BR+26,Math.min(iw,ih)*.3);
+  const cx=ox+P.cx*iw,cy=oy+P.cy*ih,Lg=Math.hypot(W,H)*2,BR=P.bz*Math.min(iw,ih),AR=Math.max(BR+26,Math.min(iw,ih)*.3);
   const pt=(r,a)=>{const t=(a+P.north)*Math.PI/180;return `${f(cx+r*Math.sin(t))},${f(cy-r*Math.cos(t))}`};
   const edge=(a,w)=>{const t=(a+P.north)*Math.PI/180,dx=Math.sin(t),dy=-Math.cos(t),ex=ox/2,ey=oy/2;
     const tx=dx>1e-6?(W-ex-cx)/dx:dx<-1e-6?(ex-cx)/dx:Infinity,ty=dy>1e-6?(H-ey-cy)/dy:dy<-1e-6?(ey-cy)/dy:Infinity,s=Math.min(tx,ty);
     return [clamp(cx+s*dx,w/2+3,W-w/2-3),clamp(cy+s*dy,10,H-10)]};
   let s='';
-  [[45,'#2766a8'],[135,'#cf4a12'],[225,'#9c7016'],[315,'#4f8a83']].forEach(([a,c])=>{s+=`<path d="M${f(cx)} ${f(cy)}L${pt(L,a-22.5)}L${pt(L,a+22.5)}Z" fill="${c}" opacity=".13"/>`});
+  [[45,'#2766a8'],[135,'#cf4a12'],[225,'#9c7016'],[315,'#4f8a83']].forEach(([a,c])=>{s+=`<path d="M${f(cx)} ${f(cy)}L${pt(Lg,a-22.5)}L${pt(Lg,a+22.5)}Z" fill="${c}" opacity=".13"/>`});
   const n=P.g16?16:8,step=360/n;
-  for(let i=0;i<n;i++)s+=`<path d="M${f(cx)} ${f(cy)}L${pt(L,i*step+step/2)}" class="ovl"/>`;
+  for(let i=0;i<n;i++)s+=`<path d="M${f(cx)} ${f(cy)}L${pt(Lg,i*step+step/2)}" class="ovl"/>`;
   s+=`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(BR)}" class="ovb"/>`;
   const t0=P.north*Math.PI/180,ux=Math.sin(t0),uy=-Math.cos(t0),bx=cx+ux*(AR-18),by=cy+uy*(AR-18);
   s+=`<path d="M${f(cx)} ${f(cy)}L${f(bx)} ${f(by)}" class="ovn"/><path d="M${f(cx+ux*AR)} ${f(cy+uy*AR)}L${f(bx+uy*8)} ${f(by-ux*8)}L${f(bx-uy*8)} ${f(by+ux*8)}Z" class="ovn"/>`;
   for(let i=0;i<n;i++){const lab=P.g16?Z16[i]:SK[i],[x,y]=edge(i*step,lab.length*11);s+=`<text x="${f(x)}" y="${f(y)}" class="ovt"${i===0?' style="fill:#8f1d1a"':''}>${lab}</text>`}
   s+=`<circle cx="${f(cx)}" cy="${f(cy)}" r="11" class="handle" data-h="1"/>`;
   const col={good:'#1d7a3e',ok:'#f2a900',avoid:'#b3261e',none:'#8a7f7a'};
-  P.pins.forEach(p=>{const x=ox+p.x*iw,y=oy+p.y*ih,q=pinInfo(p),v=verdict(p.room,q.sec)||'none',rm=RM[p.room]||RM.other,right=x<W-80;
-    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="${col[v]}" stroke="#fff" stroke-width="2.5"/><text x="${(x+(right?13:-13)).toFixed(1)}" y="${y.toFixed(1)}" class="pinl" text-anchor="${right?'start':'end'}">${esc(rm.sh)}</text>`});
+  P.pins.forEach(p=>{const x=ox+p.x*iw,y=oy+p.y*ih,q=pinInfo(p),v=verdict(p.room,q.sec)||'none',right=x<W-80;
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="${col[v]}" stroke="#fff" stroke-width="2.5"/><text x="${(x+(right?13:-13)).toFixed(1)}" y="${y.toFixed(1)}" class="pinl" text-anchor="${right?'start':'end'}">${esc(rs(p.room))}</text>`});
   ov.innerHTML=s;
 }
 function renderPins(){
-  $('#plist').innerHTML=P.pins.length?P.pins.map(p=>{const q=pinInfo(p),v=verdict(p.room,q.sec),rm=RM[p.room]||RM.other;
-    return `<li><span class="pdot ${v||''}"></span><span class="pname"><b>${esc(rm.name)}</b><span>${q.sec==='C'?'Centre (Brahmasthan)':q.z+' · '+SEC[q.sec].en+' sector'}</span></span>${v?`<span class="chip ${v}">${VL[v]}</span>`:'<span></span>'}<button type="button" class="x" data-pdel="${esc(p.id)}" aria-label="Remove ${esc(rm.name)} pin">×</button></li>`}).join(''):'<li class="muted">No pins yet. Choose a room above, then tap the plan.</li>';
+  $('#plist').innerHTML=P.pins.length?P.pins.map(p=>{const q=pinInfo(p),v=verdict(p.room,q.sec);
+    return `<li><span class="pdot ${v||''}"></span><span class="pname"><b>${esc(rn(p.room))}</b><span>${q.sec==='C'?esc(tr('p_centre')):q.z+' · '+esc(secLine(q.sec))}</span></span>${v?`<span class="chip ${v}">${esc(vl(v))}</span>`:'<span></span>'}<button type="button" class="x" data-pdel="${esc(p.id)}" aria-label="${esc(tr('a_rmpin',{x:rn(p.room)}))}">×</button></li>`}).join(''):`<li class="muted">${esc(tr('p_nopins'))}</li>`;
 }
 const refreshPlan=()=>{drawOv();renderPins();$('#north').value=P.north;$('#northv').textContent=P.north+'°';$('#psize').value=Math.round(P.bz*100);document.querySelectorAll('#grid button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.g==='16')===!!P.g16)))};
 const ro=new ResizeObserver(drawOv);ro.observe(stage);
@@ -527,38 +546,61 @@ let pd=null;
 const rel=e=>{const r=inner.getBoundingClientRect();return[clamp((e.clientX-r.left)/r.width,0,1),clamp((e.clientY-r.top)/r.height,0,1)]};
 ov.addEventListener('pointerdown',e=>{const [x,y]=rel(e);pd=e.target.closest('[data-h]')?{c:1}:{x,y,sx:e.clientX,sy:e.clientY};try{ov.setPointerCapture(e.pointerId)}catch(err){}});
 ov.addEventListener('pointermove',e=>{if(!pd||!pd.c)return;const [x,y]=rel(e);P.cx=x;P.cy=y;drawOv()});
-ov.addEventListener('pointerup',e=>{if(!pd)return;if(pd.c){savePlan();renderPins()}else if(Math.hypot(e.clientX-pd.sx,e.clientY-pd.sy)<8){P.pins.push({id:Date.now(),room:$('#pinroom').value,x:pd.x,y:pd.y});savePlan();drawOv();renderPins();const p=P.pins[P.pins.length-1],q=pinInfo(p),v=verdict(p.room,q.sec);toast(`${(RM[p.room]||RM.other).name}: ${q.sec==='C'?'Centre':SEC[q.sec].en}${v?'. '+VL[v]:''}`)}pd=null});
+ov.addEventListener('pointerup',e=>{if(!pd)return;if(pd.c){savePlan();renderPins()}else if(Math.hypot(e.clientX-pd.sx,e.clientY-pd.sy)<8){P.pins.push({id:Date.now(),room:$('#pinroom').value,x:pd.x,y:pd.y});savePlan();drawOv();renderPins();const p=P.pins[P.pins.length-1],q=pinInfo(p),v=verdict(p.room,q.sec);toast(`${rn(p.room)}: ${secT(q.sec).n}${v?'. '+vl(v):''}`)}pd=null});
 ov.addEventListener('pointercancel',()=>{pd=null});
-$('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-pdel]');if(!b)return;const i=P.pins.findIndex(p=>String(p.id)===b.dataset.pdel);if(i<0)return;const [gone]=P.pins.splice(i,1);savePlan();drawOv();renderPins();toast(`Removed ${(RM[gone.room]||RM.other).name}`,'Undo',()=>{P.pins.splice(i,0,gone);savePlan();drawOv();renderPins()})});
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-pdel]');if(!b)return;const i=P.pins.findIndex(p=>String(p.id)===b.dataset.pdel);if(i<0)return;const [gone]=P.pins.splice(i,1);savePlan();drawOv();renderPins();toast(tr('t_removed',{x:rn(gone.room)}),tr('t_undo'),()=>{P.pins.splice(i,0,gone);savePlan();drawOv();renderPins()})});
 $('#north').addEventListener('input',e=>{P.north=+e.target.value;$('#northv').textContent=P.north+'°';drawOv();renderPins();savePlan()});
 $('#snap').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;P.north=+b.dataset.n;savePlan();refreshPlan()});
 $('#psize').addEventListener('input',e=>{P.bz=+e.target.value/100;drawOv();renderPins();savePlan()});
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;P.g16=b.dataset.g==='16';savePlan();refreshPlan()});
 $('#pfile').addEventListener('change',e=>{
   const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
-  if(!/^image\//.test(f.type)){toast('Please choose a PNG or JPG picture of the plan');return}
+  if(!/^image\//.test(f.type)){toast(tr('t_pickimg'));return}
   const u=URL.createObjectURL(f),im=new Image();
   im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
     const d=c.toDataURL('image/jpeg',.85);P=Object.assign(PDEF(),{north:P.north,g16:P.g16,aspect:c.width/c.height,pins:[],sample:false});
     let ok=false;try{localStorage.setItem('vc.planimg',d);ok=true}catch(err){}
-    savePlan();setImg(d);refreshPlan();toast(ok?'Plan loaded. Set where north points, then pin the rooms.':'Plan loaded. It is too large to keep after you close the page.')};
-  im.onerror=()=>{URL.revokeObjectURL(u);toast('That picture could not be opened. Try a PNG or JPG.')};
+    savePlan();setImg(d);refreshPlan();toast(tr(ok?'t_planok':'t_planbig'))};
+  im.onerror=()=>{URL.revokeObjectURL(u);toast(tr('t_badimg'))};
   im.src=u;
 });
-$('#premove').onclick=()=>{const old={P:JSON.parse(JSON.stringify(P)),d:pimgData};try{localStorage.removeItem('vc.planimg')}catch(e){}P=PDEF();savePlan();setImg(null);refreshPlan();toast('Plan removed','Undo',()=>{P=old.P;try{localStorage.setItem('vc.planimg',old.d)}catch(e){}savePlan();setImg(old.d);refreshPlan()})};
+$('#premove').onclick=()=>{const old={P:JSON.parse(JSON.stringify(P)),d:pimgData};try{localStorage.removeItem('vc.planimg')}catch(e){}P=PDEF();savePlan();setImg(null);refreshPlan();toast(tr('t_planrm'),tr('t_undo'),()=>{P=old.P;try{localStorage.setItem('vc.planimg',old.d)}catch(e){}savePlan();setImg(old.d);refreshPlan()})};
 
 /* ---------- guide ---------- */
-const span=i=>`${norm(i*45-22.5)}° to ${i*45+22.5}°`;
-$('#gcards').innerHTML=[...SK,'C'].map((k,i)=>{const S=SEC[k];return `<article class="gc"><h3><span class="gdot el-${k}"></span>${S.en} <span class="muted">${S.sa} · <span lang="sa">${S.dv}</span></span></h3><p class="muted small">${k==='C'?'The middle ninth of the home':span(i)} · Lord ${S.lord}${S.pl?' · '+S.pl:''}${S.el?' · '+S.el:''}</p><p><b>Good for</b> ${S.good}</p><p><b>Avoid</b> ${S.avoid}</p></article>`}).join('');
-const nm=a=>a.length?a.map(secName).join(', '):'None';
-$('#gtable tbody').innerHTML=ROOMS.filter(r=>r.id!=='other').map(r=>`<tr><td>${r.name}</td><td>${nm(r.good)}</td><td>${nm(r.ok)}</td><td>${nm(r.avoid)}</td></tr>`).join('');
+function renderGuide(){
+  $('#gsteps').innerHTML=(L().steps||I18N.en.steps).map(s=>`<li>${esc(s)}</li>`).join('');
+  $('#gcards').innerHTML=[...SK,'C'].map((k,i)=>{const S=secT(k),where=k==='C'?tr('mid_ninth'):tr('span',{a:norm(i*45-22.5),b:i*45+22.5});
+    return `<article class="gc"><h3><span class="gdot el-${k}"></span>${esc(secLine(k))}${S.t?` <span class="muted">${esc(S.t)}</span>`:''}</h3><p class="muted small">${esc(where)} · ${esc(tr('lord'))}: ${esc(S.lord)}${S.pl?' · '+esc(tr('planet'))+': '+esc(S.pl):''}${S.el?' · '+esc(tr('element'))+': '+esc(S.el):''}</p><p><b>${esc(tr('good_for'))}</b> ${esc(S.good)}</p><p><b>${esc(tr('avoid'))}</b> ${esc(S.avoid)}</p></article>`}).join('');
+  const nm=a=>a.length?a.map(k=>secT(k).n).join(', '):tr('none');
+  $('#gtable tbody').innerHTML=ROOMS.filter(r=>r.id!=='other').map(r=>`<tr><td>${esc(rn(r.id))}</td><td>${esc(nm(r.good))}</td><td>${esc(nm(r.ok))}</td><td>${esc(nm(r.avoid))}</td></tr>`).join('');
+}
+
+/* ---------- apply language ---------- */
+function applyLang(){
+  document.documentElement.lang=lang;loadFont(lang);
+  document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=tr(e.dataset.i)});
+  document.querySelectorAll('[data-ia]').forEach(e=>e.setAttribute('aria-label',tr(e.dataset.ia)));
+  document.querySelectorAll('[data-ip]').forEach(e=>e.setAttribute('placeholder',tr(e.dataset.ip)));
+  pimg.alt=tr('p_img_alt');
+  $('#langshort').textContent=L().short;$('#langbtn').setAttribute('aria-label',`${tr('lang')}: ${L().name}`);
+  const opts=ROOMS.map(r=>`<option value="${r.id}">${esc(rn(r.id))}</option>`).join('');
+  const sv=$('#sroom').value||'door',pv=$('#pinroom').value||'kitchen';
+  $('#sroom').innerHTML=opts;$('#pinroom').innerHTML=opts;$('#sroom').value=sv;$('#pinroom').value=pv;
+  document.querySelectorAll('#gtable td').forEach(td=>td.removeAttribute('data-l'));
+  renderGuide();lastD=null;lastStatus='';setStatus();showRead();renderR();refreshPlan();
+}
+const ldlg=$('#ldlg');
+const closeL=()=>ldlg.close?ldlg.close():ldlg.removeAttribute('open');
+$('#langbtn').onclick=()=>{$('#llist').innerHTML=LANGS.map(l=>`<li><button type="button" class="lopt" data-l="${l}" lang="${l}" aria-pressed="${l===lang}">${esc(I18N[l].name)}${l==='en'?'':`<span>${esc(I18N[l].en)}</span>`}</button></li>`).join('');ldlg.showModal?ldlg.showModal():ldlg.setAttribute('open','')};
+$('#llist').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;ls.set('vc.lang',lang);applyLang();closeL()});
+$('#lclose').onclick=closeL;
 
 /* ---------- routing ---------- */
 const VIEWS=['compass','plan','readings','guide'];
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'compass';VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v;$('#t-'+n).setAttribute('aria-current',n===v?'page':'false')});if(v==='plan')requestAnimationFrame(drawOv)}
 addEventListener('hashchange',route);
 
-setImg(pimgData);refreshPlan();renderR();setStatus();route();requestAnimationFrame(frame);
+setImg(pimgData);applyLang();route();requestAnimationFrame(frame);
 }
 </script>
 </body>
