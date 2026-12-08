@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vastu Compass</title>
+<meta name="claude:search" content="A Vastu Shastra compass app. Hold a phone flat to read the live heading on a 16-zone Vastu dial, hold the reading, and save directions for the main door and each room with traditional Vastu advice. Upload a floor plan to lay the Vastu chakra over it and pin rooms to see which direction each falls in. Styled like a kumkum-red and turmeric Vastu plate; also called a direction finder or Vastu chakra.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#8f1d1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Yatra+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, calm and auspicious, clear enough to use standing in a doorway
+   IDEA a Vastu plate: kumkum-red bezel, turmeric pointer, 16-zone chakra round an 81-pada mandala
+   PICTURE the live dial, turning so the reading sits under the pointer
+   COLOUR white ground, kumkum #8f1d1a, turmeric #f2a900, element tints on the four corners; night #170d0c
+   TYPE Yatra One display + Hind text (Hind also sets the Devanagari names)
+   LAYOUT laptop: dial left, reading and actions right; phone: title, dial, reading, actions */
+:root{color-scheme:light;--bg:#fff;--ink:#1c1210;--muted:#6d5a54;--line:#ecdcd5;--panel:#fdf6f2;--red:#8f1d1a;--redink:#8f1d1a;--gold:#f2a900;--card:#fff1cc;--mid:#fff;--disc:#fffaf2;--good:#1d7a3e;--bad:#b3261e;--water:#2766a8;--fire:#cf4a12;--earth:#9c7016;--air:#4f8a83;--space:#8a74c9}
+:root[data-theme=dark]{color-scheme:dark;--bg:#170d0c;--ink:#f6ebe6;--muted:#bea9a1;--line:#3b2724;--panel:#21130f;--redink:#ff8f80;--card:#3a2810;--mid:#1f1210;--disc:#1b100e;--good:#5fcf86;--bad:#ff7d70}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#170d0c;--ink:#f6ebe6;--muted:#bea9a1;--line:#3b2724;--panel:#21130f;--redink:#ff8f80;--card:#3a2810;--mid:#1f1210;--disc:#1b100e;--good:#5fcf86;--bad:#ff7d70}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Hind,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--red);color:#fff;padding:max(14px,env(safe-area-inset-top)) max(4vw,16px) 0}
+.hd{max-width:1240px;margin:auto;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font:400 clamp(30px,4vw,40px)/1.05 'Yatra One',Hind,serif;margin:0;letter-spacing:-.01em}
+.hd span{opacity:.85;font-size:15px}
+nav{max-width:1240px;margin:10px auto 0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:500;padding:10px 16px 8px;min-height:44px;border-radius:12px 12px 0 0;opacity:.85}
+nav a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+nav a:focus-visible,.btn:focus-visible,button:focus-visible,#dial:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+nav b{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:99px;background:var(--gold);color:#1c1210;font-size:13px;text-align:center}
+main{max-width:1240px;margin:auto;padding:24px max(4vw,16px) 48px;padding-bottom:max(48px,env(safe-area-inset-bottom))}
+h2{font:400 clamp(26px,3vw,32px)/1.1 'Yatra One',Hind,serif;margin:0 0 12px}
+h3{font-size:18px;margin:0 0 4px;line-height:1.3}
+p{margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.cv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.dialwrap{width:min(100%,600px,76svh);margin:auto}
+#dial{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:50%}
+#dial.manual{cursor:grab}
+.bez{fill:var(--red)}
+.tk{stroke:#fff;stroke-width:1.6;opacity:.85}
+.num{fill:#fff;font:500 16px Hind,sans-serif;text-anchor:middle;dominant-baseline:central}
+.zw{stroke:var(--line);stroke-width:1}
+.zw.card{fill:var(--card)}.zw.mid{fill:var(--mid)}.zw.ne{fill:var(--water)}.zw.se{fill:var(--fire)}.zw.sw{fill:var(--earth)}.zw.nw{fill:var(--air)}
+.zl{text-anchor:middle;dominant-baseline:central;fill:var(--ink);font-family:Hind,sans-serif}
+.zl.bg{font-size:25px;font-weight:600}.zl.sm{font-size:16px;font-weight:500;fill:var(--muted)}
+.zl.t-ne,.zl.t-se,.zl.t-sw,.zl.t-nw{fill:#fff}.zl.t-n{fill:var(--redink)}
+.hl{fill:none;stroke:var(--gold);stroke-width:5;stroke-linejoin:round}
+.disc{fill:var(--disc);stroke:var(--line)}
+.mg{stroke:var(--line);stroke-width:1}
+.brahma{fill:var(--space);opacity:.22}
+.nmark{fill:var(--redink)}
+.ptr{fill:var(--gold);stroke:#1c1210;stroke-width:2;stroke-linejoin:round}
+.bring{fill:none;stroke:var(--muted);stroke-width:1.5}
+.bdot{fill:var(--gold);stroke:#1c1210;stroke-width:1.5}
+.status{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--muted);margin-bottom:4px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+.dot.live{background:var(--good)}.dot.held{background:var(--gold)}
+.degrow{display:flex;align-items:baseline;gap:12px}
+.deg{font:400 clamp(64px,9vw,104px)/1 'Yatra One',Hind,serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ref{font-size:15px;color:var(--muted)}
+.zone{font-size:22px;font-weight:600;margin:4px 0 2px}
+.sec{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:16px 0 4px}
+.sech{font-size:18px;margin-bottom:2px}
+.sec dl{margin:8px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px}
+.sec dt{font-weight:600}.sec dd{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:600 16px Hind,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--redink);background:transparent;color:var(--redink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;position:relative}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn[hidden]{display:none}
+.bear{display:inline-flex;align-items:center;gap:6px;font-weight:500}
+input,select{font:16px Hind,sans-serif;min-height:44px;border:1.5px solid color-mix(in srgb,var(--muted) 55%,transparent);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+#bear{width:5.2em}
+input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+input[type=range]{width:100%;accent-color:var(--red);border:0;padding:0;min-height:36px}
+.hint{font-size:15px;color:var(--muted);margin-top:12px}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details label{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+#decl{width:6em}
+.vh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.vh h2{margin:0}
+.rlist,.plist{list-style:none;margin:0;padding:0}
+.rlist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto 44px;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.rdeg{font:400 30px/1 'Yatra One',Hind,serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.chip{font-size:14px;font-weight:600;padding:3px 12px;border-radius:99px;white-space:nowrap;border:1.5px solid currentColor}
+.chip.good{color:var(--good)}.chip.ok{color:#a06d00}.chip.avoid{color:var(--bad)}.chip.none{color:var(--muted)}
+:root[data-theme=dark] .chip.ok{color:var(--gold)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip.ok{color:var(--gold)}}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--muted);font-size:24px;cursor:pointer}
+.x:hover{background:var(--panel);color:var(--ink)}
+.empty{padding:28px 0;color:var(--muted)}
+.pv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.stage{position:relative;width:100%;padding:26px 34px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.inner{position:relative;width:100%;aspect-ratio:4/3;margin:auto}
+.inner>svg,.inner>img{position:absolute;inset:0;width:100%;height:100%}
+.inner>img{object-fit:fill}
+.inner>img[hidden]{display:none}
+#ov{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.ovl{stroke:#8f1d1a;stroke-width:1.5;opacity:.75}
+.ovt{font:600 15px Hind,sans-serif;fill:#1c1210;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+.ovb{fill:none;stroke:#8a74c9;stroke-width:2;stroke-dasharray:6 5}
+.ovn{stroke:#8f1d1a;stroke-width:3;fill:#8f1d1a}
+.handle{fill:#f2a900;stroke:#1c1210;stroke-width:2;cursor:move}
+.pinl{font:600 13px Hind,sans-serif;fill:#1c1210;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;dominant-baseline:central}
+.pctl{display:grid;gap:14px}
+.pctl label{font-weight:500}
+.file input{position:absolute;opacity:0;width:1px;height:1px}
+.file:focus-within{outline:3px solid var(--gold);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:500 15px Hind,sans-serif;min-height:40px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.plist li{display:grid;grid-template-columns:14px minmax(0,1fr) auto 44px;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.plist li.muted{display:block;padding:10px 0}
+.pdot{width:12px;height:12px;border-radius:50%;background:var(--muted)}
+.pdot.good{background:var(--good)}.pdot.ok{background:var(--gold)}.pdot.avoid{background:var(--bad)}
+.pname span{display:block;font-size:14px;color:var(--muted)}
+.gtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-bottom:36px}
+.gtop ol{margin:0;padding-left:22px}.gtop li{margin-bottom:8px}
+.gcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 36px}
+.gc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.gc p{font-size:15px;margin:6px 0 0}
+.gdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:var(--card);border:1.5px solid var(--muted);vertical-align:1px}
+.el-NE{background:var(--water);border-color:var(--water)}.el-SE{background:var(--fire);border-color:var(--fire)}.el-SW{background:var(--earth);border-color:var(--earth)}.el-NW{background:var(--air);border-color:var(--air)}.el-C{background:var(--space);border-color:var(--space)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+td:first-child{font-weight:600;white-space:nowrap}
+.note{font-size:15px;color:var(--muted);max-width:70ch}
+dialog{border:0;border-radius:20px;padding:22px;width:min(440px,92vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgb(0 0 0/.3)}
+dialog::backdrop{background:rgb(20 8 6/.5)}
+dialog form{display:grid;gap:12px}
+dialog label{display:grid;gap:4px;font-weight:500}
+.adbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;justify-content:center;padding:6px 16px max(6px,env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 94%,transparent);border-top:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.adslot{position:relative;width:min(100%,468px);height:60px;display:flex;align-items:center;justify-content:center;border:1px dashed color-mix(in srgb,var(--muted) 55%,transparent);border-radius:8px;background:var(--panel);color:var(--muted);font-size:14px;overflow:hidden}
+.adtag{position:absolute;top:0;left:0;padding:0 7px;border-radius:7px 0 7px 0;background:var(--gold);color:#1c1210;font:600 13px/20px Hind,sans-serif}
+.adsz-m{display:none}
+main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translate(-50%,140%);background:#1c1210;color:#fff;border-radius:14px;padding:10px 12px 10px 18px;display:flex;gap:12px;align-items:center;max-width:min(560px,calc(100vw - 32px));transition:transform .25s,opacity .25s;z-index:9;opacity:0;pointer-events:none}
+#toast.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+#toast button{font:600 15px Hind,sans-serif;color:var(--gold);background:transparent;border:0;min-height:40px;padding:0 8px;cursor:pointer}
+@media (max-width:900px){.gcards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.cv,.pv,.gtop{grid-template-columns:minmax(0,1fr)}.dialwrap{width:min(100%,460px)}}
+@media (max-width:600px){.adslot{width:min(100%,320px);height:50px}.adsz-m{display:inline}.adsz-d{display:none}main{padding-bottom:calc(84px + env(safe-area-inset-bottom))}#toast{bottom:calc(72px + env(safe-area-inset-bottom))}nav{gap:0}nav a{padding:10px 10px 8px;font-size:15px}main{padding-top:16px}.gcards{grid-template-columns:minmax(0,1fr)}.rlist li{grid-template-columns:minmax(0,1fr) auto 44px}.rlist .chip{grid-column:1;grid-row:2;justify-self:start}.rlist .rdeg{grid-row:1/3;grid-column:2}.rlist .x{grid-row:1/3;grid-column:3}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;text-align:left}.stack td:first-child{font-size:16px}.stack td:first-child::before{content:none}}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="hd"><h1>Vastu Compass</h1><span lang="sa">वास्तु दिशा</span></div>
+  <nav aria-label="Sections">
+    <a href="#compass" id="t-compass">Compass</a>
+    <a href="#plan" id="t-plan">Floor plan</a>
+    <a href="#readings" id="t-readings">Readings<b id="rcount">0</b></a>
+    <a href="#guide" id="t-guide">Guide</a>
+  </nav>
+</header>
+<main>
+
+<section id="v-compass">
+  <div class="cv">
+    <div class="dialwrap">
+      <svg id="dial" viewBox="-215 -232 430 447" role="slider" tabindex="0" aria-label="Compass dial. In manual mode, drag or use arrow keys to set the bearing." aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+        <g id="rot"></g>
+        <path d="M0 -197 L-14 -227 L14 -227Z" class="ptr"/>
+        <g id="bub" display="none"><circle r="24" class="bring"/><circle id="bdot" r="8" class="bdot"/></g>
+      </svg>
+    </div>
+    <div>
+      <p class="status" role="status"><span class="dot" id="dot"></span><span id="status">Starting the compass</span></p>
+      <div class="degrow"><span id="deg" class="deg">0°</span><span id="ref" class="ref">manual</span></div>
+      <p id="zone" class="zone"></p>
+      <p id="facing" class="muted"></p>
+      <div class="acts">
+        <button id="start" class="btn pri" type="button" hidden>Start compass</button>
+        <button id="hold" class="btn" type="button" hidden>Hold reading</button>
+        <button id="save" class="btn pri" type="button">Save reading</button>
+        <label class="bear" for="bear">Bearing <input id="bear" type="number" min="0" max="359" step="1" inputmode="numeric">°</label>
+      </div>
+      <div class="sec">
+        <div class="sech"><span class="gdot" id="secdot"></span><b id="secname"></b> <span class="muted" id="secsa"></span></div>
+        <p id="secmeta" class="muted small"></p>
+        <dl><dt>Good for</dt><dd id="secgood"></dd><dt>Avoid</dt><dd id="secavoid"></dd></dl>
+      </div>
+      <p class="hint">Main door: stand just inside it, facing out. A room: stand at the centre of the home and point the top of the phone at the room.</p>
+      <details>
+        <summary>Settings and calibration</summary>
+        <label for="decl">True-north correction <input id="decl" type="number" min="-30" max="30" step="0.1" inputmode="decimal">° (east is +)</label>
+        <p class="small muted">Leave this at 0 to read magnetic north, which is what most Vastu consultants use. In India the gap to true north is small, about 1 to 2 degrees.</p>
+        <p class="small muted">If the reading jumps or looks wrong, move the phone in a slow figure 8 three times. Keep it away from steel tables, magnets, speakers and wiring, and take two or three readings a step apart.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="v-plan" hidden>
+  <div class="pv">
+    <div>
+      <div id="stage" class="stage"><div id="inner" class="inner">
+        <svg id="sampleplan" viewBox="0 0 400 300" aria-hidden="true">
+          <rect width="400" height="300" fill="#fff"/>
+          <g fill="none" stroke="#3a3330" stroke-width="3" stroke-linecap="square">
+            <path d="M16 125 V16 H384 V125 M384 165 V284 H16 V125"/>
+            <path d="M16 110 H150 M150 16 V110 M290 16 V190 M290 90 H384 M16 190 H384 M180 190 V284 M250 190 V284 M150 110 V126 M150 174 V190"/>
+          </g>
+          <path d="M384 165 A40 40 0 0 0 344 125" fill="none" stroke="#9a8f8a" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <g stroke="#9a8f8a" stroke-width="1.5"><path d="M196 22 V58 M204 22 V58 M212 22 V58 M220 22 V58 M228 22 V58 M236 22 V58 M244 22 V58"/></g>
+          <g font-family="Hind,sans-serif" font-size="14" fill="#8a7f7a" text-anchor="middle">
+            <text x="83" y="70">Bed 2</text><text x="220" y="92">Living</text><text x="337" y="62">Pooja</text>
+            <text x="83" y="166">Dining</text><text x="220" y="166">Open hall</text><text x="330" y="118">Foyer</text>
+            <text x="98" y="262">Master bedroom</text><text x="215" y="270">Toilet</text><text x="317" y="262">Kitchen</text>
+          </g>
+        </svg>
+        <img id="pimg" alt="Your floor plan" hidden></div>
+        <svg id="ov" aria-label="Vastu chakra over the plan. Tap to place the chosen room."></svg>
+      </div>
+      <p class="small muted" id="psample">Sample plan with sample pins. Upload your own plan to start.</p>
+    </div>
+    <div class="pctl">
+      <div class="acts">
+        <label class="btn pri file">Upload floor plan<input id="pfile" type="file" accept="image/*"></label>
+        <button id="premove" class="btn" type="button" hidden>Remove plan</button>
+      </div>
+      <div>
+        <label for="north">Where north points on the plan: <output id="northv">0°</output></label>
+        <input id="north" type="range" min="0" max="359" step="1">
+        <div class="seg" id="snap"><button type="button" data-n="0">Up</button><button type="button" data-n="90">Right</button><button type="button" data-n="180">Down</button><button type="button" data-n="270">Left</button></div>
+      </div>
+      <div><label for="psize">Centre (Brahmasthan) size</label><input id="psize" type="range" min="8" max="30" step="1"></div>
+      <div class="seg" id="grid"><button type="button" data-g="8" aria-pressed="true">8 directions</button><button type="button" data-g="16" aria-pressed="false">16 zones</button></div>
+      <div>
+        <label for="pinroom">Pin a room</label>
+        <select id="pinroom" style="width:100%"></select>
+        <p class="hint" style="margin-top:6px">Tap the plan to drop the pin. Drag the turmeric dot to the centre of the home.</p>
+      </div>
+      <ul id="plist" class="plist"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="v-readings" hidden>
+  <div class="vh">
+    <h2>Saved readings</h2>
+    <div class="acts"><button id="copy" class="btn" type="button">Copy all</button><button id="clear" class="btn" type="button">Clear all</button></div>
+  </div>
+  <p id="rsample" class="small muted">These are sample readings. They go away when you save your first one.</p>
+  <ul id="rlist" class="rlist"></ul>
+  <p id="rempty" class="empty" hidden>No readings yet. Open the Compass tab, point the phone and tap "Save reading".</p>
+</section>
+
+<section id="v-guide" hidden>
+  <div class="gtop">
+    <div>
+      <h2>Reading your home</h2>
+      <ol>
+        <li>Hold the phone flat at waist height, top edge pointing ahead. Keep the bubble in the centre ring.</li>
+        <li>For the main door, stand just inside it and face out. The bearing is the direction the home faces.</li>
+        <li>For a room, stand at the centre of the home (the Brahmasthan) and point the phone at the room.</li>
+        <li>Tap "Hold reading", check it, then "Save reading" and pick the room.</li>
+        <li>Take two or three readings a step apart. If they differ by more than about 5°, recalibrate with a figure 8.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>How the dial works</h2>
+      <p>The ring shows the 16 Vastu zones of 22.5° each. The advice uses the 8 main directions of 45° each, plus the centre. The four corners are tinted by their element: water in the north-east, fire in the south-east, earth in the south-west and air in the north-west. The grid inside is the 81-pada Vastu Purusha Mandala, with the Brahmasthan at its heart.</p>
+      <p class="note">This is common, traditional Vastu guidance. Schools and consultants differ on details. Before buying, building or breaking a wall, ask a Vastu consultant.</p>
+    </div>
+  </div>
+  <h2>The eight directions and the centre</h2>
+  <div id="gcards" class="gcards"></div>
+  <h2>Where each room goes</h2>
+  <div class="scroll"><table class="stack" id="gtable"><thead><tr><th>Room</th><th>Best</th><th>Also works</th><th>Avoid</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+</main>
+
+<dialog id="dlg">
+  <form id="sform">
+    <h2 style="margin:0">Save this reading</h2>
+    <p id="dlgdeg" class="zone" style="margin:0"></p>
+    <label for="sroom">Room or spot<select id="sroom"></select></label>
+    <label for="snote">Note (optional)<input id="snote" maxlength="40" placeholder="For example: first floor"></label>
+    <p id="shint" class="small muted" style="margin:0"></p>
+    <div class="acts" style="justify-content:flex-end"><button type="button" class="btn" id="scancel">Cancel</button><button type="submit" class="btn pri">Save</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<aside class="adbar" aria-label="Advertisement">
+  <!-- Ad slot: replace the contents of .adslot with your ad network's unit (320x50 on phones, 468x60 on wider screens). -->
+  <div class="adslot" id="adslot"><span class="adtag">Ad</span><span class="adsz-d">Ad space · 468 × 60</span><span class="adsz-m">Ad space · 320 × 50</span></div>
+</aside>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=h=>((h%360)+360)%360;
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const Z16=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const ZF=['North','North-north-east','North-east','East-north-east','East','East-south-east','South-east','South-south-east','South','South-south-west','South-west','West-south-west','West','West-north-west','North-west','North-north-west'];
+const SK=['N','NE','E','SE','S','SW','W','NW'];
+const SEC={
+  N:{en:'North',sa:'Uttara',dv:'उत्तर',lord:'Kubera, keeper of wealth',pl:'Mercury',good:'Main entrance, living room, cash locker, open space and windows',avoid:'Kitchen, staircase, heavy storage, toilet'},
+  NE:{en:'North-east',sa:'Ishanya',dv:'ईशान',lord:'Ishana (Shiva)',el:'Water',pl:'Jupiter',good:'Pooja or meditation room, underground water tank, entrance, open and light space',avoid:'Toilet, kitchen, staircase, heavy furniture, overhead tank'},
+  E:{en:'East',sa:'Purva',dv:'पूर्व',lord:'Indra',pl:'Sun',good:'Main entrance, living room, study, windows for the morning sun',avoid:'Tall walls or heavy rooms that block the morning light, staircase'},
+  SE:{en:'South-east',sa:'Agneya',dv:'आग्नेय',lord:'Agni',el:'Fire',pl:'Venus',good:'Kitchen, electrical panel, inverter or generator',avoid:'Master bedroom, pooja room, underground water tank, main entrance'},
+  S:{en:'South',sa:'Dakshina',dv:'दक्षिण',lord:'Yama',pl:'Mars',good:'Bedrooms, staircase, storage, thick high walls',avoid:'Underground water tank, pooja room, low or open ground'},
+  SW:{en:'South-west',sa:'Nairutya',dv:'नैऋत्य',lord:'Nirriti',el:'Earth',pl:'Rahu',good:'Master bedroom, heavy furniture, safe, overhead water tank',avoid:'Main entrance, toilet, kitchen, underground water, open space'},
+  W:{en:'West',sa:'Paschima',dv:'पश्चिम',lord:'Varuna',pl:'Saturn',good:"Dining room, children's room, overhead water tank",avoid:'Low ground or large openings (keep the west heavier than the east)'},
+  NW:{en:'North-west',sa:'Vayavya',dv:'वायव्य',lord:'Vayu',el:'Air',pl:'Moon',good:'Guest room, toilet, car parking, store for goods, second choice for the kitchen',avoid:'Master bedroom, heavy storage'},
+  C:{en:'Centre',sa:'Brahmasthan',dv:'ब्रह्मस्थान',lord:'Brahma',el:'Space',good:'Open hall or courtyard, light and air',avoid:'Pillars, toilet, staircase, kitchen, heavy furniture'}
+};
+const ROOMS=[
+  {id:'door',name:'Main door',sh:'Door',good:['N','NE','E'],ok:['W','NW','S'],avoid:['SW','SE']},
+  {id:'kitchen',name:'Kitchen',sh:'Kitchen',good:['SE'],ok:['NW'],avoid:['NE','SW','N','C']},
+  {id:'master',name:'Master bedroom',sh:'Master bed',good:['SW'],ok:['S','W'],avoid:['NE','SE','NW','C']},
+  {id:'pooja',name:'Pooja room',sh:'Pooja',good:['NE'],ok:['E','N','W'],avoid:['S','SW','SE']},
+  {id:'toilet',name:'Toilet',sh:'Toilet',good:['NW','W'],ok:['S'],avoid:['NE','SW','N','C']},
+  {id:'living',name:'Living room',sh:'Living',good:['N','NE','E'],ok:['NW','W'],avoid:[]},
+  {id:'kids',name:"Children's bedroom",sh:'Kids room',good:['W','NW'],ok:['E','N'],avoid:['SW','SE']},
+  {id:'guest',name:'Guest bedroom',sh:'Guest room',good:['NW'],ok:['N','W'],avoid:['SW']},
+  {id:'study',name:'Study',sh:'Study',good:['E','N','NE'],ok:['W'],avoid:[]},
+  {id:'dining',name:'Dining',sh:'Dining',good:['W'],ok:['E','N'],avoid:[]},
+  {id:'stairs',name:'Staircase',sh:'Stairs',good:['S','W','SW'],ok:['NW','SE'],avoid:['NE','N','E','C']},
+  {id:'sump',name:'Underground water tank',sh:'Sump',good:['NE','N','E'],ok:[],avoid:['SW','SE','S','C']},
+  {id:'ohtank',name:'Overhead water tank',sh:'OH tank',good:['SW','W'],ok:['S'],avoid:['NE','SE','C']},
+  {id:'store',name:'Heavy storage',sh:'Storage',good:['SW','S','W'],ok:[],avoid:['NE','N','NW','C']},
+  {id:'parking',name:'Car parking',sh:'Parking',good:['NW','SE'],ok:['N','E'],avoid:['SW']},
+  {id:'other',name:'Other spot',sh:'Spot',good:[],ok:[],avoid:[]}
+];
+const RM=Object.fromEntries(ROOMS.map(r=>[r.id,r]));
+const VL={good:'Good',ok:'Works',avoid:'Avoid',none:'Not a classic spot'};
+const verdict=(id,s)=>{const r=RM[id];if(!r||r.id==='other')return null;return r.good.includes(s)?'good':r.ok.includes(s)?'ok':r.avoid.includes(s)?'avoid':'none'};
+const secOf=d=>SK[Math.round(norm(d)/45)%8];
+const zOf=d=>Math.round(norm(d)/22.5)%16;
+const secName=s=>SEC[s].en;
+const fmtT=t=>new Date(t).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const opts=ROOMS.map(r=>`<option value="${r.id}">${r.name}</option>`).join('');
+$('#sroom').innerHTML=opts;$('#pinroom').innerHTML=opts;$('#pinroom').value='kitchen';
+
+/* ---------- dial ---------- */
+const P2=(r,a)=>{const t=a*Math.PI/180;return [(r*Math.sin(t)).toFixed(2),(-r*Math.cos(t)).toFixed(2)]};
+const wedge=(r1,r2,a1,a2)=>`M${P2(r2,a1)}A${r2} ${r2} 0 0 1 ${P2(r2,a2)}L${P2(r1,a2)}A${r1} ${r1} 0 0 0 ${P2(r1,a1)}Z`;
+const zc=k=>k%2?'mid':{0:'card',4:'card',8:'card',12:'card',2:'ne',6:'se',10:'sw',14:'nw'}[k];
+let g='<circle r="204" class="bez"/>';
+for(let a=0;a<360;a+=5){const L=a%30?(a%15?6:10):15,p=P2(203,a),q=P2(203-L,a);g+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="tk"/>`}
+for(let a=0;a<360;a+=30)g+=`<text class="num" transform="rotate(${a}) translate(0 -177)">${a}</text>`;
+Z16.forEach((z,k)=>{const a=k*22.5;g+=`<path d="${wedge(100,168,a-11.25,a+11.25)}" class="zw ${zc(k)}"/><text class="zl ${k%2?'sm':'bg'} t-${zc(k)}${k?'':' t-n'}" transform="rotate(${a}) translate(0 -134)">${z}</text>`});
+g+='<circle r="100" class="disc"/>';
+const S9=126,c9=S9/9,o9=-S9/2;
+g+=`<rect x="${-c9*1.5}" y="${-c9*1.5}" width="${c9*3}" height="${c9*3}" class="brahma"/>`;
+for(let i=0;i<=9;i++){const p=(o9+i*c9).toFixed(1);g+=`<line x1="${o9}" y1="${p}" x2="${-o9}" y2="${p}" class="mg"/><line x1="${p}" y1="${o9}" x2="${p}" y2="${-o9}" class="mg"/>`}
+g+='<path d="M0 -95 L7 -72 L-7 -72Z" class="nmark"/><path id="hl" class="hl"/>';
+const rot=$('#rot'),dial=$('#dial');rot.innerHTML=g;const hl=$('#hl');
+
+/* ---------- compass state ---------- */
+let val=norm(+ls.get('vc.manual',82)||0),shown=val,src='none',held=false,reason='waiting',acc=null,tilt=[0,0],tilted=false,absSeen=false;
+let decl=clamp(+ls.get('vc.decl',0)||0,-30,30),sx=0,sy=0,have=false,lastD=null,lastStatus='';
+$('#decl').value=decl;
+rot.setAttribute('transform',`rotate(${-shown})`);
+const MSG={
+  waiting:'Waiting for the compass sensor',
+  perm:'Tap "Start compass" to allow motion access',
+  denied:'Motion access was refused. Reload the page to ask again, or set the bearing by hand.',
+  insecure:'Live compass needs an https link. Manual mode: drag the dial or type a bearing.',
+  nosensor:'No live compass here: this device has no sensor, or the page is inside a preview. Manual mode: drag the dial or type a bearing.'
+};
+function setStatus(){
+  let t,c='';
+  if(src==='live'){
+    if(held){t=`Held at ${Math.round(val)%360}°. Tap "Resume live" to follow the phone again.`;c='held'}
+    else{t='Live, '+(decl?'true north':'magnetic north');if(acc!=null&&acc>=0)t+=`, about ±${Math.round(acc)}°`;if(acc>25)t+='. Low accuracy: move the phone in a slow figure 8';if(tilted)t+='. Hold the phone flat';c='live'}
+  }else t=MSG[reason];
+  const key=t+c;if(key===lastStatus)return;lastStatus=key;
+  $('#status').textContent=t;$('#dot').className='dot '+c;
+  const hb=$('#hold');hb.hidden=src!=='live';hb.textContent=held?'Resume live':'Hold reading';
+  $('#ref').textContent=src==='live'?(decl?'true north':'magnetic'):'set by hand';
+  $('#bub').setAttribute('display',src==='live'?'inline':'none');
+  dial.classList.toggle('manual',src!=='live'||held);
+}
+function showRead(){
+  const d=Math.round(val)%360;if(d===lastD)return;lastD=d;
+  const z=zOf(d),s=secOf(d),S=SEC[s];
+  $('#deg').textContent=d+'°';
+  $('#zone').textContent=`${Z16[z]} · ${ZF[z]}`;
+  $('#facing').textContent=`As a main-door bearing, the home is ${S.en.toLowerCase()}-facing.`;
+  $('#secname').textContent=S.en+' sector';
+  $('#secsa').innerHTML=`${S.sa} · <span lang="sa">${S.dv}</span>`;
+  $('#secdot').className='gdot el-'+s;
+  $('#secmeta').textContent=`Lord ${S.lord} · Planet ${S.pl}${S.el?' · Element '+S.el:''}`;
+  $('#secgood').textContent=S.good;$('#secavoid').textContent=S.avoid;
+  hl.setAttribute('d',wedge(100,168,z*22.5-11.25,z*22.5+11.25));
+  dial.setAttribute('aria-valuenow',d);dial.setAttribute('aria-valuetext',`${d} degrees, ${ZF[z]}`);
+  const b=$('#bear');if(document.activeElement!==b)b.value=d;
+}
+function frame(){
+  const d=((val-norm(shown))%360+540)%360-180;
+  if(Math.abs(d)>.02){shown+=reduce||Math.abs(d)<.1?d:d*.22;rot.setAttribute('transform',`rotate(${(-shown).toFixed(2)})`)}
+  showRead();
+  if(src==='live'){const k=.7;$('#bdot').setAttribute('transform',`translate(${(-clamp(tilt[1],-30,30)*k).toFixed(1)} ${(-clamp(tilt[0],-30,30)*k).toFixed(1)})`)}
+  requestAnimationFrame(frame);
+}
+function feed(h,b,gm){
+  if(h==null||isNaN(h))return;
+  const r=h*Math.PI/180;
+  if(!have){sx=Math.cos(r);sy=Math.sin(r);have=true}else{sx=sx*.8+Math.cos(r)*.2;sy=sy*.8+Math.sin(r)*.2}
+  tilt=[b||0,gm||0];tilted=Math.abs(tilt[0])>20||Math.abs(tilt[1])>20;
+  if(src!=='live'){src='live';$('#start').hidden=true}
+  if(!held)val=norm(Math.atan2(sy,sx)*180/Math.PI+decl);
+  setStatus();showRead();
+}
+addEventListener('deviceorientationabsolute',e=>{if(e.alpha==null)return;absSeen=true;feed(360-e.alpha,e.beta,e.gamma)});
+addEventListener('deviceorientation',e=>{
+  if(e.webkitCompassHeading!=null&&e.webkitCompassHeading>=0){acc=e.webkitCompassAccuracy;feed(e.webkitCompassHeading,e.beta,e.gamma)}
+  else if(e.absolute&&!absSeen&&e.alpha!=null)feed(360-e.alpha,e.beta,e.gamma);
+});
+const needPerm=typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function';
+const watchdog=()=>setTimeout(()=>{if(!have&&reason==='waiting'){reason=isSecureContext?'nosensor':'insecure';setStatus()}},2500);
+if(typeof DeviceOrientationEvent==='undefined')reason='nosensor';
+else if(needPerm){reason=isSecureContext?'perm':'insecure';$('#start').hidden=!isSecureContext}
+else watchdog();
+$('#start').onclick=()=>{
+  DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted'){reason='waiting';$('#start').hidden=true;watchdog()}else reason='denied';setStatus()}).catch(()=>{reason='denied';setStatus()});
+};
+$('#hold').onclick=()=>{held=!held;if(!held&&have)val=norm(Math.atan2(sy,sx)*180/Math.PI+decl);lastStatus='';setStatus()};
+function setManual(v){val=norm(v);if(src==='live'&&!held){held=true;lastStatus=''}else ls.set('vc.manual',Math.round(val));setStatus()}
+$('#bear').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!isNaN(v))setManual(clamp(v,0,359))});
+$('#decl').addEventListener('change',e=>{decl=clamp(parseFloat(e.target.value)||0,-30,30);e.target.value=decl;ls.set('vc.decl',decl);lastStatus='';setStatus()});
+let dragA=null;
+const ptrA=e=>{const r=dial.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*(232/447);return Math.atan2(e.clientX-cx,-(e.clientY-cy))*180/Math.PI};
+dial.addEventListener('pointerdown',e=>{if(src==='live'&&!held)return;dragA=ptrA(e);try{dial.setPointerCapture(e.pointerId)}catch(err){}});
+dial.addEventListener('pointermove',e=>{if(dragA==null)return;const a=ptrA(e),d=((a-dragA)%360+540)%360-180;dragA=a;val=norm(val-d);shown=val;rot.setAttribute('transform',`rotate(${(-val).toFixed(2)})`)});
+const endDrag=()=>{if(dragA==null)return;dragA=null;setManual(val)};
+dial.addEventListener('pointerup',endDrag);dial.addEventListener('pointercancel',endDrag);
+dial.addEventListener('keydown',e=>{const s=e.shiftKey?10:1;let d=0;if(e.key==='ArrowRight'||e.key==='ArrowUp')d=s;else if(e.key==='ArrowLeft'||e.key==='ArrowDown')d=-s;if(!d)return;e.preventDefault();setManual(Math.round(val)+d)});
+
+/* ---------- toast ---------- */
+let tt;
+function toast(msg,label,fn){const el=$('#toast');el.innerHTML=`<span>${esc(msg)}</span>`;if(label){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{el.classList.remove('show');fn()};el.append(b)}el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),5500)}
+
+/* ---------- readings ---------- */
+let R=ls.get('vc.readings',null);
+if(!Array.isArray(R)){const t0=Date.now()-3*36e5;R=[{id:1,room:'door',deg:82,note:'',t:t0,sample:1},{id:2,room:'kitchen',deg:131,note:'',t:t0+4e5,sample:1},{id:3,room:'master',deg:226,note:'',t:t0+8e5,sample:1},{id:4,room:'toilet',deg:41,note:'Ground floor',t:t0+12e5,sample:1}]}
+const saveR=()=>ls.set('vc.readings',R);
+const rowTxt=r=>{const d=Math.round(+r.deg)%360,s=secOf(d),v=verdict(r.room,s),rm=RM[r.room]||RM.other;return `${rm.name}${r.note?' ('+r.note+')':''}: ${d}° ${Z16[zOf(d)]}, ${SEC[s].en} sector${v?'. '+VL[v]:''}`};
+function renderR(){
+  $('#rlist').innerHTML=R.map(r=>{const d=Math.round(+r.deg)%360||0,s=secOf(d),v=verdict(r.room,s),rm=RM[r.room]||RM.other;
+    return `<li><div><b>${esc(rm.name)}</b>${r.note?` <span class="muted">${esc(r.note)}</span>`:''}<div class="small muted">${Z16[zOf(d)]} · ${SEC[s].en} sector (${SEC[s].sa}) · ${esc(fmtT(+r.t||0))}</div></div>${v?`<span class="chip ${v}">${VL[v]}</span>`:'<span></span>'}<span class="rdeg">${d}°</span><button type="button" class="x" data-del="${esc(r.id)}" aria-label="Delete ${esc(rm.name)} reading">×</button></li>`}).join('');
+  $('#rempty').hidden=R.length>0;$('#rsample').hidden=!R.some(r=>r.sample);
+  $('#rcount').textContent=R.length;$('#rcount').hidden=!R.length;
+}
+$('#rlist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const i=R.findIndex(r=>String(r.id)===b.dataset.del);if(i<0)return;const [gone]=R.splice(i,1);saveR();renderR();toast(`Deleted ${(RM[gone.room]||RM.other).name}`,'Undo',()=>{R.splice(i,0,gone);saveR();renderR()})});
+$('#copy').onclick=async()=>{if(!R.length)return toast('Nothing to copy yet');const txt='Vastu Compass readings\n'+R.map(rowTxt).join('\n');try{await navigator.clipboard.writeText(txt);toast('Copied. Paste it into WhatsApp or a note.')}catch(e){toast('Copy was blocked here. Select the list and copy it by hand.')}};
+let clr=0;
+$('#clear').onclick=e=>{if(!R.length)return;const b=e.currentTarget;if(!clr){clr=1;b.textContent='Tap again to clear';setTimeout(()=>{clr=0;b.textContent='Clear all'},3000);return}clr=0;b.textContent='Clear all';const old=R;R=[];saveR();renderR();toast('All readings cleared','Undo',()=>{R=old;saveR();renderR()})};
+const dlg=$('#dlg');
+const hintFor=id=>id==='door'?'Stand just inside the main door, facing out, with the phone flat.':'Stand at the centre of the home and point the top of the phone at this spot.';
+$('#save').onclick=()=>{const d=Math.round(val)%360;dlg.dataset.deg=d;$('#dlgdeg').textContent=`${d}° · ${ZF[zOf(d)]}`;$('#shint').textContent=hintFor($('#sroom').value);$('#snote').value='';if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
+$('#sroom').onchange=e=>{$('#shint').textContent=hintFor(e.target.value)};
+$('#scancel').onclick=()=>dlg.close?dlg.close():dlg.removeAttribute('open');
+$('#sform').addEventListener('submit',e=>{e.preventDefault();R=R.filter(r=>!r.sample);const rec={id:Date.now(),room:$('#sroom').value,deg:+dlg.dataset.deg,note:$('#snote').value.trim().slice(0,40),t:Date.now()};R.unshift(rec);const ok=saveR();renderR();dlg.close?dlg.close():dlg.removeAttribute('open');toast(rowTxt(rec)+(ok?'':' (not stored: this browser blocks saving)'),'View',()=>{location.hash='readings'})});
+
+/* ---------- floor plan ---------- */
+const SAMPLE_PINS=()=>[{id:1,room:'door',x:.96,y:.5},{id:2,room:'pooja',x:.8425,y:.127},{id:3,room:'kitchen',x:.79,y:.773},{id:4,room:'master',x:.25,y:.773},{id:5,room:'toilet',x:.54,y:.787},{id:6,room:'kids',x:.21,y:.15},{id:7,room:'stairs',x:.55,y:.12},{id:8,room:'dining',x:.21,y:.467}];
+const PDEF=()=>({north:0,bz:.17,cx:.5,cy:.5,g16:false,aspect:4/3,pins:SAMPLE_PINS(),sample:true});
+let P=Object.assign(PDEF(),ls.get('vc.plan',{}));
+if(!Array.isArray(P.pins))P.pins=[];
+let pimgData=null;try{pimgData=localStorage.getItem('vc.planimg')}catch(e){}
+const stage=$('#stage'),inner=$('#inner'),ov=$('#ov'),pimg=$('#pimg');
+const savePlan=()=>ls.set('vc.plan',P);
+function setImg(d){
+  pimgData=d;
+  if(d){pimg.src=d;pimg.hidden=false;$('#sampleplan').style.display='none'}else{pimg.removeAttribute('src');pimg.hidden=true;$('#sampleplan').style.display=''}
+  $('#psample').hidden=!!d||!P.sample;$('#premove').hidden=!d;
+  const A=d?P.aspect:4/3;inner.style.aspectRatio=String(A);inner.style.width=`min(100%, ${(72*A).toFixed(1)}svh)`;
+}
+function pinInfo(p){
+  const A=pimgData?P.aspect:4/3,dx=(p.x-P.cx)*A,dy=(p.y-P.cy);
+  if(Math.hypot(dx,dy)<P.bz*Math.min(A,1))return{sec:'C'};
+  const a=norm(Math.atan2(dx,-dy)*180/Math.PI-P.north);return{sec:secOf(a),z:Z16[zOf(a)],a};
+}
+function drawOv(){
+  const vb=ov.getBoundingClientRect(),ib=inner.getBoundingClientRect(),W=vb.width,H=vb.height;if(!W||!H||!ib.width)return;
+  const ox=ib.left-vb.left,oy=ib.top-vb.top,iw=ib.width,ih=ib.height,f=n=>n.toFixed(1);
+  ov.setAttribute('viewBox',`0 0 ${f(W)} ${f(H)}`);
+  const cx=ox+P.cx*iw,cy=oy+P.cy*ih,L=Math.hypot(W,H)*2,BR=P.bz*Math.min(iw,ih),AR=Math.max(BR+26,Math.min(iw,ih)*.3);
+  const pt=(r,a)=>{const t=(a+P.north)*Math.PI/180;return `${f(cx+r*Math.sin(t))},${f(cy-r*Math.cos(t))}`};
+  const edge=(a,w)=>{const t=(a+P.north)*Math.PI/180,dx=Math.sin(t),dy=-Math.cos(t),ex=ox/2,ey=oy/2;
+    const tx=dx>1e-6?(W-ex-cx)/dx:dx<-1e-6?(ex-cx)/dx:Infinity,ty=dy>1e-6?(H-ey-cy)/dy:dy<-1e-6?(ey-cy)/dy:Infinity,s=Math.min(tx,ty);
+    return [clamp(cx+s*dx,w/2+3,W-w/2-3),clamp(cy+s*dy,10,H-10)]};
+  let s='';
+  [[45,'#2766a8'],[135,'#cf4a12'],[225,'#9c7016'],[315,'#4f8a83']].forEach(([a,c])=>{s+=`<path d="M${f(cx)} ${f(cy)}L${pt(L,a-22.5)}L${pt(L,a+22.5)}Z" fill="${c}" opacity=".13"/>`});
+  const n=P.g16?16:8,step=360/n;
+  for(let i=0;i<n;i++)s+=`<path d="M${f(cx)} ${f(cy)}L${pt(L,i*step+step/2)}" class="ovl"/>`;
+  s+=`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(BR)}" class="ovb"/>`;
+  const t0=P.north*Math.PI/180,ux=Math.sin(t0),uy=-Math.cos(t0),bx=cx+ux*(AR-18),by=cy+uy*(AR-18);
+  s+=`<path d="M${f(cx)} ${f(cy)}L${f(bx)} ${f(by)}" class="ovn"/><path d="M${f(cx+ux*AR)} ${f(cy+uy*AR)}L${f(bx+uy*8)} ${f(by-ux*8)}L${f(bx-uy*8)} ${f(by+ux*8)}Z" class="ovn"/>`;
+  for(let i=0;i<n;i++){const lab=P.g16?Z16[i]:SK[i],[x,y]=edge(i*step,lab.length*11);s+=`<text x="${f(x)}" y="${f(y)}" class="ovt"${i===0?' style="fill:#8f1d1a"':''}>${lab}</text>`}
+  s+=`<circle cx="${f(cx)}" cy="${f(cy)}" r="11" class="handle" data-h="1"/>`;
+  const col={good:'#1d7a3e',ok:'#f2a900',avoid:'#b3261e',none:'#8a7f7a'};
+  P.pins.forEach(p=>{const x=ox+p.x*iw,y=oy+p.y*ih,q=pinInfo(p),v=verdict(p.room,q.sec)||'none',rm=RM[p.room]||RM.other,right=x<W-80;
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="${col[v]}" stroke="#fff" stroke-width="2.5"/><text x="${(x+(right?13:-13)).toFixed(1)}" y="${y.toFixed(1)}" class="pinl" text-anchor="${right?'start':'end'}">${esc(rm.sh)}</text>`});
+  ov.innerHTML=s;
+}
+function renderPins(){
+  $('#plist').innerHTML=P.pins.length?P.pins.map(p=>{const q=pinInfo(p),v=verdict(p.room,q.sec),rm=RM[p.room]||RM.other;
+    return `<li><span class="pdot ${v||''}"></span><span class="pname"><b>${esc(rm.name)}</b><span>${q.sec==='C'?'Centre (Brahmasthan)':q.z+' · '+SEC[q.sec].en+' sector'}</span></span>${v?`<span class="chip ${v}">${VL[v]}</span>`:'<span></span>'}<button type="button" class="x" data-pdel="${esc(p.id)}" aria-label="Remove ${esc(rm.name)} pin">×</button></li>`}).join(''):'<li class="muted">No pins yet. Choose a room above, then tap the plan.</li>';
+}
+const refreshPlan=()=>{drawOv();renderPins();$('#north').value=P.north;$('#northv').textContent=P.north+'°';$('#psize').value=Math.round(P.bz*100);document.querySelectorAll('#grid button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.g==='16')===!!P.g16)))};
+const ro=new ResizeObserver(drawOv);ro.observe(stage);
+let pd=null;
+const rel=e=>{const r=inner.getBoundingClientRect();return[clamp((e.clientX-r.left)/r.width,0,1),clamp((e.clientY-r.top)/r.height,0,1)]};
+ov.addEventListener('pointerdown',e=>{const [x,y]=rel(e);pd=e.target.closest('[data-h]')?{c:1}:{x,y,sx:e.clientX,sy:e.clientY};try{ov.setPointerCapture(e.pointerId)}catch(err){}});
+ov.addEventListener('pointermove',e=>{if(!pd||!pd.c)return;const [x,y]=rel(e);P.cx=x;P.cy=y;drawOv()});
+ov.addEventListener('pointerup',e=>{if(!pd)return;if(pd.c){savePlan();renderPins()}else if(Math.hypot(e.clientX-pd.sx,e.clientY-pd.sy)<8){P.pins.push({id:Date.now(),room:$('#pinroom').value,x:pd.x,y:pd.y});savePlan();drawOv();renderPins();const p=P.pins[P.pins.length-1],q=pinInfo(p),v=verdict(p.room,q.sec);toast(`${(RM[p.room]||RM.other).name}: ${q.sec==='C'?'Centre':SEC[q.sec].en}${v?'. '+VL[v]:''}`)}pd=null});
+ov.addEventListener('pointercancel',()=>{pd=null});
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-pdel]');if(!b)return;const i=P.pins.findIndex(p=>String(p.id)===b.dataset.pdel);if(i<0)return;const [gone]=P.pins.splice(i,1);savePlan();drawOv();renderPins();toast(`Removed ${(RM[gone.room]||RM.other).name}`,'Undo',()=>{P.pins.splice(i,0,gone);savePlan();drawOv();renderPins()})});
+$('#north').addEventListener('input',e=>{P.north=+e.target.value;$('#northv').textContent=P.north+'°';drawOv();renderPins();savePlan()});
+$('#snap').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;P.north=+b.dataset.n;savePlan();refreshPlan()});
+$('#psize').addEventListener('input',e=>{P.bz=+e.target.value/100;drawOv();renderPins();savePlan()});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;P.g16=b.dataset.g==='16';savePlan();refreshPlan()});
+$('#pfile').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  if(!/^image\//.test(f.type)){toast('Please choose a PNG or JPG picture of the plan');return}
+  const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    const d=c.toDataURL('image/jpeg',.85);P=Object.assign(PDEF(),{north:P.north,g16:P.g16,aspect:c.width/c.height,pins:[],sample:false});
+    let ok=false;try{localStorage.setItem('vc.planimg',d);ok=true}catch(err){}
+    savePlan();setImg(d);refreshPlan();toast(ok?'Plan loaded. Set where north points, then pin the rooms.':'Plan loaded. It is too large to keep after you close the page.')};
+  im.onerror=()=>{URL.revokeObjectURL(u);toast('That picture could not be opened. Try a PNG or JPG.')};
+  im.src=u;
+});
+$('#premove').onclick=()=>{const old={P:JSON.parse(JSON.stringify(P)),d:pimgData};try{localStorage.removeItem('vc.planimg')}catch(e){}P=PDEF();savePlan();setImg(null);refreshPlan();toast('Plan removed','Undo',()=>{P=old.P;try{localStorage.setItem('vc.planimg',old.d)}catch(e){}savePlan();setImg(old.d);refreshPlan()})};
+
+/* ---------- guide ---------- */
+const span=i=>`${norm(i*45-22.5)}° to ${i*45+22.5}°`;
+$('#gcards').innerHTML=[...SK,'C'].map((k,i)=>{const S=SEC[k];return `<article class="gc"><h3><span class="gdot el-${k}"></span>${S.en} <span class="muted">${S.sa} · <span lang="sa">${S.dv}</span></span></h3><p class="muted small">${k==='C'?'The middle ninth of the home':span(i)} · Lord ${S.lord}${S.pl?' · '+S.pl:''}${S.el?' · '+S.el:''}</p><p><b>Good for</b> ${S.good}</p><p><b>Avoid</b> ${S.avoid}</p></article>`}).join('');
+const nm=a=>a.length?a.map(secName).join(', '):'None';
+$('#gtable tbody').innerHTML=ROOMS.filter(r=>r.id!=='other').map(r=>`<tr><td>${r.name}</td><td>${nm(r.good)}</td><td>${nm(r.ok)}</td><td>${nm(r.avoid)}</td></tr>`).join('');
+
+/* ---------- routing ---------- */
+const VIEWS=['compass','plan','readings','guide'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'compass';VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v;$('#t-'+n).setAttribute('aria-current',n===v?'page':'false')});if(v==='plan')requestAnimationFrame(drawOv)}
+addEventListener('hashchange',route);
+
+setImg(pimgData);refreshPlan();renderR();setStatus();route();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
