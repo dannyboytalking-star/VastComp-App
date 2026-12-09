@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>VastComp</title>
-<meta name="claude:search" content="VastComp, a Vastu Shastra compass app in English, Hindi, Telugu, Kannada, Tamil and Malayalam. Hold a phone flat to read the live heading on a 16-zone Vastu dial, save directions for the main door and each room with traditional Vastu advice, and pin rooms on an uploaded floor plan. Styled like a kumkum-red and turmeric Vastu plate; also called a direction finder or Vastu chakra.">
+<meta name="claude:search" content="VastComp, a Vastu Shastra compass app in English, Hindi, Telugu, Kannada, Tamil and Malayalam. Hold a phone flat to read the live heading on a 16-zone Vastu dial, save directions for the main door and each room with traditional Vastu advice, and pin rooms on an uploaded floor plan. Styled like an engraved brass Vastu plate; also called a direction finder or Vastu chakra.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#8f1d1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday tool, calm and auspicious, clear enough to use standing in a doorway
-   IDEA a Vastu plate: kumkum-red bezel, turmeric pointer, 16-zone chakra round an 81-pada mandala
+   IDEA an engraved brass Vastu plate: degree band, direction names in the chosen script, 16-zone chakra round an 81-pada mandala
    PICTURE the live dial, turning so the reading sits under the pointer
    COLOUR white ground, kumkum #8f1d1a, turmeric #f2a900, element tints on the four corners; night #170d0c
    TYPE Yatra One display + Hind text (Hind also sets the Devanagari names)
@@ -53,7 +53,19 @@ p{margin:0 0 10px}
 .zl{text-anchor:middle;dominant-baseline:central;fill:var(--ink);font-family:Hind,var(--fx),sans-serif}
 .zl.bg{font-size:25px;font-weight:600}.zl.sm{font-size:16px;font-weight:500;fill:var(--muted)}
 .zl.t-ne,.zl.t-se,.zl.t-sw,.zl.t-nw{fill:#fff}.zl.t-n{fill:var(--redink)}
-.hl{fill:none;stroke:var(--gold);stroke-width:5;stroke-linejoin:round}
+.hl{fill:none;stroke:#8f1d1a;stroke-width:4;stroke-linejoin:round}
+.b-rim{fill:#5a3b0b}.b-edge{fill:url(#bEdge)}.b-band{fill:url(#bFace)}.b-sa{fill:url(#bSa)}
+.b-eng{fill:none;stroke:#5a3d0c;stroke-width:1.2}.b-tk{stroke:#4a3008;stroke-width:1.2}.b-tk.mj{stroke-width:2.2}
+.b-num{fill:#3d2706;font:600 14px Hind,var(--fx),sans-serif;text-anchor:middle;dominant-baseline:central}
+.b-san{fill:#3a2205;font-size:17px;font-family:'Yatra One',Hind,var(--fx),serif;text-anchor:middle;dominant-baseline:central}
+.b-z{stroke:#7a5512;stroke-width:.8}.b-z.card{fill:#f3d78f}.b-z.mid{fill:#e6bf62}
+.b-z.ne{fill:#3f6e98}.b-z.se{fill:#b4532c}.b-z.sw{fill:#86631f}.b-z.nw{fill:#4d7c74}
+.b-zl{text-anchor:middle;dominant-baseline:central;fill:#3d2706;font-family:Hind,var(--fx),sans-serif}
+.b-zl.bg{font-size:20px;font-weight:600}.b-zl.sm{font-size:12.5px;font-weight:600;fill:#6b4a12}
+.b-zl.t-ne,.b-zl.t-se,.b-zl.t-sw,.b-zl.t-nw{fill:#fff6e0}.b-zl.t-n{fill:#8f1d1a}
+.b-disc{fill:#f6e4ae;stroke:#5a3d0c;stroke-width:1.2}.b-mg{stroke:#a37a26;stroke-width:.9}
+.b-brahma{fill:#c9962e;opacity:.45}.b-hub{fill:#5a3d0c}.b-n{fill:#8f1d1a}
+.b-shine{pointer-events:none}
 .disc{fill:var(--disc);stroke:var(--line)}
 .mg{stroke:var(--line);stroke-width:1}
 .brahma{fill:var(--space);opacity:.22}
@@ -188,7 +200,14 @@ html:not([lang=en]) .zone{line-height:1.35}
   <div class="cv">
     <div class="dialwrap">
       <svg id="dial" viewBox="-215 -232 430 447" role="slider" tabindex="0" data-ia="dial_aria" aria-label="Compass dial. In manual mode, drag or use arrow keys to set the bearing." aria-valuemin="0" aria-valuemax="359" aria-valuenow="0">
+        <defs>
+          <radialGradient id="bFace" r=".75"><stop offset=".55" stop-color="#e9c262"/><stop offset=".85" stop-color="#e0b54f"/><stop offset="1" stop-color="#c99a35"/></radialGradient>
+          <linearGradient id="bEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0cf78"/><stop offset=".5" stop-color="#b8862a"/><stop offset="1" stop-color="#8a6218"/></linearGradient>
+          <radialGradient id="bSa" r=".6"><stop offset=".8" stop-color="#d9ab44"/><stop offset="1" stop-color="#c8962f"/></radialGradient>
+          <radialGradient id="bShine" cx=".32" cy=".26" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".45" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#3a2205" stop-opacity=".14"/></radialGradient>
+        </defs>
         <g id="rot"></g>
+        <circle r="199" fill="url(#bShine)" class="b-shine"/>
         <path d="M0 -197 L-14 -227 L14 -227Z" class="ptr"/>
         <g id="bub" display="none"><circle r="24" class="bring"/><circle id="bdot" r="8" class="bdot"/></g>
       </svg>
@@ -383,16 +402,27 @@ const fmtT=t=>{try{return new Date(t).toLocaleString(L().loc,{day:'numeric',mont
 const P2=(r,a)=>{const t=a*Math.PI/180;return [(r*Math.sin(t)).toFixed(2),(-r*Math.cos(t)).toFixed(2)]};
 const wedge=(r1,r2,a1,a2)=>`M${P2(r2,a1)}A${r2} ${r2} 0 0 1 ${P2(r2,a2)}L${P2(r1,a2)}A${r1} ${r1} 0 0 0 ${P2(r1,a1)}Z`;
 const zc=k=>k%2?'mid':{0:'card',4:'card',8:'card',12:'card',2:'ne',6:'se',10:'sw',14:'nw'}[k];
-let g='<circle r="204" class="bez"/>';
-for(let a=0;a<360;a+=5){const L2=a%30?(a%15?6:10):15,p=P2(203,a),q=P2(203-L2,a);g+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="tk"/>`}
-for(let a=0;a<360;a+=30)g+=`<text class="num" transform="rotate(${a}) translate(0 -177)">${a}</text>`;
-Z16.forEach((z,k)=>{const a=k*22.5;g+=`<path d="${wedge(100,168,a-11.25,a+11.25)}" class="zw ${zc(k)}"/><text class="zl ${k%2?'sm':'bg'} t-${zc(k)}${k?'':' t-n'}" transform="rotate(${a}) translate(0 -134)">${z}</text>`});
-g+='<circle r="100" class="disc"/>';
-const S9=126,c9=S9/9,o9=-S9/2;
-g+=`<rect x="${-c9*1.5}" y="${-c9*1.5}" width="${c9*3}" height="${c9*3}" class="brahma"/>`;
-for(let i=0;i<=9;i++){const p=(o9+i*c9).toFixed(1);g+=`<line x1="${o9}" y1="${p}" x2="${-o9}" y2="${p}" class="mg"/><line x1="${p}" y1="${o9}" x2="${p}" y2="${-o9}" class="mg"/>`}
-g+='<path d="M0 -95 L7 -72 L-7 -72Z" class="nmark"/><path id="hl" class="hl"/>';
+/* brass Vastu plate: rim, engraved degree band, direction-name ring, 16 zones, 81-pada mandala */
+const ZR=[90,128];
+let g='<circle r="204" class="b-rim"/><circle r="199" class="b-edge"/><circle r="194" class="b-band"/>';
+for(let a=0;a<360;a+=5){const L2=a%45?(a%15?6:11):16,p=P2(194,a),q=P2(194-L2,a);g+=`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" class="b-tk${a%45?'':' mj'}"/>`}
+for(let a=0;a<360;a+=30)g+=`<text class="b-num" transform="rotate(${a}) translate(0 -167)">${a}</text>`;
+g+='<circle r="156" class="b-sa"/><circle r="156" class="b-eng"/><circle r="153" class="b-eng" stroke-width=".6"/><g id="saring"></g>';
+Z16.forEach((z,k)=>{const a=k*22.5;g+=`<path d="${wedge(ZR[0],ZR[1],a-11.25,a+11.25)}" class="b-z ${zc(k)}"/><text class="b-zl ${k%2?'sm':'bg'} t-${zc(k)}${k?'':' t-n'}" transform="rotate(${a}) translate(0 -109)">${z}</text>`});
+g+=`<circle r="${ZR[1]}" class="b-eng"/><circle r="${ZR[0]}" class="b-disc"/>`;
+const S9=114,c9=S9/9,o9=-S9/2;
+g+=`<rect x="${-c9*1.5}" y="${-c9*1.5}" width="${c9*3}" height="${c9*3}" class="b-brahma"/>`;
+for(let i=0;i<=9;i++){const p=(o9+i*c9).toFixed(1);g+=`<line x1="${o9}" y1="${p}" x2="${-o9}" y2="${p}" class="b-mg"/><line x1="${p}" y1="${o9}" x2="${p}" y2="${-o9}" class="b-mg"/>`}
+g+='<circle r="4" class="b-hub"/><path d="M0 -87 L7 -66 L-7 -66Z" class="b-n"/><path id="hl" class="hl"/>';
 const rot=$('#rot'),dial=$('#dial');rot.innerHTML=g;const hl=$('#hl');
+const DEVA=SK.map(k=>String(I18N.en.sec[k].t).split('· ').pop());
+function drawRing(){
+  const names=SK.map((k,i)=>lang==='en'||lang==='hi'?DEVA[i]:(secT(k).t||secT(k).n));
+  $('#saring').innerHTML=names.map((t,i)=>`<text class="b-san" transform="rotate(${i*45}) translate(0 -142)">${esc(t)}</text>`).join('');
+  fitRing();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitRing);setTimeout(fitRing,1500);
+}
+/* shrink a long direction name so it stays inside its 45° slot (needs the dial on screen to measure) */
+function fitRing(){document.querySelectorAll('#saring text').forEach(t=>{try{t.style.fontSize='';const w=t.getComputedTextLength();if(w>96)t.style.fontSize=(17*96/w).toFixed(1)+'px'}catch(e){}})}
 
 /* ---------- compass state ---------- */
 let val=norm(+ls.get('vc.manual',82)||0),shown=val,src='none',held=false,reason='waiting',acc=null,tilt=[0,0],tilted=false,absSeen=false;
@@ -423,7 +453,7 @@ function showRead(){
   $('#secdot').className='gdot el-'+s;
   $('#secmeta').textContent=`${tr('lord')}: ${S.lord} · ${tr('planet')}: ${S.pl}${S.el?' · '+tr('element')+': '+S.el:''}`;
   $('#secgood').textContent=S.good;$('#secavoid').textContent=S.avoid;
-  hl.setAttribute('d',wedge(100,168,z*22.5-11.25,z*22.5+11.25));
+  hl.setAttribute('d',wedge(ZR[0],ZR[1],z*22.5-11.25,z*22.5+11.25));
   dial.setAttribute('aria-valuenow',d);dial.setAttribute('aria-valuetext',tr('deg_aria',{d,z:zf(z)}));
   const b=$('#bear');if(document.activeElement!==b)b.value=d;
 }
@@ -587,7 +617,7 @@ function applyLang(){
   const sv=$('#sroom').value||'door',pv=$('#pinroom').value||'kitchen';
   $('#sroom').innerHTML=opts;$('#pinroom').innerHTML=opts;$('#sroom').value=sv;$('#pinroom').value=pv;
   document.querySelectorAll('#gtable td').forEach(td=>td.removeAttribute('data-l'));
-  renderGuide();lastD=null;lastStatus='';setStatus();showRead();renderR();refreshPlan();
+  drawRing();renderGuide();lastD=null;lastStatus='';setStatus();showRead();renderR();refreshPlan();
 }
 const ldlg=$('#ldlg');
 const closeL=()=>ldlg.close?ldlg.close():ldlg.removeAttribute('open');
@@ -597,7 +627,7 @@ $('#lclose').onclick=closeL;
 
 /* ---------- routing ---------- */
 const VIEWS=['compass','plan','readings','guide'];
-function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'compass';VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v;$('#t-'+n).setAttribute('aria-current',n===v?'page':'false')});if(v==='plan')requestAnimationFrame(drawOv)}
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'compass';VIEWS.forEach(n=>{$('#v-'+n).hidden=n!==v;$('#t-'+n).setAttribute('aria-current',n===v?'page':'false')});if(v==='compass')fitRing();if(v==='plan')requestAnimationFrame(drawOv)}
 addEventListener('hashchange',route);
 
 setImg(pimgData);applyLang();route();requestAnimationFrame(frame);
